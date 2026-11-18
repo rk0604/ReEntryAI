@@ -341,7 +341,8 @@ def md_table(df: pd.DataFrame, cols: List[str], heads: Optional[List[str]] = Non
     heads = heads or cols
     out = ["| " + " | ".join(heads) + " |", "|" + "|".join("---" for _ in cols) + "|"]
     for r in df[cols].itertuples(index=False):
-        out.append("| " + " | ".join("" if (isinstance(v, float) and np.isnan(v)) else str(v) for v in r) + " |")
+        out.append("| " + " | ".join("" if (isinstance(v, float) and np.isnan(v)) else str(v).replace("|", "\\|")
+                                     for v in r) + " |")
     return "\n".join(out)
 
 
@@ -429,8 +430,8 @@ def render_gate(g: dict, docs: dict) -> List[str]:
         if not j["rows"]:
             jc.append(f"{s}: not checked yet (result JSONs still being read)")
         else:
-            jc.append(f"{s}: {j['checked']} of {j['rows']} rows checked, {j['mismatches']} differ"
-                      + (f", {j['missing_json']} JSONs not read yet" if j["missing_json"] else ""))
+            jc.append(f"{s}: {j['checked']:,} of {j['rows']:,} rows checked, {j['mismatches']:,} differ"
+                      + (f", {j['missing_json']:,} JSONs not read yet" if j["missing_json"] else ""))
     L += ["flights.csv against the result JSONs, on the columns used here (" + ", ".join(GATE.VERIFY_COLS) + "), "
           "read with pandas' round-trip float parser: " + "; ".join(jc) + ".", ""]
     ulp = [(s, I[s]["json_check"]) for s in ("v3", "v4") if I[s]["json_check"].get("ulp_reads") is not None]
