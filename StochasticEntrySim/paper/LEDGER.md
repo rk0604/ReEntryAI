@@ -1,6 +1,6 @@
 # SpaceJEPA results ledger
 
-Snapshot **2026-11-18 14:55:09 Eastern Standard Time** (2026-11-18T19:55:09Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo db5b5ba). Every number here is computed by `paper/ledger*.py` from the files it names; the v5 GPU pass may still be writing, so a v5 number is as of the snapshot.
+Snapshot **2026-11-18 15:02:27 Eastern Standard Time** (2026-11-18T20:02:27Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo 4ede007). Every number here is computed by `paper/ledger*.py` from the files it names; the v5 GPU pass may still be writing, so a v5 number is as of the snapshot.
 
 Frozen commits: v3 `f0094aa6ca` (2026-10-19 19:30:12), v4 `25658086fa` (2026-10-24 18:52:40), v5 `f4503a7224` (2026-11-16 15:08:21).
 
@@ -210,7 +210,7 @@ From the flight records' `git_commit` (ReEntryAI_jepa_v5/04_flights/flights.csv 
 
 Commits: `20daea2` 2026-11-17 v5: gate V4 amended to 10 of 12 (PredGuid's misses are rounding-sensitive); frozen-config amendments; `4c4b011` 2026-11-18 Created using Colab; `abbb3fc` 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb); `eb0ad95` 2026-11-16 v5: every RL run trains on Kaggle, one platform and one GPU type for all of them; `f4503a7` 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
 
-### 1.4 Before pre-registration (v1, v2) and the legacy RL folder
+### 1.4 Before pre-registration (v1, v2), the legacy RL folder, the cost probes
 
 No frozen job list: the grid is the one the study's own file or notebook spans.
 
@@ -224,6 +224,10 @@ No frozen job list: the grid is the one the study's own file or notebook spans.
 | v2 | v1-wide | 16 cases x 4 atmospheres (mismatch, mismatch_high, nominal, out_of_range), 1 seed | 64 | 64 | complete | ReEntryAI_jepa_v2/full/closed_loop.csv | success is defined at 25 km in this file |
 | v2 | v2 | 16 cases x 4 atmospheres (mismatch, mismatch_high, nominal, out_of_range), 1 seed | 64 | 64 | complete | ReEntryAI_jepa_v2/full/closed_loop.csv | success is defined at 25 km in this file |
 | v2 | v2 (no unc.) | 16 cases x 4 atmospheres (mismatch, mismatch_high, nominal, out_of_range), 1 seed | 64 | 64 | complete | ReEntryAI_jepa_v2/full/closed_loop.csv | success is defined at 25 km in this file |
+| v1 | classical_cache.pkl |  |  | 1 | present | git origin/jepa-variant:StochasticEntrySim/jepa_runs/classical_cache.pkl | classical flights (the cache the notebook loaded and re-saved; the only per-flight v1 records; re-saved after the full run of 2026-10-01, so whether it holds that run's flights is checked in the v1 entry); local copy identical to git, last written 2026-10-09 18:18 |
+| v1 | jepa_ckpt.pt |  |  | 1 | present | git origin/jepa-variant:StochasticEntrySim/jepa_runs/full/jepa_ckpt.pt | v1 model checkpoint; local copy identical to git, last written 2026-10-01 17:08 |
+| v1 | figures |  |  | 5 | present | local SpaceJEPA/results/initial_runs_results_with_reentryAI | PNG images of the notebook's plots (e.g. training-episode bank profiles); no data files |
+| v1 | (Drive) |  |  | 0 | none on Drive | study folders listed in 1.5 | no v1 folder; the v1 arms inside v2's and v3's folders are those studies' own re-runs of a v1 model, not the v1 study |
 | legacy RL | bc_orion_entry_v1 | final model | 1 | 1 | complete | ReEntryAI/models/bc_orion_entry_v1.zip | re-flown by v5 (stage legacy: HELD256 and A256) |
 | legacy RL | ppo_ft_from_bc_v1_final | final model | 1 | 1 | complete | ReEntryAI/models/ppo_ft_from_bc_v1_final.zip | re-flown by v5 (stage legacy: HELD256 and A256) |
 | legacy RL | ppo_orion_entry_final | final model | 1 | 1 | complete | ReEntryAI/models/ppo_orion_entry_final.zip | re-flown by v5 (stage legacy: HELD256 and A256) |
@@ -233,6 +237,8 @@ No frozen job list: the grid is the one the study's own file or notebook spans.
 | legacy RL | bc_policy_metrics | training-era evaluation |  | 1000 | present | ReEntryAI/data/bc_policy_metrics.csv | rows |
 | legacy RL | ft_policy_metrics | training-era evaluation |  | 1000 | present | ReEntryAI/data/ft_policy_metrics.csv | rows |
 | legacy RL | policy_metrics | training-era evaluation |  | 1000 | present | ReEntryAI/data/policy_metrics.csv | rows |
+| v5 cost probe | gpu_cost_NVIDIA_L4_20261117_2356 | GPU NVIDIA L4, 3 GPU worker(s), 12 CPU cores; study: /content/drive/MyDrive/ReEntryAI_jepa_v5 |  | 1 | not a result | ReEntryAI_v5_gpu_cost/gpu_cost_NVIDIA_L4_20261117_2356.txt | time and Colab-unit projection: ALL REMAINING GPU WORK EXCEPT RL: 110 hours = about 526 Colab units (at 4.8/h) |
+| v5 cost probe | rl_cost_Tesla_T4_20261117_2110 | GPU Tesla T4, 2 CPU cores |  | 1 | not a result | ReEntryAI_v5_rl_cost/rl_cost_Tesla_T4_20261117_2110.txt | time and Colab-unit projection: ALL TIER 1 RL ON THIS RUNTIME: 30 hours = about 54 Colab units (at 1.8/h); on Kaggle's free 30 h/week: about 1.0 weeks |
 
 ### 1.5 Other folders (file counts only; nothing opened)
 
@@ -247,4 +253,14 @@ No frozen job list: the grid is the one the study's own file or notebook spans.
 | ReEntryAI | tb | 6 | 0.37 | 2026-06-19 23:28 |
 | ReEntryAI_v5_gpu_cost | (top level) | 2 | 0.01 | 2026-11-17 18:56 |
 | ReEntryAI_v5_rl_cost | (top level) | 2 | 0.0 | 2026-11-17 16:10 |
+
+### 1.6 Local copies (cross-check only)
+
+Each CSV/JSON in the project's local results folder against the Drive file of the same name (line endings aside). Drive wins wherever they differ.
+
+| folder | drive_folder | data_files | identical_to_drive | differ | no_drive_copy | other_files |
+|---|---|---|---|---|---|---|
+| SpaceJEPA/results/v2run | ReEntryAI_jepa_v2 | 6 | 6 | 0 | 0 | 11 (.pdf, .png) |
+| SpaceJEPA/results/v3 run | ReEntryAI_jepa_v3 | 0 | 0 | 0 | 0 | 1 (.pdf) |
+| SpaceJEPA/results/V4 run | ReEntryAI_jepa_v4 | 14 | 14 | 0 | 0 | 16 (.pdf, .png, .zip) |
 
