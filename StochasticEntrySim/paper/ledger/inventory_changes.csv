@@ -1,9 +1,1 @@
 study,stage,suite,arm,load,field,before,after,previous_snapshot_utc
-v5,tuning,DEV48,tune_dagger_fnpeg_c02,own,expected,,0,2026-11-18T20:02:27Z
-v5,tuning,DEV48,tune_dagger_fnpeg_c02,own,results,,48,2026-11-18T20:02:27Z
-v5,tuning,DEV48,tune_dagger_fnpeg_c02,own,telemetry,,48,2026-11-18T20:02:27Z
-v5,tuning,DEV48,tune_dagger_fnpeg_c02,own,status,,not_a_result,2026-11-18T20:02:27Z
-v5,tuning,DEV48,tune_dagger_fnpeg_c03,own,expected,,0,2026-11-18T20:02:27Z
-v5,tuning,DEV48,tune_dagger_fnpeg_c03,own,results,,48,2026-11-18T20:02:27Z
-v5,tuning,DEV48,tune_dagger_fnpeg_c03,own,telemetry,,48,2026-11-18T20:02:27Z
-v5,tuning,DEV48,tune_dagger_fnpeg_c03,own,status,,not_a_result,2026-11-18T20:02:27Z

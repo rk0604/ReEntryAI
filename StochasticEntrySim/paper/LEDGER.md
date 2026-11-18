@@ -1,6 +1,6 @@
 # SpaceJEPA results ledger
 
-Snapshot **2026-11-18 16:04:45 Eastern Standard Time** (2026-11-18T21:04:45Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo 43705bb). Every number here is computed by `paper/ledger*.py` from the files it names; the v5 GPU pass may still be writing, so a v5 number is as of the snapshot.
+Snapshot **2026-11-18 17:14:22 Eastern Standard Time** (2026-11-18T22:14:22Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo ec92795). Every number here is computed by `paper/ledger*.py` from the files it names; the v5 GPU pass may still be writing, so a v5 number is as of the snapshot.
 
 Frozen commits: v3 `f0094aa6ca` (2026-10-19 19:30:12), v4 `25658086fa` (2026-10-24 18:52:40), v5 `f4503a7224` (2026-11-16 15:08:21).
 
@@ -14,7 +14,7 @@ Flights per study (result flights; gate and tuning flights counted separately):
 | v4 | 27720 | 27720 | 27720 | yes |
 | v5 | 23688 | 8248 | 8248 | no |
 
-Not results (gates, tuning, learning curves): v5 gates 55, v5 tuning 3696 flights.
+Not results (gates, tuning, learning curves): v5 gates 55, v5 tuning 3792 flights.
 
 v5's own accounting (`00_study/status.json`, 2026-11-18 18:16:08 UTC, runtime NVIDIA L4): 8248 of 23688 flights, 0 of 35 trainings; 0 of 46 arm rows disagree with this inventory.
 
@@ -151,7 +151,7 @@ status: complete = every expected flight has its result and telemetry; partial; 
 | v5 | policy (E4) | 02_policies/ppo_hist/seed_k/policy.pt | 5 | 0 | missing |  |  |
 | v5 | tuning | 03_tuning/fnpeg/chosen.json | 1 | 1 | complete | 2026-11-18 00:22 |  |
 | v5 | tuning | 03_tuning/predguid/chosen.json | 1 | 1 | complete | 2026-11-18 00:22 |  |
-| v5 | tuning (RL) | 03_tuning/rl_dagger_fnpeg/config_jj.json (12 configurations planned) | 12 | 4 | partial | 2026-11-18 15:46 | 4 configuration files on Drive |
+| v5 | tuning (RL) | 03_tuning/rl_dagger_fnpeg/config_jj.json (12 configurations planned) | 12 | 6 | partial | 2026-11-18 17:03 | 6 configuration files on Drive |
 | v5 | tuning (RL) | 03_tuning/rl_dagger_fnpeg/chosen.json | 1 | 0 | missing |  |  |
 | v5 | tuning (RL) | 03_tuning/rl_bcppo_fnpeg/config_jj.json (12 configurations planned) | 12 | 0 | missing |  | 0 configuration files on Drive |
 | v5 | tuning (RL) | 03_tuning/rl_bcppo_fnpeg/chosen.json | 1 | 0 | missing |  |  |
@@ -171,7 +171,7 @@ status: complete = every expected flight has its result and telemetry; partial; 
 | v5 | report | 06_report/* |  | 1 | present | 2026-11-18 12:18 | SpaceJEPA_v5_report |
 | v3 | flight table | 04_flights/flights.csv (rows vs result files) | 5120 | 5120 | complete | 2026-10-22 12:42 | 0 result files not in it (0 of them gate/tuning flights); 0 rows without a result file; 0 duplicate ids |
 | v4 | flight table | 04_flights/flights.csv (rows vs result files) | 27720 | 27720 | complete | 2026-11-16 00:24 | 0 result files not in it (0 of them gate/tuning flights); 0 rows without a result file; 0 duplicate ids |
-| v5 | flight table | 04_flights/flights.csv (rows vs result files) | 11999 | 11807 | complete for results | 2026-11-18 12:05 | 192 result files not in it (192 of them gate/tuning flights, e.g. DEV48/tune_dagger_fnpeg_c00/seed0/mismatch_case00); 0 rows without a result file; 0 duplicate ids |
+| v5 | flight table | 04_flights/flights.csv (rows vs result files) | 12095 | 11807 | complete for results | 2026-11-18 12:05 | 288 result files not in it (288 of them gate/tuning flights, e.g. DEV48/tune_dagger_fnpeg_c00/seed0/mismatch_case00); 0 rows without a result file; 0 duplicate ids |
 
 ### 1.3 Which code flew the v5 flights
 
@@ -264,19 +264,6 @@ Each CSV/JSON in the project's local results folder against the Drive file of th
 | SpaceJEPA/results/v3 run | ReEntryAI_jepa_v3 | 0 | 0 | 0 | 0 | 1 (.pdf) |
 | SpaceJEPA/results/V4 run | ReEntryAI_jepa_v4 | 14 | 14 | 0 | 0 | 16 (.pdf, .png, .zip) |
 
-### 1.7 Changes since the previous run
-
-| study | stage | suite | arm | load | field | before | after | previous_snapshot_utc |
-|---|---|---|---|---|---|---|---|---|
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c02 | own | expected |  | 0 | 2026-11-18T20:02:27Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c02 | own | results |  | 48 | 2026-11-18T20:02:27Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c02 | own | telemetry |  | 48 | 2026-11-18T20:02:27Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c02 | own | status |  | not_a_result | 2026-11-18T20:02:27Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c03 | own | expected |  | 0 | 2026-11-18T20:02:27Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c03 | own | results |  | 48 | 2026-11-18T20:02:27Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c03 | own | telemetry |  | 48 | 2026-11-18T20:02:27Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c03 | own | status |  | not_a_result | 2026-11-18T20:02:27Z |
-
 ## 2. Reproduction gate
 
 **13 of 13 headline numbers reproduced; 2,843 of 2,843 cells of the source tables equal.**
@@ -318,4 +305,1151 @@ Cell by cell (every cell of the rows the headlines come from):
 | v5 T01_metrics_by_arm (success@5km) | 20 | 20 |  |
 
 The ceiling per atmosphere (MPPI + true physics − v2, success@5km, pp): nominal +0.0000, mismatch -0.6250, mismatch_high -0.3125, out_of_range -0.3125.
+
+## 3. Ledger entries
+
+**83 entries; 6,823 of 6,823 recomputed cells equal the studies' own tables on Drive.**
+
+One entry per pre-registered criterion, estimate or descriptive result, v1 to v5 and the legacy RL policies. Each number is recomputed from the per-flight records with the frozen analysis's statistics and random streams (section 2 shows this reproduces the headlines), then compared cell by cell with the study's own table on Drive. Each verdict is on the claim the entry names:
+
+| verdict | meaning |
+|---|---|
+| supported | the pre-registered criterion is met (for a check: the property holds) |
+| contradicted | the data point the other way: a check fails, or a test's 95% interval lies wholly on the side opposite to the claim |
+| not supported | decided on complete data: the criterion is not met, and nothing points the other way |
+| open | cannot be decided yet: flights not run or still pending, or no per-flight record to recompute from |
+| estimate | a pre-registered estimate or a descriptive result: no pass/fail claim |
+
+### 3.1 Verdicts by study
+
+| study | supported | contradicted | not supported | open | estimate | entries |
+|---|---|---|---|---|---|---|
+| v1 | 0 | 0 | 0 | 1 | 0 | 1 |
+| v2 | 2 | 1 | 0 | 3 | 0 | 6 |
+| v3 | 6 | 1 | 1 | 0 | 0 | 8 |
+| v4 | 11 | 2 | 8 | 0 | 6 | 27 |
+| v5 | 2 | 3 | 1 | 23 | 11 | 40 |
+| legacy RL | 0 | 0 | 0 | 0 | 1 | 1 |
+
+### 3.2 Recomputed cells against Drive
+
+Each recomputed cell next to the study's own table, at the precision the table was written (criteria text exactly; v5's measured text without the seed-level t clause 4c4b011 appends, whose columns are compared):
+
+| table | cells | equal | first differences |
+|---|---|---|---|
+| v3 T03 | 240 | 240 |  |
+| v3 T04 | 140 | 140 |  |
+| v3 T05 | 40 | 40 |  |
+| v4 T04 | 1200 | 1200 |  |
+| v4 T07 | 360 | 360 |  |
+| v4 T08 | 364 | 364 |  |
+| v4 T09 | 455 | 455 |  |
+| v4 T05 | 240 | 240 |  |
+| v4 T11 | 384 | 384 |  |
+| v4 T13 | 60 | 60 |  |
+| v5 T04 | 2430 | 2430 |  |
+| v5 T05 | 608 | 608 |  |
+| v5 T13b | 21 | 21 |  |
+| v5 T14b | 21 | 21 |  |
+| v5 T08 | 30 | 30 |  |
+| v5 T11 | 50 | 50 |  |
+| v2 closed_loop_summary | 180 | 180 |  |
+
+### 3.3 Claims at a glance
+
+The result column is each entry's first clause; the entry below gives the rest.
+
+| study | id | claim | result | verdict |
+|---|---|---|---|---|
+| v1 | v1 | v1 flies as well as the classical controller (descriptive; no pre-registered criterion) | v1 vs classical within 25 km: mismatch 93.8% vs 87.5%, nominal 100.0% vs 100.0% | open |
+| v2 | v2-1 | The JEPA codes do not collapse | recorded: min effective rank 19.0 / 64 (met True) | open |
+| v2 | v2-2 | v2's gain comes from the model, not the wider data | v2 2.9/4.1 km vs v1-wide 13.1/41.9 km (200/300 s) | supported |
+| v2 | v2-3 | v2 predicts the footprint better than the nominal physics model | v2 2.9/4.1 km vs 12.7/37.7 km | supported |
+| v2 | v2-4 | v2 removes v1's dense-air bias | recorded: mean along-track v2 +0.2 km, v1 +1.1 km (met True) | open |
+| v2 | v2-5 | v2 is robust in closed loop | v2 success 81% (worst truth); mismatch_high median v2 1.89 vs classical 1.07 km | contradicted |
+| v2 | v2-6 | The ensemble's uncertainty is informative | recorded: Spearman rho 0.44; p90 no worse than no-unc. in 4/4 truths (met True); recomputed: p90 no worse than no-unc. in 4/4 truths (the ρ half, 0.44, cannot be checked) | open |
+| v3 | C1 | v2 beats v1 at an equal planning budget (success@5km at 4.5 g) | success@5km +59.5 pp [+54.9, +63.9], holds in 5/5 seeds | supported |
+| v3 | C2 | v2 beats the classical controller at 4.5 g (success@5km) | success@5km +54.1 pp [+48.9, +59.0], holds in 5/5 seeds; classical significantly better in: none | supported |
+| v3 | C3 | The comparison is load-matched (v2 − classical mean peak g ≤ +0.5 g in every atmosphere) | v2 − classical mean peak g: nominal +0.50, thin ×0.88 +0.37, dense ×1.12 +0.56, ×0.78 / L/D ×0.80 +0.18 | contradicted |
+| v3 | C4 | v2 reaches ≥ 90% success@5km on the feasible conditions of every atmosphere | nominal 99.0%, thin ×0.88 100.0%, dense ×1.12 98.4%, ×0.78 / L/D ×0.80 100.0% | supported |
+| v3 | C5 | v2 is no worse on heating (median paired peak heat-rate and heat-load ratios ≤ 1.10) | peak heat rate ratio 0.986, heat load ratio 1.010 | supported |
+| v3 | C6 | v2 is stable across seeds (success@5km range ≤ 10 pp in every atmosphere) | nominal 1.6 pp, thin ×0.88 0.0 pp, dense ×1.12 0.0 pp, ×0.78 / L/D ×0.80 0.0 pp | supported |
+| v3 | C7 | The ensemble matters: v2's 5 members beat a single member (secondary) | v2 − single member success@5km -0.1 pp [-0.5, +0.0] | not supported |
+| v3 | Bridge | v3 reproduces v2's first run (v2 at 8 g, seed 0, the 16 bridge cases: median miss within 1 km of v2's in every atmosphere) | nominal 1.23 vs 0.90 km, thin ×0.88 1.24 vs 1.29 km, dense ×1.12 1.76 vs 1.89 km, ×0.78 / L/D ×0.80 2.22 vs 2.42 km | supported |
+| v4 | P1 | What the MPPI planner adds over classical guidance when both use nominal physics | success@5km -5.9 pp [-10.6, -1.3] pooled; nominal +45.9 [+33.1, +57.8], thin ×0.88 +17.5 [+7.5, +27.5], dense ×1.12 -84.4 [-91.9, -76.6], ×0.78 / L/D ×0.80 -2.5 [-8.4, +2.5] | estimate |
+| v4 | P2 | v2's learned model, not the planner, carries the gain: v2 beats MPPI with nominal physics | success@5km +59.9 pp [+56.5, +63.2], holds in 5/5 seeds | supported |
+| v4 | P5 | v2's learned corrections matter: v2 beats MPPI with v2's own physics prior | success@5km +71.0 pp [+67.2, +74.8], holds in 5/5 seeds | supported |
+| v4 | P3 | v2's model is as good as the true physics for planning (within ±5 pp everywhere) | nominal +0.0 (90% [+0.0, +0.0]), thin ×0.88 -0.6 (90% [-1.9, +0.0]), dense ×1.12 -0.3 (90% [-1.9, +1.2]), ×0.78 / L/D ×0.80 -0.3 (90% [-1.2, +0.0]) | supported |
+| v4 | P4 | Classical guidance suffers from its model: knowing true density and mass helps it | success@5km -5.1 pp [-7.8, -2.7]; nominal +0.0 [+0.0, +0.0], thin ×0.88 -12.5 [-21.9, -4.7], dense ×1.12 -3.1 [-7.8, +0.0], ×0.78 / L/D ×0.80 -4.7 [-10.9, +0.0] | contradicted |
+| v4 | P6 | How the classical → v2 gap splits between planner and model | success5 @4.5g: planner -0.11 [-0.21, -0.02], model 1.11 [1.02, 1.21] | estimate |
+| v4 | L1 | v2 at the matched load flies at classical's peak g (within +0.1 g in every atmosphere) | nominal -0.20 g, thin ×0.88 -0.25 g, dense ×1.12 -0.14 g, ×0.78 / L/D ×0.80 -0.26 g | supported |
+| v4 | L2 | v2 beats classical at the same load | success@5km +52.8 pp [+47.3, +58.0], holds in 5/5 seeds; classical significantly better in: none | supported |
+| v4 | L3 | What extra load buys v2 | matched: 3.48 g, 95.4%, log miss 0.65; 3.5g: 3.42 g, 93.5%, log miss 0.72; 4g: 3.71 g, 95.2%, log miss 0.62; 4.5g: 4.10 g, 96.6%, log miss 0.48; 8g: 5.65 g, 97.3%, log miss 0.35 | estimate |
+| v4 | A1_inputs_v1 | Necessary: removing 'encoder inputs = v1's 10 features (no sin/cos bank, log a_D, measured aero)' from v2's recipe (R0) makes it miss more | log miss vs R0 +0.062 [-0.089, +0.201] (×1.06 geometric-mean miss), holds in 3/5 seeds | not supported |
+| v4 | A1b_no_measured_aero | Necessary: removing 'no measured-aero inputs (cD_meas, cL_meas)' from v2's recipe (R0) makes it miss more | log miss vs R0 +0.171 [+0.028, +0.310] (×1.19 geometric-mean miss), holds in 4/5 seeds | not supported |
+| v4 | A2_memory_35s | Necessary: removing 'encoder receptive field 120 s -> 35 s (band 3)' from v2's recipe (R0) makes it miss more | log miss vs R0 +0.003 [-0.059, +0.068] (×1.00 geometric-mean miss), holds in 2/5 seeds | not supported |
+| v4 | A3_blind_prober | Necessary: removing 'prober sees the latent only, not the rollout's h and V' from v2's recipe (R0) makes it miss more | log miss vs R0 -0.099 [-0.227, +0.022] (×0.91 geometric-mean miss), holds in 2/5 seeds | not supported |
+| v4 | A4_train_T24 | Necessary: removing 'v1's training horizons (stage 1 T = 24, stage 2 T = 16)' from v2's recipe (R0) makes it miss more | log miss vs R0 +0.377 [+0.243, +0.514] (×1.46 geometric-mean miss), holds in 5/5 seeds | supported |
+| v4 | A5_sigreg_pooled | Necessary: removing 'v1's SIGReg: pooled over time, lambda 0.02' from v2's recipe (R0) makes it miss more | log miss vs R0 -0.008 [-0.101, +0.081] (×0.99 geometric-mean miss), holds in 2/5 seeds | not supported |
+| v4 | A6_latent_32 | Necessary: removing 'latent 64 -> 32' from v2's recipe (R0) makes it miss more | log miss vs R0 +0.081 [+0.024, +0.139] (×1.08 geometric-mean miss), holds in 5/5 seeds | supported |
+| v4 | A7a_size_250k | Necessary: removing 'about 250k parameters (widths scaled ~10x down)' from v2's recipe (R0) makes it miss more | log miss vs R0 +0.229 [+0.151, +0.300] (×1.26 geometric-mean miss), holds in 5/5 seeds | supported |
+| v4 | A7b_size_33k | Necessary: removing 'about 33k parameters (v1's size)' from v2's recipe (R0) makes it miss more | log miss vs R0 +0.513 [+0.407, +0.642] (×1.67 geometric-mean miss), holds in 5/5 seeds | supported |
+| v4 | A8_actions_v1 | Necessary: removing 'v1's action input: 7-command window, u / sigma_max only' from v2's recipe (R0) makes it miss more | log miss vs R0 +0.089 [-0.016, +0.196] (×1.09 geometric-mean miss), holds in 4/5 seeds | not supported |
+| v4 | B1_v1_plus_inputs | Sufficient: adding 'v1 + the five v2 input features' to v1 makes it miss less | log miss vs v1 -0.127 [-0.308, +0.045], holds in 4/5 seeds; gap closed 0.08 [-0.03, 0.19] -> not sufficient on its own | not supported |
+| v4 | B2_v1_plus_state_prober | Sufficient: adding 'v1's prober also sees the rollout's h and V' to v1 makes it miss less | log miss vs v1 -0.094 [-0.253, +0.067], holds in 3/5 seeds; gap closed 0.06 [-0.04, 0.15] -> not sufficient on its own | not supported |
+| v4 | B3_v1_plus_memory_120s | Sufficient: adding 'v1's TCNs with a 120 s receptive field' to v1 makes it miss less | log miss vs v1 +0.209 [+0.077, +0.339], holds in 0/5 seeds; gap closed -0.13 [-0.23, -0.05] -> not sufficient on its own | contradicted |
+| v4 | R0-check | Retraining v2's recipe reproduces v3's v2single (within ±3 pp per atmosphere) | nominal +0.0 pp, thin ×0.88 +0.0 pp, dense ×1.12 +0.0 pp, ×0.78 / L/D ×0.80 +0.0 pp | supported |
+| v4 | M | Open-loop prediction error predicts closed-loop miss across the 15 models | Spearman rho +0.77 [+0.65, +0.89] over 15 models (open loop at 300 s, test split) | estimate |
+| v4 | size | Model size matters: both smaller models miss more than R0 | A7a_size_250k log miss +0.229 [+0.151, +0.300] (×1.26 miss), success@5km 96.3% (-0.4 pp); A7b_size_33k log miss +0.513 [+0.407, +0.642] (×1.67 miss), success@5km 95.9% (-0.8 pp) | supported |
+| v4 | case10 | Case 10 is a planner/model failure, not a test-set artefact (descriptive) | success@5km on the case: classical@own 100% of 4, mppi_nominal@4.5g 20% of 20, mppi_truth@4.5g 50% of 20, v2@4.5g 60% of 20, v2single@4.5g 65% of 20 | estimate |
+| v4 | ensemble | The ensemble matters | log miss -0.039 [-0.135, +0.056]; success@5km -0.1 pp [-0.5, +0.0] | estimate |
+| v5 | G1 | v2 beats FNPEG (Lu 2014) on success@5km at 4.5 g | success@5km -0.2 pp [-1.3, +0.9], holds in 3/5 seeds | not supported |
+| v5 | G2 | v2 beats PredGuid (Bairstow 2006) on success@5km at 4.5 g | success@5km +20.9 pp [+17.0, +24.8], holds in 5/5 seeds | supported |
+| v5 | G4 | v2 beats FNPEG at FNPEG's own realized load | not run | open |
+| v5 | G5 | v2's learned model beats explicit parameter estimation (MPPI + filtered physics) | not run | open |
+| v5 | G3 | The load comparison is valid (FNPEG ≤ 4.6 g; the matched v2 arm ≤ FNPEG + 0.1 g) | not run | open |
+| v5 | G6 | The baselines are competent (gates V1-V4 pass) | gates V1 pass, V2 pass, V3 pass, V4 pass, S0 pass, E0 pass | supported |
+| v5 | G7a | Exploratory variant of a baseline (no claim) | success@5km +0.0 pp [+0.0, +0.0] | estimate |
+| v5 | G7b | Exploratory variant of a baseline (no claim) | success@5km +0.0 pp [-1.6, +1.6] | estimate |
+| v5 | G7c | Exploratory variant of a baseline (no claim) | success@5km +0.0 pp [+0.0, +0.0] | estimate |
+| v5 | G7d | Exploratory variant of a baseline (no claim) | success@5km +0.0 pp [+0.0, +0.0] | estimate |
+| v5 | G7e | Exploratory variant of a baseline (no claim) | success@5km -0.2 pp [-1.3, +0.9] | estimate |
+| v5 | J-mlp_direct | v2's recipe (R0) beats the E3 world model mlp_direct (it misses less) | not run | open |
+| v5 | J-gru_direct | v2's recipe (R0) beats the E3 world model gru_direct (it misses less) | not run | open |
+| v5 | J-gru_pi | v2's recipe (R0) beats the E3 world model gru_pi (it misses less) | not run | open |
+| v5 | J-r0_nojepa | v2's recipe (R0) beats the E3 world model r0_nojepa (it misses less) | not run | open |
+| v5 | J-equiv | The JEPA objective does not matter: r0_nojepa equivalent to R0 (90% interval inside the margin) | not run | open |
+| v5 | J-mech | Open-loop error predicts closed-loop miss across R0, v1 and the E3 models | fewer than 3 models with both | open |
+| v5 | R-dagger_fnpeg | v2 beats the RL policy dagger_fnpeg | not run | open |
+| v5 | R-bcppo_fnpeg | v2 beats the RL policy bcppo_fnpeg | not run | open |
+| v5 | R-ppo_hist | v2 beats the RL policy ppo_hist | not run | open |
+| v5 | R-imit | The imitation gap of DAgger behind its FNPEG expert | not run | open |
+| v5 | R-gap | The RL policies' sim-to-sim gap | not run | open |
+| v5 | Q1-classical | classical meets the ORB-1 accuracy requirement (P(miss ≤ 10 km), 90% lower bound ≥ 0.99865) | 1000 of 3000 cases flown, 33 beyond 10 km, LCB 0.95853 | contradicted |
+| v5 | Q1-fnpeg | fnpeg meets the ORB-1 accuracy requirement (P(miss ≤ 10 km), 90% lower bound ≥ 0.99865) | 1000 of 3000 cases flown, 2 beyond 10 km, LCB 0.99469 | contradicted |
+| v5 | Q1-predguid | predguid meets the ORB-1 accuracy requirement (P(miss ≤ 10 km), 90% lower bound ≥ 0.99865) | 1000 of 3000 cases flown, 195 beyond 10 km, LCB 0.78800 | contradicted |
+| v5 | Q2-classical | classical's share of ORB-1 flights within the crew g-duration limits | 99.0% of flights compliant [98.2, 99.5] | estimate |
+| v5 | Q2-fnpeg | fnpeg's share of ORB-1 flights within the crew g-duration limits | 97.2% of flights compliant [96.0, 98.1] | estimate |
+| v5 | Q2-predguid | predguid's share of ORB-1 flights within the crew g-duration limits | 99.7% of flights compliant [99.1, 99.9] | estimate |
+| v5 | Q3a | v2 beats FNPEG on ORB-1 block 1 | not run | open |
+| v5 | Q3b | v2 beats PredGuid on ORB-1 block 1 | not run | open |
+| v5 | Q3a-sens | Sensitivity analysis (no claim) | not run | open |
+| v5 | Q3b-sens | Sensitivity analysis (no claim) | not run | open |
+| v5 | D1 | v2 beats FNPEG under density shear (DS1) | not run | open |
+| v5 | D2 | v2 beats PredGuid under density shear (DS1) | not run | open |
+| v5 | D-shift | How much each arm loses under density shear | classical +0.4 pp; fnpeg +1.6 pp; predguid +21.5 pp | estimate |
+| v5 | A1 | v2 beats FNPEG on the published Orion aerodynamics (AS1) | not run | open |
+| v5 | A2 | v2 beats PredGuid on the published Orion aerodynamics (AS1) | not run | open |
+| v5 | A-shift | How much each arm loses on the published Orion aerodynamics | classical -51.6 pp; fnpeg -92.2 pp; predguid -83.6 pp | estimate |
+| v5 | RQ5 | v2's planner fits the decision budget (descriptive) | not run | open |
+| v5 | legacy | The legacy RL policies are not competitive (descriptive) | within 25 km, by suite: bc_orion_entry_v1 A256 6.6%, HELD256 15.6%; ppo_ft_from_bc_v1_final A256 0.0%, HELD256 0.0%; ppo_orion_entry_final A256 0.4%, HELD256 0.0%; ppo_orion_entry_v3_final A256 0.4%, HELD256 1.2%; ppo_orion_entry_v4_diag_final A256 0.0%, HELD256 0.0% | estimate |
+| legacy RL | legacy-eval | The legacy RL policies are far behind the classical baseline (descriptive) | within 25 km: classical predictor-corrector 99.9%, behaviour clone 14.8%, PPO fine-tuned from the clone 0.0%, PPO with the safety shield 0.0% | estimate |
+
+### 3.4 Entries
+
+#### v1
+
+**v1: v1 flies as well as the classical controller (descriptive; no pre-registered criterion)**
+
+Verdict **open** (status: no records). Experiment: v1 closed loop (exploratory).
+
+- Question: How does v1 (JEPA world model + MPPI) fly against the classical controller and the prediction-only planner? (no pre-registered criterion)
+- Design: the executed notebook (git origin/jepa-variant): 16 held-out cases × 2 conditions (mismatch, nominal), 1 seed; success = the simulator's 25 km radius; summary statistics only (no intervals)
+- Data on Drive: printed summary only (closed loop: 92 episodes); no per-flight records were saved for the learned arms
+- Result: v1 (jepa) vs classical, success within 25 km, median and p90 miss: mismatch 93.75% vs 87.50%, median 5.07 vs 3.85 km, p90 11.65 vs 23.81 km / nominal 100.00% vs 100.00%, median 1.69 vs 2.24 km, p90 4.67 vs 6.89 km; the prediction-only planner (pred) vs classical: mismatch 81.25% vs 87.50%, median 10.21 vs 3.85 km, p90 45.02 vs 23.81 km / nominal 87.50% vs 100.00%, median 13.09 vs 2.24 km, p90 34.10 vs 6.89 km
+- Checked against Drive: v1's printed classical rows equal v2's closed_loop_summary.csv classical rows in every column on 2 conditions (the same classical flights)
+- Source: git origin/jepa-variant:StochasticEntrySim/jepa_runs/full/ReEntryAI_JEPA_full_executed.ipynb (cell outputs)
+- Caveats: Not recomputable: the notebook saved no per-flight records for v1 or pred, so the numbers cannot be checked or given intervals. 16 cases and 1 seed. Success is at 25 km, not the 5 km used from v3 on. The v1 arms in v2's and v3's folders are those studies' own re-runs of a v1 model.
+
+#### v2
+
+**v2-1: The JEPA codes do not collapse**
+
+Verdict **open** (status: no records). Experiment: v2 decision criteria (v2 PLAN 11.5).
+
+- Question: Did the codes stay healthy? (no collapse: every member's effective rank > 16 of 64)
+- Design: jepa/build_notebook_v2.py section 9 (rules fixed before the full run, PLAN.md section 11.5)
+- Data on Drive: none on Drive (the effective ranks (model health) were not saved)
+- Result: recorded: min effective rank 19.0 / 64 (met True)
+- Checked against Drive: decision_criteria.csv only (nothing to recompute from)
+- Source: ReEntryAI_jepa_v2/full/decision_criteria.csv; jepa/build_notebook_v2.py section 9 (rules fixed before the full run, PLAN.md section 11.5)
+- Caveats: No interval: 16 cases and 1 seed; v2 is exploratory (before pre-registration). Not recomputable: the effective ranks (model health) were not saved.
+
+**v2-2: v2's gain comes from the model, not the wider data**
+
+Verdict **supported** (status: met). Experiment: v2 decision criteria (v2 PLAN 11.5).
+
+- Question: Is it the model, not just the data? (v2's median footprint error < v1-wide's at 200 and 300 s to go, wide test set)
+- Design: jepa/build_notebook_v2.py section 9 (rules fixed before the full run, PLAN.md section 11.5); open loop: median footprint error on the wide test set by time to go
+- Data on Drive: full/footprint_wide_test.csv
+- Result: v2 2.9/4.1 km vs v1-wide 13.1/41.9 km (200/300 s)
+- Checked against Drive: equal to decision_criteria.csv (text and verdict)
+- Source: ReEntryAI_jepa_v2/full/footprint_wide_test.csv; jepa/build_notebook_v2.py section 9 (rules fixed before the full run, PLAN.md section 11.5)
+- Caveats: No interval: 16 cases and 1 seed; v2 is exploratory (before pre-registration).
+
+**v2-3: v2 predicts the footprint better than the nominal physics model**
+
+Verdict **supported** (status: met). Experiment: v2 decision criteria (v2 PLAN 11.5).
+
+- Question: Does v2 beat the classical predictor's model? (v2 < physics-nominal at 200 and 300 s)
+- Design: jepa/build_notebook_v2.py section 9 (rules fixed before the full run, PLAN.md section 11.5); open loop: median footprint error on the wide test set by time to go
+- Data on Drive: full/footprint_wide_test.csv
+- Result: v2 2.9/4.1 km vs 12.7/37.7 km
+- Checked against Drive: equal to decision_criteria.csv (text and verdict)
+- Source: ReEntryAI_jepa_v2/full/footprint_wide_test.csv; jepa/build_notebook_v2.py section 9 (rules fixed before the full run, PLAN.md section 11.5)
+- Caveats: No interval: 16 cases and 1 seed; v2 is exploratory (before pre-registration).
+
+**v2-4: v2 removes v1's dense-air bias**
+
+Verdict **open** (status: no records). Experiment: v2 decision criteria (v2 PLAN 11.5).
+
+- Question: Is the dense-air bias gone? (truth density/mass > 1.15: |mean along-track error| at 200 s < 2 km and < v1's)
+- Design: jepa/build_notebook_v2.py section 9 (rules fixed before the full run, PLAN.md section 11.5)
+- Data on Drive: none on Drive (the per-point along-track errors were not saved)
+- Result: recorded: mean along-track v2 +0.2 km, v1 +1.1 km (met True)
+- Checked against Drive: decision_criteria.csv only (nothing to recompute from)
+- Source: ReEntryAI_jepa_v2/full/decision_criteria.csv; jepa/build_notebook_v2.py section 9 (rules fixed before the full run, PLAN.md section 11.5)
+- Caveats: No interval: 16 cases and 1 seed; v2 is exploratory (before pre-registration). Not recomputable: the per-point along-track errors were not saved.
+
+**v2-5: v2 is robust in closed loop**
+
+Verdict **contradicted** (status: not met). Experiment: v2 decision criteria (v2 PLAN 11.5).
+
+- Question: Is the closed loop robust? (v2 success ≥ 95% under all four truths, and median miss ≤ classical's under mismatch_high)
+- Design: jepa/build_notebook_v2.py section 9 (rules fixed before the full run, PLAN.md section 11.5); closed loop: 16 cases × 4 truths, 1 seed, success = 25 km radius
+- Data on Drive: full/closed_loop.csv
+- Result: v2 success 81% (worst truth); mismatch_high median v2 1.89 vs classical 1.07 km
+- Checked against Drive: equal to decision_criteria.csv (text and verdict)
+- Source: ReEntryAI_jepa_v2/full/closed_loop.csv; jepa/build_notebook_v2.py section 9 (rules fixed before the full run, PLAN.md section 11.5)
+- Caveats: No interval: 16 cases and 1 seed; v2 is exploratory (before pre-registration). Success is the 25 km radius (the data bracket it: largest successful miss 24.47 km, smallest failed miss 25.15 km). v3 asked the closed-loop question again at scale, with seeds and intervals, at a 4.5 g load (entries v3 C2, C3); v4 decomposed the gap to classical (entries v4 P1-P6).
+
+**v2-6: The ensemble's uncertainty is informative**
+
+Verdict **open** (status: no records). Experiment: v2 decision criteria (v2 PLAN 11.5).
+
+- Question: Is the uncertainty informative? (spread-error Spearman ρ > 0.4 at 200 s, and v2's p90 miss ≤ v2 without uncertainty's under ≥ 3 of 4 truths)
+- Design: jepa/build_notebook_v2.py section 9 (rules fixed before the full run, PLAN.md section 11.5); closed loop: 16 cases × 4 truths, 1 seed, success = 25 km radius
+- Data on Drive: full/closed_loop.csv
+- Result: recorded: Spearman rho 0.44; p90 no worse than no-unc. in 4/4 truths (met True); recomputed: p90 no worse than no-unc. in 4/4 truths (the ρ half, 0.44, cannot be checked)
+- Checked against Drive: p90 half: 4/4 recomputed, equal to decision_criteria.csv's 4/4; ρ half: decision_criteria.csv only
+- Source: ReEntryAI_jepa_v2/full/closed_loop.csv; jepa/build_notebook_v2.py section 9 (rules fixed before the full run, PLAN.md section 11.5)
+- Caveats: No interval: 16 cases and 1 seed; v2 is exploratory (before pre-registration). Success is the 25 km radius (the data bracket it: largest successful miss 24.47 km, smallest failed miss 25.15 km). Not recomputable: the spread-error calibration was not saved: ρ is taken from decision_criteria.csv.
+
+#### v3
+
+**v3 C1: v2 beats v1 at an equal planning budget (success@5km at 4.5 g)**
+
+Verdict **supported** (status: met). Experiment: v3 confirmatory study (v3 section 8.2).
+
+- Question: Is v2 better than v1 at an equal budget?
+- Design: v2 − v1, success@5km (pp) at 4.5 g, 64 cases × 4 atmospheres, seeds [0, 1, 2, 3, 4]; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; random seed 17 pooled, 18-21 per atmosphere); met: > 0 with the 95% interval above 0, holds in ≥ n−1 seeds (per-seed McNemar), Holm p < 0.05 over C1, C2, C7
+- Data on Drive: 1,280 flights of v2, 1,280 of v1
+- Result: success@5km +59.5 pp [+54.9, +63.9], holds in 5/5 seeds (p = 0.0001, Holm p = 0.0003, seeds holding 5/5)
+- Checked against Drive: T05 C1: 5 of 5 cells equal; T03 v2 | v1 | success5 | all: 4 of 4 cells equal
+- Source: v3 04_flights/flights.csv (= the result JSONs); configs/v3_testset.csv at f0094aa6 (feasibility); analyze_v3 at f0094aa6 (hboot, criteria); Drive tables T03, T04, T05
+- Caveats: Learned arms at 4.5 g, MPPI repetition 0; classical flown once per condition and repeated over seeds. The test set's feasibility flags come from the frozen commit's configs/v3_testset.csv, identical to Drive's 01_testset/v3_testset.csv. Seed-level t-test (5 seeds; a post-freeze check, the v5 audit's A1, not v3's plan): [+55.3, +63.8], agrees with the bootstrap. Median miss -6.37 km [-7.75, -5.38]. P90 miss -49.43 km [-64.80, -38.25].
+
+**v3 C2: v2 beats the classical controller at 4.5 g (success@5km)**
+
+Verdict **supported** (status: met). Experiment: v3 confirmatory study (v3 section 8.2).
+
+- Question: Does v2 beat the classical controller?
+- Design: v2 − classical, success@5km (pp) at 4.5 g, 64 cases × 4 atmospheres, seeds [0, 1, 2, 3, 4]; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; random seed 17 pooled, 18-21 per atmosphere); met: > 0 with the 95% interval above 0, holds in ≥ n−1 seeds (per-seed McNemar), classical not significantly better in any atmosphere, Holm p < 0.05 over C1, C2, C7
+- Data on Drive: 1,280 flights of v2, 256 of classical
+- Result: success@5km +54.1 pp [+48.9, +59.0], holds in 5/5 seeds; classical significantly better in: none (p = 0.0001, Holm p = 0.0003, seeds holding 5/5)
+- Checked against Drive: T05 C2: 5 of 5 cells equal; T03 v2 | classical | success5 | all: 4 of 4 cells equal
+- Source: v3 04_flights/flights.csv (= the result JSONs); configs/v3_testset.csv at f0094aa6 (feasibility); analyze_v3 at f0094aa6 (hboot, criteria); Drive tables T03, T04, T05
+- Caveats: Learned arms at 4.5 g, MPPI repetition 0; classical flown once per condition and repeated over seeds. The test set's feasibility flags come from the frozen commit's configs/v3_testset.csv, identical to Drive's 01_testset/v3_testset.csv. Seed-level t-test (5 seeds; a post-freeze check, the v5 audit's A1, not v3's plan): [+53.8, +54.3], agrees with the bootstrap. Median miss -6.00 km [-7.63, -3.99]. P90 miss -23.14 km [-27.54, -21.42]. C3 is not met: v2's mean peak g exceeds classical's by more than the 0.5 g allowed in nominal +0.50 g, dense ×1.12 +0.56 g, so C2 compares the two at unequal loads; v4's L1 and L2 repeat it at a matched load.
+
+**v3 C3: The comparison is load-matched (v2 − classical mean peak g ≤ +0.5 g in every atmosphere)**
+
+Verdict **contradicted** (status: not met). Experiment: v3 confirmatory study (v3 section 8.2).
+
+- Question: Is the comparison really load-matched?
+- Design: mean peak g of v2 at 4.5 g minus classical's, per atmosphere; met when ≤ +0.5 g in all four
+- Data on Drive: 1,280 v2 flights, 256 classical
+- Result: v2 − classical mean peak g: nominal +0.50, thin ×0.88 +0.37, dense ×1.12 +0.56, ×0.78 / L/D ×0.80 +0.18
+- Checked against Drive: T05 C3: 5 of 5 cells equal
+- Source: v3 04_flights/flights.csv (= the result JSONs); configs/v3_testset.csv at f0094aa6 (feasibility); analyze_v3 at f0094aa6 (hboot, criteria); Drive tables T03, T04, T05
+- Caveats: Learned arms at 4.5 g, MPPI repetition 0; classical flown once per condition and repeated over seeds. The test set's feasibility flags come from the frozen commit's configs/v3_testset.csv, identical to Drive's 01_testset/v3_testset.csv.
+
+**v3 C4: v2 reaches ≥ 90% success@5km on the feasible conditions of every atmosphere**
+
+Verdict **supported** (status: met). Experiment: v3 confirmatory study (v3 section 8.2).
+
+- Question: Does v2 reach the goal (≥ 90% within 5 km, feasible conditions)?
+- Design: v2's success@5km on the conditions whose target is inside the conservative 4.5 g footprint (feasible_&lt;atmosphere> in the frozen test set), per atmosphere, pooled over seeds; met when ≥ 90% in all four
+- Data on Drive: 1,235 feasible v2 flights of 1,280
+- Result: nominal 99.0%, thin ×0.88 100.0%, dense ×1.12 98.4%, ×0.78 / L/D ×0.80 100.0%
+- Checked against Drive: T05 C4: 5 of 5 cells equal
+- Source: v3 04_flights/flights.csv (= the result JSONs); configs/v3_testset.csv at f0094aa6 (feasibility); analyze_v3 at f0094aa6 (hboot, criteria); Drive tables T03, T04, T05
+- Caveats: Learned arms at 4.5 g, MPPI repetition 0; classical flown once per condition and repeated over seeds. The test set's feasibility flags come from the frozen commit's configs/v3_testset.csv, identical to Drive's 01_testset/v3_testset.csv.
+
+**v3 C5: v2 is no worse on heating (median paired peak heat-rate and heat-load ratios ≤ 1.10)**
+
+Verdict **supported** (status: met). Experiment: v3 confirmatory study (v3 section 8.2).
+
+- Question: Is v2 no worse on heating (median paired ratio ≤ 1.10)?
+- Design: median over v2's flights of the paired ratios v2 / classical (same case and atmosphere) of peak heat rate and of heat load; met when both ≤ 1.10
+- Data on Drive: 1,280 v2 flights paired with classical's
+- Result: peak heat rate ratio 0.986, heat load ratio 1.010
+- Checked against Drive: T05 C5: 5 of 5 cells equal
+- Source: v3 04_flights/flights.csv (= the result JSONs); configs/v3_testset.csv at f0094aa6 (feasibility); analyze_v3 at f0094aa6 (hboot, criteria); Drive tables T03, T04, T05
+- Caveats: Learned arms at 4.5 g, MPPI repetition 0; classical flown once per condition and repeated over seeds. The test set's feasibility flags come from the frozen commit's configs/v3_testset.csv, identical to Drive's 01_testset/v3_testset.csv.
+
+**v3 C6: v2 is stable across seeds (success@5km range ≤ 10 pp in every atmosphere)**
+
+Verdict **supported** (status: met). Experiment: v3 confirmatory study (v3 section 8.2).
+
+- Question: Is v2 stable across seeds (success@5km range ≤ 10 pp)?
+- Design: per atmosphere, the range over seeds of v2's success@5km; met when ≤ 10 pp in all four
+- Data on Drive: v2, 5 seeds
+- Result: nominal 1.6 pp, thin ×0.88 0.0 pp, dense ×1.12 0.0 pp, ×0.78 / L/D ×0.80 0.0 pp
+- Checked against Drive: T05 C6: 5 of 5 cells equal
+- Source: v3 04_flights/flights.csv (= the result JSONs); configs/v3_testset.csv at f0094aa6 (feasibility); analyze_v3 at f0094aa6 (hboot, criteria); Drive tables T03, T04, T05
+- Caveats: Learned arms at 4.5 g, MPPI repetition 0; classical flown once per condition and repeated over seeds. The test set's feasibility flags come from the frozen commit's configs/v3_testset.csv, identical to Drive's 01_testset/v3_testset.csv.
+
+**v3 C7: The ensemble matters: v2's 5 members beat a single member (secondary)**
+
+Verdict **not supported** (status: not met). Experiment: v3 confirmatory study (v3 section 8.2).
+
+- Question: Does the ensemble matter (secondary)?
+- Design: v2 − v2single, success@5km (pp) at 4.5 g, 64 cases × 4 atmospheres, seeds [0, 1, 2, 3, 4]; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; random seed 17 pooled, 18-21 per atmosphere); met: > 0 with the 95% interval above 0, Holm p < 0.05 over C1, C2, C7
+- Data on Drive: 1,280 flights of v2, 1,280 of v2single
+- Result: v2 − single member success@5km -0.1 pp [-0.5, +0.0] (p = 1, Holm p = 1)
+- Checked against Drive: T05 C7: 5 of 5 cells equal; T03 v2 | v2single | success5 | all: 4 of 4 cells equal
+- Source: v3 04_flights/flights.csv (= the result JSONs); configs/v3_testset.csv at f0094aa6 (feasibility); analyze_v3 at f0094aa6 (hboot, criteria); Drive tables T03, T04, T05
+- Caveats: Learned arms at 4.5 g, MPPI repetition 0; classical flown once per condition and repeated over seeds. The test set's feasibility flags come from the frozen commit's configs/v3_testset.csv, identical to Drive's 01_testset/v3_testset.csv. Seed-level t-test (5 seeds; a post-freeze check, the v5 audit's A1, not v3's plan): [-0.3, +0.1], agrees with the bootstrap. Median miss -0.16 km [-0.33, -0.01]. P90 miss -0.34 km [-0.57, -0.05].
+
+**v3 Bridge: v3 reproduces v2's first run (v2 at 8 g, seed 0, the 16 bridge cases: median miss within 1 km of v2's in every atmosphere)**
+
+Verdict **supported** (status: met). Experiment: v3 confirmatory study (v3 section 8.2).
+
+- Question: Does v3 reproduce v2's first run (seed 0, 8 g, 16 bridge cases)?
+- Design: v2 at 8 g, seed 0, cases 0-15 (the frozen test set's 'bridge' set, v2's 16 cases): median miss per atmosphere against v2's first run (nominal 0.90, thin ×0.88 1.29, dense ×1.12 1.89, ×0.78 / L/D ×0.80 2.42 km, analyze_v3.BRIDGE_REF_MEDIAN_KM); met when within 1.0 km in all four
+- Data on Drive: 64 v2 flights at 8 g
+- Result: nominal 1.23 vs 0.90 km, thin ×0.88 1.24 vs 1.29 km, dense ×1.12 1.76 vs 1.89 km, ×0.78 / L/D ×0.80 2.22 vs 2.42 km
+- Checked against Drive: T05 Bridge: 5 of 5 cells equal
+- Source: v3 04_flights/flights.csv (= the result JSONs); configs/v3_testset.csv at f0094aa6 (feasibility); analyze_v3 at f0094aa6 (hboot, criteria); Drive tables T03, T04, T05
+- Caveats: Learned arms at 4.5 g, MPPI repetition 0; classical flown once per condition and repeated over seeds. The test set's feasibility flags come from the frozen commit's configs/v3_testset.csv, identical to Drive's 01_testset/v3_testset.csv. The reference medians are typed into analyze_v3; all four equal v2's closed_loop_summary.csv (v2 rows, 2 decimals).
+
+#### v4
+
+**v4 P1: What the MPPI planner adds over classical guidance when both use nominal physics**
+
+Verdict **estimate** (status: estimate). Experiment: gap decomposition (RQ1).
+
+- Question: How much does the planner add? (MPPI + nominal physics − classical)
+- Design: MPPI + nominal physics − classical, success@5km in pp, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4] (deterministic arms flown once, repeated over seeds); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'P1|('mppi_nominal', '4.5g')|('classical', 'own')|success5'; per-seed McNemar tests; estimate (no pass/fail)
+- Data on Drive: 1280 of 1280 flights of A, 256 of B
+- Result: success@5km -5.9 pp [-10.6, -1.3] pooled; nominal +45.9 [+33.1, +57.8], thin ×0.88 +17.5 [+7.5, +27.5], dense ×1.12 -84.4 [-91.9, -76.6], ×0.78 / L/D ×0.80 -2.5 [-8.4, +2.5]
+- Checked against Drive: T05 P1: 10 of 10 cells equal; T04 P1 | success5 | all: 12 of 12 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 P2: v2's learned model, not the planner, carries the gain: v2 beats MPPI with nominal physics**
+
+Verdict **supported** (status: met). Experiment: gap decomposition (RQ1).
+
+- Question: Does the learned model add beyond the planner? (v2 − MPPI + nominal physics)
+- Design: v2 ensemble − MPPI + nominal physics, success@5km in pp, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4] (deterministic arms flown once, repeated over seeds); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'P2|('v2', '4.5g')|('mppi_nominal', '4.5g')|success5'; per-seed McNemar tests; met: > 0, 95% interval above 0, same sign in ≥ n−1 seeds, Holm p < 0.05 in RQ1 (P2, P4, P5)
+- Data on Drive: 1280 of 1280 flights of A, 1280 of B
+- Result: success@5km +59.9 pp [+56.5, +63.2], holds in 5/5 seeds (p = 0.0001, Holm p = 0.0003, seeds holding 5/5)
+- Checked against Drive: T05 P2: 10 of 10 cells equal; T04 P2 | success5 | all: 12 of 12 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 P5: v2's learned corrections matter: v2 beats MPPI with v2's own physics prior**
+
+Verdict **supported** (status: met). Experiment: gap decomposition (RQ1).
+
+- Question: Do the learned corrections matter? (v2 − MPPI + v2's physics prior)
+- Design: v2 ensemble − MPPI + v2's physics prior, success@5km in pp, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4] (deterministic arms flown once, repeated over seeds); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'P5|('v2', '4.5g')|('mppi_prior', '4.5g')|success5'; per-seed McNemar tests; met: > 0, 95% interval above 0, same sign in ≥ n−1 seeds, Holm p < 0.05 in RQ1 (P2, P4, P5)
+- Data on Drive: 1280 of 1280 flights of A, 1280 of B
+- Result: success@5km +71.0 pp [+67.2, +74.8], holds in 5/5 seeds (p = 0.0001, Holm p = 0.0003, seeds holding 5/5)
+- Checked against Drive: T05 P5: 10 of 10 cells equal; T04 P5 | success5 | all: 12 of 12 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 P3: v2's model is as good as the true physics for planning (within ±5 pp everywhere)**
+
+Verdict **supported** (status: met). Experiment: gap decomposition (RQ1).
+
+- Question: Is v2's model close to a perfect one? (MPPI + true physics − v2, equivalent within ±5 pp)
+- Design: MPPI + true physics − v2 ensemble, success@5km in pp, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4] (deterministic arms flown once, repeated over seeds); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'P3|('mppi_truth', '4.5g')|('v2', '4.5g')|success5'; per-seed McNemar tests; met: every atmosphere's 90% interval inside ±5 pp (equivalence)
+- Data on Drive: 1280 of 1280 flights of A, 1280 of B
+- Result: nominal +0.0 (90% [+0.0, +0.0]), thin ×0.88 -0.6 (90% [-1.9, +0.0]), dense ×1.12 -0.3 (90% [-1.9, +1.2]), ×0.78 / L/D ×0.80 -0.3 (90% [-1.2, +0.0])
+- Checked against Drive: T05 P3: 10 of 10 cells equal; T04 P3 | success5 | all: 12 of 12 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 P4: Classical guidance suffers from its model: knowing true density and mass helps it**
+
+Verdict **contradicted** (status: not met). Experiment: gap decomposition (RQ1).
+
+- Question: Does the classical controller suffer from its model? (knowing true density & mass − classical; a lower bound: its predictor keeps the nominal L/D)
+- Design: classical, knows density & mass − classical, success@5km in pp, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4] (deterministic arms flown once, repeated over seeds); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'P4|('classical_oracle', 'own')|('classical', 'own')|success5'; per-seed McNemar tests; met: > 0 with the 95% interval above 0, Holm p < 0.05 in RQ1 (P2, P4, P5)
+- Data on Drive: 256 of 256 flights of A, 256 of B
+- Result: success@5km -5.1 pp [-7.8, -2.7]; nominal +0.0 [+0.0, +0.0], thin ×0.88 -12.5 [-21.9, -4.7], dense ×1.12 -3.1 [-7.8, +0.0], ×0.78 / L/D ×0.80 -4.7 [-10.9, +0.0] (p = 0.0001, Holm p = 0.0003)
+- Checked against Drive: T05 P4: 10 of 10 cells equal; T04 P4 | success5 | all: 12 of 12 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 P6: How the classical → v2 gap splits between planner and model**
+
+Verdict **estimate** (status: estimate). Experiment: gap decomposition (RQ1).
+
+- Question: Decomposition: planner and model shares of the classical → v2 gap
+- Design: T06: the classical → v2 gap at 4.5 g and at the matched load, split into planner (MPPI + nominal physics − classical) and model (v2 − MPPI + nominal physics); shares with intervals from one shared resample stream per load and metric ('gap|&lt;load>|&lt;metric>'), 10,000 resamples
+- Data on Drive: v2, MPPI + nominal physics, classical: 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4]
+- Result: success5 @4.5g: planner -0.11 [-0.21, -0.02], model 1.11 [1.02, 1.21]; log_miss @4.5g: planner -0.12 [-0.21, -0.04], model 1.12 [1.04, 1.21]; success5 @matched: planner 0.02 [-0.09, 0.12], model 0.98 [0.88, 1.09]; log_miss @matched: planner 0.01 [-0.09, 0.10], model 0.99 [0.90, 1.09]
+- Checked against Drive: T05 P6: 10 of 10 cells equal; T06: in the reproduction gate (340 of 340 cells equal)
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 L1: v2 at the matched load flies at classical's peak g (within +0.1 g in every atmosphere)**
+
+Verdict **supported** (status: met). Experiment: load curve (RQ2).
+
+- Question: Is the matched arm really matched? (v2@matched mean peak g ≤ classical's + 0.1 g)
+- Design: L1: mean peak g of v2 at the matched limit (classical's own peak g per condition) minus classical's, per atmosphere; met when ≤ +0.1 g in all four
+- Data on Drive: 5,376 v2 flights over 5 loads
+- Result: nominal -0.20 g, thin ×0.88 -0.25 g, dense ×1.12 -0.14 g, ×0.78 / L/D ×0.80 -0.26 g
+- Checked against Drive: T05 L1: 10 of 10 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 L2: v2 beats classical at the same load**
+
+Verdict **supported** (status: met). Experiment: load curve (RQ2).
+
+- Question: Does v2 beat classical at matched load? (v2@matched − classical)
+- Design: v2 ensemble @matched − classical, success@5km in pp, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4] (deterministic arms flown once, repeated over seeds); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'total@matched|('v2', 'matched')|('classical', 'own')|success5'; per-seed McNemar tests; met: > 0, 95% interval above 0, same sign in ≥ n−1 seeds, classical not significantly better in any atmosphere, Holm p < 0.05 (RQ2); valid only if L1 holds
+- Data on Drive: 1280 of 1280 flights of A, 256 of B
+- Result: success@5km +52.8 pp [+47.3, +58.0], holds in 5/5 seeds; classical significantly better in: none (p = 0.0001, Holm p = 0.0001, seeds holding 5/5)
+- Checked against Drive: T05 L2: 10 of 10 cells equal; T04 total@matched | success5 | all: 12 of 12 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 L3: What extra load buys v2**
+
+Verdict **estimate** (status: estimate). Experiment: load curve (RQ2).
+
+- Question: What does load buy? (v2: success@5km and mean log miss against mean peak g)
+- Design: T07: v2 at the matched limit and at 3.5, 4, 4.5 and 8 g (8 g: v3, seed 0), with classical and MPPI + nominal physics: mean peak g, success@5km and @2km, mean log miss, median miss
+- Data on Drive: 5,376 v2 flights over 5 loads
+- Result: matched: 3.48 g, 95.4%, log miss 0.65; 3.5g: 3.42 g, 93.5%, log miss 0.72; 4g: 3.71 g, 95.2%, log miss 0.62; 4.5g: 4.10 g, 96.6%, log miss 0.48; 8g: 5.65 g, 97.3%, log miss 0.35
+- Checked against Drive: T05 L3: 10 of 10 cells equal; T07 (5 rows): 45 of 45 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 A1_inputs_v1: Necessary: removing 'encoder inputs = v1's 10 features (no sin/cos bank, log a_D, measured aero)' from v2's recipe (R0) makes it miss more**
+
+Verdict **not supported** (status: not met). Experiment: ablations (RQ3).
+
+- Question: Necessary: encoder inputs = v1's 10 features (no sin/cos bank, log a_D, measured aero)
+- Design: A1_inputs_v1 against R0 (v2 recipe, 1 member) at 4.5 g, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4]; mean paired difference of ln(miss) (variant − reference), paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'abl|A1_inputs_v1|log_miss'; met: > 0 with the 95% interval above 0 and the same sign in at least n−1 seeds (per-seed sign tests), and Holm p < 0.05 over the 13 variants
+- Data on Drive: 1280 of 1280 variant flights, 1280 reference; 2,453,891 parameters per member
+- Result: log miss vs R0 +0.062 [-0.089, +0.201] (×1.06 geometric-mean miss), holds in 3/5 seeds (p = 0.381, Holm p = 1, seeds holding 3/5)
+- Checked against Drive: T05 A1_inputs_v1: 10 of 10 cells equal; T08 A1_inputs_v1: 28 of 28 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05, T08
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 A1b_no_measured_aero: Necessary: removing 'no measured-aero inputs (cD_meas, cL_meas)' from v2's recipe (R0) makes it miss more**
+
+Verdict **not supported** (status: not met). Experiment: ablations (RQ3).
+
+- Question: Necessary: no measured-aero inputs (cD_meas, cL_meas)
+- Design: A1b_no_measured_aero against R0 (v2 recipe, 1 member) at 4.5 g, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4]; mean paired difference of ln(miss) (variant − reference), paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'abl|A1b_no_measured_aero|log_miss'; met: > 0 with the 95% interval above 0 and the same sign in at least n−1 seeds (per-seed sign tests), and Holm p < 0.05 over the 13 variants
+- Data on Drive: 1280 of 1280 variant flights, 1280 reference; 2,454,275 parameters per member
+- Result: log miss vs R0 +0.171 [+0.028, +0.310] (×1.19 geometric-mean miss), holds in 4/5 seeds (p = 0.0196, Holm p = 0.157, seeds holding 4/5)
+- Checked against Drive: T05 A1b_no_measured_aero: 10 of 10 cells equal; T08 A1b_no_measured_aero: 28 of 28 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05, T08
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 A2_memory_35s: Necessary: removing 'encoder receptive field 120 s -> 35 s (band 3)' from v2's recipe (R0) makes it miss more**
+
+Verdict **not supported** (status: not met). Experiment: ablations (RQ3).
+
+- Question: Necessary: encoder receptive field 120 s -> 35 s (band 3)
+- Design: A2_memory_35s against R0 (v2 recipe, 1 member) at 4.5 g, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4]; mean paired difference of ln(miss) (variant − reference), paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'abl|A2_memory_35s|log_miss'; met: > 0 with the 95% interval above 0 and the same sign in at least n−1 seeds (per-seed sign tests), and Holm p < 0.05 over the 13 variants
+- Data on Drive: 1280 of 1280 variant flights, 1280 reference; 2,454,531 parameters per member
+- Result: log miss vs R0 +0.003 [-0.059, +0.068] (×1.00 geometric-mean miss), holds in 2/5 seeds (p = 0.938, Holm p = 1, seeds holding 2/5)
+- Checked against Drive: T05 A2_memory_35s: 10 of 10 cells equal; T08 A2_memory_35s: 28 of 28 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05, T08
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 A3_blind_prober: Necessary: removing 'prober sees the latent only, not the rollout's h and V' from v2's recipe (R0) makes it miss more**
+
+Verdict **not supported** (status: not met). Experiment: ablations (RQ3).
+
+- Question: Necessary: prober sees the latent only, not the rollout's h and V
+- Design: A3_blind_prober against R0 (v2 recipe, 1 member) at 4.5 g, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4]; mean paired difference of ln(miss) (variant − reference), paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'abl|A3_blind_prober|log_miss'; met: > 0 with the 95% interval above 0 and the same sign in at least n−1 seeds (per-seed sign tests), and Holm p < 0.05 over the 13 variants
+- Data on Drive: 1280 of 1280 variant flights, 1280 reference; 2,454,275 parameters per member
+- Result: log miss vs R0 -0.099 [-0.227, +0.022] (×0.91 geometric-mean miss), holds in 2/5 seeds (p = 0.12, Holm p = 0.719, seeds holding 2/5)
+- Checked against Drive: T05 A3_blind_prober: 10 of 10 cells equal; T08 A3_blind_prober: 28 of 28 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05, T08
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 A4_train_T24: Necessary: removing 'v1's training horizons (stage 1 T = 24, stage 2 T = 16)' from v2's recipe (R0) makes it miss more**
+
+Verdict **supported** (status: met). Experiment: ablations (RQ3).
+
+- Question: Necessary: v1's training horizons (stage 1 T = 24, stage 2 T = 16)
+- Design: A4_train_T24 against R0 (v2 recipe, 1 member) at 4.5 g, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4]; mean paired difference of ln(miss) (variant − reference), paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'abl|A4_train_T24|log_miss'; met: > 0 with the 95% interval above 0 and the same sign in at least n−1 seeds (per-seed sign tests), and Holm p < 0.05 over the 13 variants
+- Data on Drive: 1280 of 1280 variant flights, 1280 reference; 2,454,531 parameters per member
+- Result: log miss vs R0 +0.377 [+0.243, +0.514] (×1.46 geometric-mean miss), holds in 5/5 seeds (p = 0.0001, Holm p = 0.0013, seeds holding 5/5)
+- Checked against Drive: T05 A4_train_T24: 10 of 10 cells equal; T08 A4_train_T24: 28 of 28 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05, T08
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 A5_sigreg_pooled: Necessary: removing 'v1's SIGReg: pooled over time, lambda 0.02' from v2's recipe (R0) makes it miss more**
+
+Verdict **not supported** (status: not met). Experiment: ablations (RQ3).
+
+- Question: Necessary: v1's SIGReg: pooled over time, lambda 0.02
+- Design: A5_sigreg_pooled against R0 (v2 recipe, 1 member) at 4.5 g, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4]; mean paired difference of ln(miss) (variant − reference), paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'abl|A5_sigreg_pooled|log_miss'; met: > 0 with the 95% interval above 0 and the same sign in at least n−1 seeds (per-seed sign tests), and Holm p < 0.05 over the 13 variants
+- Data on Drive: 1280 of 1280 variant flights, 1280 reference; 2,454,531 parameters per member
+- Result: log miss vs R0 -0.008 [-0.101, +0.081] (×0.99 geometric-mean miss), holds in 2/5 seeds (p = 0.843, Holm p = 1, seeds holding 2/5)
+- Checked against Drive: T05 A5_sigreg_pooled: 10 of 10 cells equal; T08 A5_sigreg_pooled: 28 of 28 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05, T08
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 A6_latent_32: Necessary: removing 'latent 64 -> 32' from v2's recipe (R0) makes it miss more**
+
+Verdict **supported** (status: met). Experiment: ablations (RQ3).
+
+- Question: Necessary: latent 64 -> 32
+- Design: A6_latent_32 against R0 (v2 recipe, 1 member) at 4.5 g, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4]; mean paired difference of ln(miss) (variant − reference), paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'abl|A6_latent_32|log_miss'; met: > 0 with the 95% interval above 0 and the same sign in at least n−1 seeds (per-seed sign tests), and Holm p < 0.05 over the 13 variants
+- Data on Drive: 1280 of 1280 variant flights, 1280 reference; 2,433,987 parameters per member
+- Result: log miss vs R0 +0.081 [+0.024, +0.139] (×1.08 geometric-mean miss), holds in 5/5 seeds (p = 0.0054, Holm p = 0.0486, seeds holding 5/5)
+- Checked against Drive: T05 A6_latent_32: 10 of 10 cells equal; T08 A6_latent_32: 28 of 28 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05, T08
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 A7a_size_250k: Necessary: removing 'about 250k parameters (widths scaled ~10x down)' from v2's recipe (R0) makes it miss more**
+
+Verdict **supported** (status: met). Experiment: size curve (RQ3).
+
+- Question: Necessary: about 250k parameters (widths scaled ~10x down)
+- Design: A7a_size_250k against R0 (v2 recipe, 1 member) at 4.5 g, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4]; mean paired difference of ln(miss) (variant − reference), paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'abl|A7a_size_250k|log_miss'; met: > 0 with the 95% interval above 0 and the same sign in at least n−1 seeds (per-seed sign tests), and Holm p < 0.05 over the 13 variants
+- Data on Drive: 1280 of 1280 variant flights, 1280 reference; 253,211 parameters per member
+- Result: log miss vs R0 +0.229 [+0.151, +0.300] (×1.26 geometric-mean miss), holds in 5/5 seeds (p = 0.0001, Holm p = 0.0013, seeds holding 5/5)
+- Checked against Drive: T05 A7a_size_250k: 10 of 10 cells equal; T08 A7a_size_250k: 28 of 28 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05, T08
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 A7b_size_33k: Necessary: removing 'about 33k parameters (v1's size)' from v2's recipe (R0) makes it miss more**
+
+Verdict **supported** (status: met). Experiment: size curve (RQ3).
+
+- Question: Necessary: about 33k parameters (v1's size)
+- Design: A7b_size_33k against R0 (v2 recipe, 1 member) at 4.5 g, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4]; mean paired difference of ln(miss) (variant − reference), paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'abl|A7b_size_33k|log_miss'; met: > 0 with the 95% interval above 0 and the same sign in at least n−1 seeds (per-seed sign tests), and Holm p < 0.05 over the 13 variants
+- Data on Drive: 1280 of 1280 variant flights, 1280 reference; 32,027 parameters per member
+- Result: log miss vs R0 +0.513 [+0.407, +0.642] (×1.67 geometric-mean miss), holds in 5/5 seeds (p = 0.0001, Holm p = 0.0013, seeds holding 5/5)
+- Checked against Drive: T05 A7b_size_33k: 10 of 10 cells equal; T08 A7b_size_33k: 28 of 28 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05, T08
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 A8_actions_v1: Necessary: removing 'v1's action input: 7-command window, u / sigma_max only' from v2's recipe (R0) makes it miss more**
+
+Verdict **not supported** (status: not met). Experiment: ablations (RQ3).
+
+- Question: Necessary: v1's action input: 7-command window, u / sigma_max only
+- Design: A8_actions_v1 against R0 (v2 recipe, 1 member) at 4.5 g, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4]; mean paired difference of ln(miss) (variant − reference), paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'abl|A8_actions_v1|log_miss'; met: > 0 with the 95% interval above 0 and the same sign in at least n−1 seeds (per-seed sign tests), and Holm p < 0.05 over the 13 variants
+- Data on Drive: 1280 of 1280 variant flights, 1280 reference; 2,453,571 parameters per member
+- Result: log miss vs R0 +0.089 [-0.016, +0.196] (×1.09 geometric-mean miss), holds in 4/5 seeds (p = 0.0926, Holm p = 0.648, seeds holding 4/5)
+- Checked against Drive: T05 A8_actions_v1: 10 of 10 cells equal; T08 A8_actions_v1: 28 of 28 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05, T08
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 B1_v1_plus_inputs: Sufficient: adding 'v1 + the five v2 input features' to v1 makes it miss less**
+
+Verdict **not supported** (status: not met). Experiment: ablations (RQ3).
+
+- Question: Sufficient: v1 + the five v2 input features
+- Design: B1_v1_plus_inputs against v1 at 4.5 g, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4]; mean paired difference of ln(miss) (variant − reference), paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'abl|B1_v1_plus_inputs|log_miss'; met: < 0 with the 95% interval below 0 and the same sign in at least n−1 seeds (per-seed sign tests), and Holm p < 0.05 over the 13 variants; gap closed = (v1 − B1_v1_plus_inputs) / (v1 − R0), 'sufficient on its own' when ≥ 0.5 with its interval above 0
+- Data on Drive: 1280 of 1280 variant flights, 1280 reference; 33,155 parameters per member
+- Result: log miss vs v1 -0.127 [-0.308, +0.045], holds in 4/5 seeds; gap closed 0.08 [-0.03, 0.19] -> not sufficient on its own (p = 0.152, Holm p = 0.762, seeds holding 4/5)
+- Checked against Drive: T05 B1_v1_plus_inputs: 10 of 10 cells equal; T08 B1_v1_plus_inputs: 28 of 28 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05, T08
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 B2_v1_plus_state_prober: Sufficient: adding 'v1's prober also sees the rollout's h and V' to v1 makes it miss less**
+
+Verdict **not supported** (status: not met). Experiment: ablations (RQ3).
+
+- Question: Sufficient: v1's prober also sees the rollout's h and V
+- Design: B2_v1_plus_state_prober against v1 at 4.5 g, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4]; mean paired difference of ln(miss) (variant − reference), paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'abl|B2_v1_plus_state_prober|log_miss'; met: < 0 with the 95% interval below 0 and the same sign in at least n−1 seeds (per-seed sign tests), and Holm p < 0.05 over the 13 variants; gap closed = (v1 − B2_v1_plus_state_prober) / (v1 − R0), 'sufficient on its own' when ≥ 0.5 with its interval above 0
+- Data on Drive: 1280 of 1280 variant flights, 1280 reference; 32,803 parameters per member
+- Result: log miss vs v1 -0.094 [-0.253, +0.067], holds in 3/5 seeds; gap closed 0.06 [-0.04, 0.15] -> not sufficient on its own (p = 0.247, Holm p = 0.988, seeds holding 3/5)
+- Checked against Drive: T05 B2_v1_plus_state_prober: 10 of 10 cells equal; T08 B2_v1_plus_state_prober: 28 of 28 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05, T08
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 B3_v1_plus_memory_120s: Sufficient: adding 'v1's TCNs with a 120 s receptive field' to v1 makes it miss less**
+
+Verdict **contradicted** (status: not met). Experiment: ablations (RQ3).
+
+- Question: Sufficient: v1's TCNs with a 120 s receptive field
+- Design: B3_v1_plus_memory_120s against v1 at 4.5 g, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4]; mean paired difference of ln(miss) (variant − reference), paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'abl|B3_v1_plus_memory_120s|log_miss'; met: < 0 with the 95% interval below 0 and the same sign in at least n−1 seeds (per-seed sign tests), and Holm p < 0.05 over the 13 variants; gap closed = (v1 − B3_v1_plus_memory_120s) / (v1 − R0), 'sufficient on its own' when ≥ 0.5 with its interval above 0
+- Data on Drive: 1280 of 1280 variant flights, 1280 reference; 40,451 parameters per member
+- Result: log miss vs v1 +0.209 [+0.077, +0.339], holds in 0/5 seeds; gap closed -0.13 [-0.23, -0.05] -> not sufficient on its own (p = 0.0028, Holm p = 0.028, seeds holding 0/5)
+- Checked against Drive: T05 B3_v1_plus_memory_120s: 10 of 10 cells equal; T08 B3_v1_plus_memory_120s: 28 of 28 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05, T08
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 R0-check: Retraining v2's recipe reproduces v3's v2single (within ±3 pp per atmosphere)**
+
+Verdict **supported** (status: met). Experiment: checks.
+
+- Question: Does retraining reproduce v3's v2single? (R0 − v2single within ±3 pp per atmosphere)
+- Design: success@5km of R0 (v2's recipe retrained with one member) minus v3's v2single, per atmosphere, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4]; met when |difference| ≤ 3 pp in all four
+- Data on Drive: R0 and v2single at 4.5 g
+- Result: nominal +0.0 pp, thin ×0.88 +0.0 pp, dense ×1.12 +0.0 pp, ×0.78 / L/D ×0.80 +0.0 pp
+- Checked against Drive: T05 R0-check: 10 of 10 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 M: Open-loop prediction error predicts closed-loop miss across the 15 models**
+
+Verdict **estimate** (status: estimate). Experiment: mechanism (RQ3).
+
+- Question: Mechanism: does open-loop error predict closed-loop log miss across the 15 models?
+- Design: Spearman ρ across R0, the 13 variants and v1 between the open-loop median landing-point error (test split, 300 s to go; 03_open_loop) and the closed-loop mean log miss, each averaged over seeds; interval by resampling seeds (10,000 resamples, stream crc32('mechanism'))
+- Data on Drive: 15 models × 5 seeds
+- Result: Spearman rho +0.77 [+0.65, +0.89] over 15 models (open loop at 300 s, test split)
+- Checked against Drive: T05 M: 10 of 10 cells equal; T10 and ρ: in the reproduction gate
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single.
+
+**v4 size: Model size matters: both smaller models miss more than R0**
+
+Verdict **supported** (status: met). Experiment: size curve (RQ3).
+
+- Question: How does v2's recipe degrade as the model shrinks? (R0 → about 250k → about 33k parameters per member)
+- Design: A7a and A7b against R0, as in the ablations (paired log miss, Holm over the 13 variants)
+- Data on Drive: R0: 2,454,531; A7a_size_250k: 253,211; A7b_size_33k: 32,027 parameters per member
+- Result: A7a_size_250k log miss +0.229 [+0.151, +0.300] (×1.26 miss), success@5km 96.3% (-0.4 pp); A7b_size_33k log miss +0.513 [+0.407, +0.642] (×1.67 miss), success@5km 95.9% (-0.8 pp)
+- Checked against Drive: T08 A7a_size_250k, A7b_size_33k: 56 of 56 cells equal
+- Source: v3 and v4 04_flights/flights.csv (= the result JSONs); analyze_v4 at 25658086 (analyze.comp, criteria); Drive tables T04, T05, T08; 02_models/&lt;variant>/seed_0/variant.json (parameter counts)
+- Caveats: v4's E0b re-flight of v3's learned arms passed (outcome agreement 1.0; v1's mean paired log-miss difference +0.006, the GPU-nondeterminism floor), so v3's flights at 4.5 g stand in for v1, v2 and v2single. Parameter counts are the frozen models' own records, not recounted.
+
+**v4 case10: Case 10 is a planner/model failure, not a test-set artefact (descriptive)**
+
+Verdict **estimate** (status: estimate). Experiment: case 10 (RQ4).
+
+- Question: Why do the learned planners fail on case 10? (descriptive)
+- Design: T11 part by_arm: every arm's success@5km and median miss on case 10; part diag: per diagnostic flight, where it separates from classical and what the planner predicted (decision-log telemetry)
+- Data on Drive: 544 flights on the case; the diag part's telemetry was not re-read
+- Result: classical@own 100% of 4; mppi_nominal@4.5g 20% of 20; mppi_nominal@matched 5% of 20; mppi_truth@4.5g 50% of 20; v2@3.5g 0% of 20; v2@4.5g 60% of 20; v2@4g 0% of 20; v2@8g 100% of 4; v2@matched 35% of 20; v2single@4.5g 65% of 20
+- Checked against Drive: T11 (128 rows): 384 of 384 cells equal
+- Source: flights (by_arm, recomputed); T11 part diag (telemetry; Drive table only, not recomputed)
+- Caveats: The diagnostic half is reported from the Drive table, not recomputed.
+
+**v4 ensemble: The ensemble matters**
+
+Verdict **estimate** (status: estimate). Experiment: ensemble re-score (secondary).
+
+- Question: Does v2's 5-member ensemble beat a single member? (v3's C7 re-scored with v4's metrics)
+- Design: v2 ensemble − v2 single member at 4.5 g, 64 cases × 4 atmospheres × seeds [0, 1, 2, 3, 4]; paired log miss, success@2km and @5km; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream = crc32 of the comparison key and atmosphere), stream 'ens|&lt;metric>'; an estimate (no pass/fail)
+- Data on Drive: v3's v2 and v2single flights at 4.5 g
+- Result: log miss -0.039 [-0.135, +0.056]; success@5km -0.1 pp [-0.5, +0.0] (p = 0.425)
+- Checked against Drive: T13 (15 rows): 60 of 60 cells equal
+- Source: v3 flights; analyze_v4.ensemble_rescore; T13
+
+#### v5
+
+**v5 G1: v2 beats FNPEG (Lu 2014) on success@5km at 4.5 g**
+
+Verdict **not supported** (status: not met). Experiment: E1/E2 (RQ1).
+
+- Question: Does v2 beat FNPEG? (v2single − fnpeg)
+- Design: v2 single member − FNPEG (Lu 2014), success@5km (pp) on A256 at 4.5 g, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), B not significantly better in any atmosphere, Holm p < 0.05 over G1, G2, G4, G5; decided only when every paired flight exists
+- Data on Drive: 1,280 of 1,280 paired flights
+- Result: success@5km -0.2 pp [-1.3, +0.9], holds in 3/5 seeds; cases clustered across atmospheres [-1.7, +1.2]; nominal -0.9 [-3.7, +0.0], thin ×0.88 +0.0 [+0.0, +0.0], dense ×1.12 -1.2 [-4.7, +0.0], ×0.78 / L/D ×0.80 +1.6 [+0.0, +4.7] (p = 0.87, Holm p = 0.87, seeds holding 3/5)
+- Checked against Drive: T05 G1: 16 of 16 cells equal; T04 G1 | success5 | all: 27 of 27 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis)
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling. Seed-level t-test (5 seeds; a post-freeze check, v5 audit A1): [-0.6, +0.3], agrees with the bootstrap. v2single's A256 flights are v3's (flown at v3's frozen commit; v4's E0b re-flight matched them), the baselines' are v5's. On log miss the same comparison is +1.160 [+1.033, +1.287] (geometric-mean miss ×3.19), same sign in 5 of 5 seeds. Holm (RQ1) adjusts over 2 of the 4 planned hypotheses so far (G4, G5 not run); running them can only raise this p_holm, to at most 4 × p = 1.
+
+**v5 G2: v2 beats PredGuid (Bairstow 2006) on success@5km at 4.5 g**
+
+Verdict **supported** (status: met). Experiment: E1/E2 (RQ1).
+
+- Question: Does v2 beat PredGuid? (v2single − predguid)
+- Design: v2 single member − PredGuid (Bairstow 2006), success@5km (pp) on A256 at 4.5 g, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), B not significantly better in any atmosphere, Holm p < 0.05 over G1, G2, G4, G5; decided only when every paired flight exists
+- Data on Drive: 1,280 of 1,280 paired flights
+- Result: success@5km +20.9 pp [+17.0, +24.8], holds in 5/5 seeds; cases clustered across atmospheres [+16.7, +25.2]; nominal -0.9 [-3.7, +0.0], thin ×0.88 +7.8 [+1.6, +14.1], dense ×1.12 +9.7 [+1.6, +18.8], ×0.78 / L/D ×0.80 +67.2 [+56.2, +78.1] (p = 0.0001, Holm p = 0.0002, seeds holding 5/5)
+- Checked against Drive: T05 G2: 16 of 16 cells equal; T04 G2 | success5 | all: 27 of 27 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis)
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling. Seed-level t-test (5 seeds; a post-freeze check, v5 audit A1): [+20.5, +21.4], agrees with the bootstrap. v2single's A256 flights are v3's (flown at v3's frozen commit; v4's E0b re-flight matched them), the baselines' are v5's. On log miss the same comparison is -0.632 [-0.792, -0.471] (geometric-mean miss ×0.53), same sign in 5 of 5 seeds. Holm (RQ1) adjusts over 2 of the 4 planned hypotheses so far (G4, G5 not run); running them can only raise this p_holm, to at most 4 × p = 0.0004, below 0.05, so Holm cannot overturn this verdict.
+
+**v5 G4: v2 beats FNPEG at FNPEG's own realized load**
+
+Verdict **open** (status: not run). Experiment: E1/E2 (RQ1).
+
+- Question: Does v2 beat FNPEG at FNPEG's own load? (v2single@fnpeg_matched − fnpeg)
+- Design: v2 single member @fnpeg_matched − FNPEG (Lu 2014), success@5km (pp) on A256 at 4.5 g, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), B not significantly better in any atmosphere, Holm p < 0.05 over G1, G2, G4, G5; decided only when every paired flight exists
+- Data on Drive: no A256 flight of v2single@fnpeg_matched yet
+- Result: not run
+- Checked against Drive: T05 G4: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis)
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 G5: v2's learned model beats explicit parameter estimation (MPPI + filtered physics)**
+
+Verdict **open** (status: not run). Experiment: E1/E2 (RQ1).
+
+- Question: Does the learned model beat explicit estimation? (v2single − mppi_filtered)
+- Design: v2 single member − MPPI + filtered physics, success@5km (pp) on A256 at 4.5 g, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), B not significantly better in any atmosphere, Holm p < 0.05 over G1, G2, G4, G5; decided only when every paired flight exists
+- Data on Drive: no A256 flight of mppi_filtered yet
+- Result: not run
+- Checked against Drive: T05 G5: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis)
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling. v2single's A256 flights are v3's (flown at v3's frozen commit; v4's E0b re-flight matched them), the baselines' are v5's.
+
+**v5 G3: The load comparison is valid (FNPEG ≤ 4.6 g; the matched v2 arm ≤ FNPEG + 0.1 g)**
+
+Verdict **open** (status: not run). Experiment: E1/E2 (RQ1).
+
+- Question: Is the load comparison valid? (fnpeg mean peak g ≤ 4.6 g; matched arm ≤ fnpeg + 0.1 g, per atmosphere)
+- Design: mean peak g per atmosphere of FNPEG (≤ 4.6 g) and of v2single flown at FNPEG's realized peak g (≤ FNPEG's + 0.1 g); decided with G4's flights
+- Data on Drive: v2single@fnpeg_matched: 0 A256 flights
+- Result: not run
+- Checked against Drive: T05 G3: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis)
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 G6: The baselines are competent (gates V1-V4 pass)**
+
+Verdict **supported** (status: met). Experiment: E1/E2 (RQ1).
+
+- Question: Are the baselines competent? (V1-V4 passed; fnpeg and predguid vs classical per atmosphere)
+- Design: gates V1-V4 (FNPEG and PredGuid verification, 01_checks/V*.json) must pass; FNPEG − classical and PredGuid − classical per atmosphere (G6a, G6b) reported with it
+- Data on Drive: gate files on Drive: S0 (pass), V1 (pass), V2 (pass), V3 (pass), V4 (pass), E0 (pass)
+- Result: gates V1 pass, V2 pass, V3 pass, V4 pass, S0 pass, E0 pass; FNPEG (Lu 2014) − classical: nominal +46.9 [+34.4, +59.4], thin ×0.88 +76.6 [+65.6, +85.9], dense ×1.12 +9.4 [+3.1, +17.2], ×0.78 / L/D ×0.80 +84.4 [+75.0, +92.2]; PredGuid (Bairstow 2006) − classical: nominal +46.9 [+34.4, +59.4], thin ×0.88 +68.8 [+56.2, +79.7], dense ×1.12 -1.6 [-9.4, +6.2], ×0.78 / L/D ×0.80 +18.8 [+9.4, +29.7]
+- Checked against Drive: T05 G6: 16 of 16 cells equal; T04 G6a | success5 | all, G6b | success5 | all: 54 of 54 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis)
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 G7a: Exploratory variant of a baseline (no claim)**
+
+Verdict **estimate** (status: estimate). Experiment: explore arms (RQ1).
+
+- Question: What does the 90° handle cost FNPEG? (fnpeg_180 − fnpeg, exploratory)
+- Design: FNPEG |σ| ≤ 180° − FNPEG (Lu 2014), success@5km (pp) on A256 at 4.5 g, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; an estimate (exploratory, no pass/fail)
+- Data on Drive: 256 of 256 paired flights
+- Result: success@5km +0.0 pp [+0.0, +0.0]; cases clustered across atmospheres [+0.0, +0.0]; nominal +0.0 [+0.0, +0.0], thin ×0.88 +0.0 [+0.0, +0.0], dense ×1.12 +0.0 [+0.0, +0.0], ×0.78 / L/D ×0.80 +0.0 [+0.0, +0.0]
+- Checked against Drive: T05 G7a: 16 of 16 cells equal; T04 G7a | success5 | all: 27 of 27 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis)
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling. On log miss the same comparison is +0.006 [-0.058, +0.074] (geometric-mean miss ×1.01); both arms are deterministic, one flight per condition. So the explore arm fnpeg_180 is not FNPEG flown again: its misses differ slightly.
+
+**v5 G7b: Exploratory variant of a baseline (no claim)**
+
+Verdict **estimate** (status: estimate). Experiment: explore arms (RQ1).
+
+- Question: What does the 90° handle cost PredGuid? (predguid_180 − predguid, exploratory)
+- Design: PredGuid |σ| ≤ 180° − PredGuid (Bairstow 2006), success@5km (pp) on A256 at 4.5 g, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; an estimate (exploratory, no pass/fail)
+- Data on Drive: 256 of 256 paired flights
+- Result: success@5km +0.0 pp [-1.6, +1.6]; cases clustered across atmospheres [-1.6, +1.6]; nominal +0.0 [+0.0, +0.0], thin ×0.88 +0.0 [+0.0, +0.0], dense ×1.12 +0.0 [-6.2, +6.2], ×0.78 / L/D ×0.80 +0.0 [+0.0, +0.0]
+- Checked against Drive: T05 G7b: 16 of 16 cells equal; T04 G7b | success5 | all: 27 of 27 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis)
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 G7c: Exploratory variant of a baseline (no claim)**
+
+Verdict **estimate** (status: estimate). Experiment: explore arms (RQ1).
+
+- Question: How far is FNPEG from its own ceiling? (fnpeg_oracle − fnpeg, exploratory)
+- Design: FNPEG, true parameters − FNPEG (Lu 2014), success@5km (pp) on A256 at 4.5 g, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; an estimate (exploratory, no pass/fail)
+- Data on Drive: 256 of 256 paired flights
+- Result: success@5km +0.0 pp [+0.0, +0.0]; cases clustered across atmospheres [+0.0, +0.0]; nominal +0.0 [+0.0, +0.0], thin ×0.88 +0.0 [+0.0, +0.0], dense ×1.12 +0.0 [+0.0, +0.0], ×0.78 / L/D ×0.80 +0.0 [+0.0, +0.0]
+- Checked against Drive: T05 G7c: 16 of 16 cells equal; T04 G7c | success5 | all: 27 of 27 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis)
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 G7d: Exploratory variant of a baseline (no claim)**
+
+Verdict **estimate** (status: estimate). Experiment: explore arms (RQ1).
+
+- Question: What does the load relief cost or gain FNPEG? (fnpeg_norelief − fnpeg, exploratory)
+- Design: FNPEG, no load relief − FNPEG (Lu 2014), success@5km (pp) on A256 at 4.5 g, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; an estimate (exploratory, no pass/fail)
+- Data on Drive: 256 of 256 paired flights
+- Result: success@5km +0.0 pp [+0.0, +0.0]; cases clustered across atmospheres [+0.0, +0.0]; nominal +0.0 [+0.0, +0.0], thin ×0.88 +0.0 [+0.0, +0.0], dense ×1.12 +0.0 [+0.0, +0.0], ×0.78 / L/D ×0.80 +0.0 [+0.0, +0.0]
+- Checked against Drive: T05 G7d: 16 of 16 cells equal; T04 G7d | success5 | all: 27 of 27 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis)
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 G7e: Exploratory variant of a baseline (no claim)**
+
+Verdict **estimate** (status: estimate). Experiment: explore arms (RQ1).
+
+- Question: Does v2 beat FNPEG flown without load relief? (v2single − fnpeg_norelief, exploratory)
+- Design: v2 single member − FNPEG, no load relief, success@5km (pp) on A256 at 4.5 g, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; an estimate (exploratory, no pass/fail)
+- Data on Drive: 1,280 of 1,280 paired flights
+- Result: success@5km -0.2 pp [-1.3, +0.9]; cases clustered across atmospheres [-1.6, +1.2]; nominal -0.9 [-3.7, +0.0], thin ×0.88 +0.0 [+0.0, +0.0], dense ×1.12 -1.2 [-4.7, +0.0], ×0.78 / L/D ×0.80 +1.6 [+0.0, +4.7]
+- Checked against Drive: T05 G7e: 16 of 16 cells equal; T04 G7e | success5 | all: 27 of 27 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis)
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling. v2single's A256 flights are v3's (flown at v3's frozen commit; v4's E0b re-flight matched them), the baselines' are v5's. On log miss the same comparison is +1.133 [+1.006, +1.262] (geometric-mean miss ×3.10), same sign in 5 of 5 seeds.
+
+**v5 J-mlp_direct: v2's recipe (R0) beats the E3 world model mlp_direct (it misses less)**
+
+Verdict **open** (status: not run). Experiment: E3 (RQ2).
+
+- Question: Does R0 beat mlp_direct? (paired log miss mlp_direct − R0)
+- Design: each E3 world model − R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; mean paired ln(miss); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; J-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±0.15; J-mech: Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)
+- Data on Drive: 0 of 20 E3 models trained; no E3 flight yet
+- Result: not run
+- Checked against Drive: T05 J-mlp_direct: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T06
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 J-gru_direct: v2's recipe (R0) beats the E3 world model gru_direct (it misses less)**
+
+Verdict **open** (status: not run). Experiment: E3 (RQ2).
+
+- Question: Does R0 beat gru_direct? (paired log miss gru_direct − R0)
+- Design: each E3 world model − R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; mean paired ln(miss); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; J-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±0.15; J-mech: Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)
+- Data on Drive: 0 of 20 E3 models trained; no E3 flight yet
+- Result: not run
+- Checked against Drive: T05 J-gru_direct: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T06
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 J-gru_pi: v2's recipe (R0) beats the E3 world model gru_pi (it misses less)**
+
+Verdict **open** (status: not run). Experiment: E3 (RQ2).
+
+- Question: Does R0 beat gru_pi? (paired log miss gru_pi − R0)
+- Design: each E3 world model − R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; mean paired ln(miss); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; J-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±0.15; J-mech: Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)
+- Data on Drive: 0 of 20 E3 models trained; no E3 flight yet
+- Result: not run
+- Checked against Drive: T05 J-gru_pi: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T06
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 J-r0_nojepa: v2's recipe (R0) beats the E3 world model r0_nojepa (it misses less)**
+
+Verdict **open** (status: not run). Experiment: E3 (RQ2).
+
+- Question: Does R0 beat r0_nojepa? (paired log miss r0_nojepa − R0)
+- Design: each E3 world model − R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; mean paired ln(miss); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; J-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±0.15; J-mech: Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)
+- Data on Drive: 0 of 20 E3 models trained; no E3 flight yet
+- Result: not run
+- Checked against Drive: T05 J-r0_nojepa: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T06
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 J-equiv: The JEPA objective does not matter: r0_nojepa equivalent to R0 (90% interval inside the margin)**
+
+Verdict **open** (status: not run). Experiment: E3 (RQ2).
+
+- Question: Is r0_nojepa equivalent to R0?
+- Design: each E3 world model − R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; mean paired ln(miss); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; J-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±0.15; J-mech: Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)
+- Data on Drive: 0 of 20 E3 models trained; no E3 flight yet
+- Result: not run
+- Checked against Drive: T05 J-equiv: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T06
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 J-mech: Open-loop error predicts closed-loop miss across R0, v1 and the E3 models**
+
+Verdict **open** (status: not run). Experiment: E3 (RQ2).
+
+- Question: Does open-loop error predict closed-loop log miss?
+- Design: each E3 world model − R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; mean paired ln(miss); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; J-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±0.15; J-mech: Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)
+- Data on Drive: models with both open-loop and closed-loop data: 2 (R0 and v1 from v4)
+- Result: fewer than 3 models with both
+- Checked against Drive: T05 J-mech: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T06
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 R-dagger_fnpeg: v2 beats the RL policy dagger_fnpeg**
+
+Verdict **open** (status: not run). Experiment: E4 (RQ3).
+
+- Question: Does v2 beat dagger_fnpeg?
+- Design: v2single − each RL policy, success@5km on A256, RL training seeds [0, 1, 2, 3, 4] paired with v2's seeds; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; R-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over Tier 1 (dagger_fnpeg, bcppo_fnpeg, ppo_hist); R-imit: dagger_fnpeg − fnpeg; R-gap: fast environment − full simulator
+- Data on Drive: 0 of 15 Tier-1 policies trained; no E4 flight yet
+- Result: not run
+- Checked against Drive: T05 R-dagger_fnpeg: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T07, T07b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 R-bcppo_fnpeg: v2 beats the RL policy bcppo_fnpeg**
+
+Verdict **open** (status: not run). Experiment: E4 (RQ3).
+
+- Question: Does v2 beat bcppo_fnpeg?
+- Design: v2single − each RL policy, success@5km on A256, RL training seeds [0, 1, 2, 3, 4] paired with v2's seeds; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; R-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over Tier 1 (dagger_fnpeg, bcppo_fnpeg, ppo_hist); R-imit: dagger_fnpeg − fnpeg; R-gap: fast environment − full simulator
+- Data on Drive: 0 of 15 Tier-1 policies trained; no E4 flight yet
+- Result: not run
+- Checked against Drive: T05 R-bcppo_fnpeg: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T07, T07b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 R-ppo_hist: v2 beats the RL policy ppo_hist**
+
+Verdict **open** (status: not run). Experiment: E4 (RQ3).
+
+- Question: Does v2 beat ppo_hist?
+- Design: v2single − each RL policy, success@5km on A256, RL training seeds [0, 1, 2, 3, 4] paired with v2's seeds; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; R-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over Tier 1 (dagger_fnpeg, bcppo_fnpeg, ppo_hist); R-imit: dagger_fnpeg − fnpeg; R-gap: fast environment − full simulator
+- Data on Drive: 0 of 15 Tier-1 policies trained; no E4 flight yet
+- Result: not run
+- Checked against Drive: T05 R-ppo_hist: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T07, T07b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 R-imit: The imitation gap of DAgger behind its FNPEG expert**
+
+Verdict **open** (status: not run). Experiment: E4 (RQ3).
+
+- Question: Imitation gap (dagger_fnpeg − fnpeg, estimate)
+- Design: v2single − each RL policy, success@5km on A256, RL training seeds [0, 1, 2, 3, 4] paired with v2's seeds; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; R-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over Tier 1 (dagger_fnpeg, bcppo_fnpeg, ppo_hist); R-imit: dagger_fnpeg − fnpeg; R-gap: fast environment − full simulator
+- Data on Drive: 0 of 15 Tier-1 policies trained; no E4 flight yet
+- Result: not run
+- Checked against Drive: T05 R-imit: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T07, T07b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 R-gap: The RL policies' sim-to-sim gap**
+
+Verdict **open** (status: not run). Experiment: E4 (RQ3).
+
+- Question: Sim-to-sim gap (success@5km fast env − full simulator, same policy and A256 cases)
+- Design: v2single − each RL policy, success@5km on A256, RL training seeds [0, 1, 2, 3, 4] paired with v2's seeds; paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; R-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over Tier 1 (dagger_fnpeg, bcppo_fnpeg, ppo_hist); R-imit: dagger_fnpeg − fnpeg; R-gap: fast environment − full simulator
+- Data on Drive: 0 of 15 Tier-1 policies trained; no E4 flight yet
+- Result: not run
+- Checked against Drive: T05 R-gap: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T07, T07b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 Q1-classical: classical meets the ORB-1 accuracy requirement (P(miss ≤ 10 km), 90% lower bound ≥ 0.99865)**
+
+Verdict **contradicted** (status: not met). Experiment: ORB-1 (RQ4).
+
+- Question: Does classical meet the accuracy requirement? (P(miss ≤ 10 km) LCB ≥ 0.99865)
+- Design: ORB-1 (the frozen configs/benchmark_v5/ORB1.csv): Q1, the one-sided 90% Clopper-Pearson lower bound on P(miss ≤ 10 km) must reach 0.99865, a fail is final at 2 misses beyond 10 km; Q2, the share of flights within the crew g-duration limits (NASA-STD-3000, deconditioned crew) with its 95% interval, descriptive
+- Data on Drive: 1000 of 1000 block-1 cases flown (3000 in all three blocks)
+- Result: 1000 of 3000 cases flown, 33 beyond 10 km, LCB 0.95853
+- Checked against Drive: T05 Q1-classical: 16 of 16 cells equal; T08 ORB1 | classical | all: 10 of 10 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T08, T08b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 Q1-fnpeg: fnpeg meets the ORB-1 accuracy requirement (P(miss ≤ 10 km), 90% lower bound ≥ 0.99865)**
+
+Verdict **contradicted** (status: not met). Experiment: ORB-1 (RQ4).
+
+- Question: Does fnpeg meet the accuracy requirement? (P(miss ≤ 10 km) LCB ≥ 0.99865)
+- Design: ORB-1 (the frozen configs/benchmark_v5/ORB1.csv): Q1, the one-sided 90% Clopper-Pearson lower bound on P(miss ≤ 10 km) must reach 0.99865, a fail is final at 2 misses beyond 10 km; Q2, the share of flights within the crew g-duration limits (NASA-STD-3000, deconditioned crew) with its 95% interval, descriptive
+- Data on Drive: 1000 of 1000 block-1 cases flown (3000 in all three blocks)
+- Result: 1000 of 3000 cases flown, 2 beyond 10 km, LCB 0.99469
+- Checked against Drive: T05 Q1-fnpeg: 16 of 16 cells equal; T08 ORB1 | fnpeg | all: 10 of 10 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T08, T08b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 Q1-predguid: predguid meets the ORB-1 accuracy requirement (P(miss ≤ 10 km), 90% lower bound ≥ 0.99865)**
+
+Verdict **contradicted** (status: not met). Experiment: ORB-1 (RQ4).
+
+- Question: Does predguid meet the accuracy requirement? (P(miss ≤ 10 km) LCB ≥ 0.99865)
+- Design: ORB-1 (the frozen configs/benchmark_v5/ORB1.csv): Q1, the one-sided 90% Clopper-Pearson lower bound on P(miss ≤ 10 km) must reach 0.99865, a fail is final at 2 misses beyond 10 km; Q2, the share of flights within the crew g-duration limits (NASA-STD-3000, deconditioned crew) with its 95% interval, descriptive
+- Data on Drive: 1000 of 1000 block-1 cases flown (3000 in all three blocks)
+- Result: 1000 of 3000 cases flown, 195 beyond 10 km, LCB 0.78800
+- Checked against Drive: T05 Q1-predguid: 16 of 16 cells equal; T08 ORB1 | predguid | all: 10 of 10 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T08, T08b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 Q2-classical: classical's share of ORB-1 flights within the crew g-duration limits**
+
+Verdict **estimate** (status: estimate). Experiment: ORB-1 (RQ4).
+
+- Question: Does classical respect the crew g-duration limits? (descriptive)
+- Design: ORB-1 (the frozen configs/benchmark_v5/ORB1.csv): Q1, the one-sided 90% Clopper-Pearson lower bound on P(miss ≤ 10 km) must reach 0.99865, a fail is final at 2 misses beyond 10 km; Q2, the share of flights within the crew g-duration limits (NASA-STD-3000, deconditioned crew) with its 95% interval, descriptive
+- Data on Drive: 1000 of 1000 block-1 cases flown (3000 in all three blocks)
+- Result: 99.0% of flights compliant [98.2, 99.5]
+- Checked against Drive: T05 Q2-classical: 16 of 16 cells equal; T08 ORB1 | classical | all: 10 of 10 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T08, T08b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 Q2-fnpeg: fnpeg's share of ORB-1 flights within the crew g-duration limits**
+
+Verdict **estimate** (status: estimate). Experiment: ORB-1 (RQ4).
+
+- Question: Does fnpeg respect the crew g-duration limits? (descriptive)
+- Design: ORB-1 (the frozen configs/benchmark_v5/ORB1.csv): Q1, the one-sided 90% Clopper-Pearson lower bound on P(miss ≤ 10 km) must reach 0.99865, a fail is final at 2 misses beyond 10 km; Q2, the share of flights within the crew g-duration limits (NASA-STD-3000, deconditioned crew) with its 95% interval, descriptive
+- Data on Drive: 1000 of 1000 block-1 cases flown (3000 in all three blocks)
+- Result: 97.2% of flights compliant [96.0, 98.1]
+- Checked against Drive: T05 Q2-fnpeg: 16 of 16 cells equal; T08 ORB1 | fnpeg | all: 10 of 10 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T08, T08b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 Q2-predguid: predguid's share of ORB-1 flights within the crew g-duration limits**
+
+Verdict **estimate** (status: estimate). Experiment: ORB-1 (RQ4).
+
+- Question: Does predguid respect the crew g-duration limits? (descriptive)
+- Design: ORB-1 (the frozen configs/benchmark_v5/ORB1.csv): Q1, the one-sided 90% Clopper-Pearson lower bound on P(miss ≤ 10 km) must reach 0.99865, a fail is final at 2 misses beyond 10 km; Q2, the share of flights within the crew g-duration limits (NASA-STD-3000, deconditioned crew) with its 95% interval, descriptive
+- Data on Drive: 1000 of 1000 block-1 cases flown (3000 in all three blocks)
+- Result: 99.7% of flights compliant [99.1, 99.9]
+- Checked against Drive: T05 Q2-predguid: 16 of 16 cells equal; T08 ORB1 | predguid | all: 10 of 10 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T08, T08b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 Q3a: v2 beats FNPEG on ORB-1 block 1**
+
+Verdict **open** (status: not run). Experiment: ORB-1 (RQ4).
+
+- Question: Does v2 beat fnpeg on ORB-1 block 1? (v2single − fnpeg)
+- Design: ORB-1 block 1: v2single − FNPEG / PredGuid, success@5km paired by case, cases resampled within training-seed strata (case mod 5); met: > 0 with the 95% interval above 0, Holm over Q3a, Q3b; '-sens': the same on the load-feasible cases, within the load limit, and per target
+- Data on Drive: v2single: 0 ORB-1 flights; block 1 has 1000 cases
+- Result: not run
+- Checked against Drive: T05 Q3a: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T08, T08b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling. 4c4b011 (7311be7) resamples seeds, then cases within each seed, for ORB-1; this ledger uses the frozen scheme, so when v2single has flown ORB-1 the two intervals will differ by design.
+
+**v5 Q3b: v2 beats PredGuid on ORB-1 block 1**
+
+Verdict **open** (status: not run). Experiment: ORB-1 (RQ4).
+
+- Question: Does v2 beat predguid on ORB-1 block 1? (v2single − predguid)
+- Design: ORB-1 block 1: v2single − FNPEG / PredGuid, success@5km paired by case, cases resampled within training-seed strata (case mod 5); met: > 0 with the 95% interval above 0, Holm over Q3a, Q3b; '-sens': the same on the load-feasible cases, within the load limit, and per target
+- Data on Drive: v2single: 0 ORB-1 flights; block 1 has 1000 cases
+- Result: not run
+- Checked against Drive: T05 Q3b: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T08, T08b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling. 4c4b011 (7311be7) resamples seeds, then cases within each seed, for ORB-1; this ledger uses the frozen scheme, so when v2single has flown ORB-1 the two intervals will differ by design.
+
+**v5 Q3a-sens: Sensitivity analysis (no claim)**
+
+Verdict **open** (status: not run). Experiment: ORB-1 (RQ4).
+
+- Question: Is Q3a driven by target 0 or by the load limit? (v2single − fnpeg; sensitivity estimates, T08b)
+- Design: ORB-1 block 1: v2single − FNPEG / PredGuid, success@5km paired by case, cases resampled within training-seed strata (case mod 5); met: > 0 with the 95% interval above 0, Holm over Q3a, Q3b; '-sens': the same on the load-feasible cases, within the load limit, and per target
+- Data on Drive: v2single: 0 ORB-1 flights; block 1 has 1000 cases
+- Result: not run
+- Checked against Drive: T05 Q3a-sens: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T08, T08b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling. 4c4b011 (7311be7) resamples seeds, then cases within each seed, for ORB-1; this ledger uses the frozen scheme, so when v2single has flown ORB-1 the two intervals will differ by design.
+
+**v5 Q3b-sens: Sensitivity analysis (no claim)**
+
+Verdict **open** (status: not run). Experiment: ORB-1 (RQ4).
+
+- Question: Is Q3b driven by target 0 or by the load limit? (v2single − predguid; sensitivity estimates, T08b)
+- Design: ORB-1 block 1: v2single − FNPEG / PredGuid, success@5km paired by case, cases resampled within training-seed strata (case mod 5); met: > 0 with the 95% interval above 0, Holm over Q3a, Q3b; '-sens': the same on the load-feasible cases, within the load limit, and per target
+- Data on Drive: v2single: 0 ORB-1 flights; block 1 has 1000 cases
+- Result: not run
+- Checked against Drive: T05 Q3b-sens: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T08, T08b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling. 4c4b011 (7311be7) resamples seeds, then cases within each seed, for ORB-1; this ledger uses the frozen scheme, so when v2single has flown ORB-1 the two intervals will differ by design.
+
+**v5 D1: v2 beats FNPEG under density shear (DS1)**
+
+Verdict **open** (status: not run). Experiment: DS1.
+
+- Question: Does v2 beat fnpeg under density shear? (v2single − fnpeg, DS1)
+- Design: DS1 (four altitude-varying density profiles) on A256's 64 cases: v2single − FNPEG / PredGuid, success@5km paired by condition, a case's conditions averaged, cases resampled within training-seed strata; met: > 0 with the 95% interval above 0, Holm over D1 and D2
+- Data on Drive: v2single: 0 DS1 flights of 256
+- Result: not run
+- Checked against Drive: T05 D1: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T13, T13b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling. 4c4b011 (7311be7) resamples seeds, then cases within each seed, here too; this ledger uses the frozen scheme.
+
+**v5 D2: v2 beats PredGuid under density shear (DS1)**
+
+Verdict **open** (status: not run). Experiment: DS1.
+
+- Question: Does v2 beat predguid under density shear? (v2single − predguid, DS1)
+- Design: DS1 (four altitude-varying density profiles) on A256's 64 cases: v2single − FNPEG / PredGuid, success@5km paired by condition, a case's conditions averaged, cases resampled within training-seed strata; met: > 0 with the 95% interval above 0, Holm over D1 and D2
+- Data on Drive: v2single: 0 DS1 flights of 256
+- Result: not run
+- Checked against Drive: T05 D2: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T13, T13b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling. 4c4b011 (7311be7) resamples seeds, then cases within each seed, here too; this ledger uses the frozen scheme.
+
+**v5 D-shift: How much each arm loses under density shear**
+
+Verdict **estimate** (status: estimate). Experiment: DS1 (DS1 (estimate)).
+
+- Question: How much does each arm lose from A256 (constant errors) to DS1 (density shear), same 64 cases? (descriptive)
+- Design: each arm's success@5km on DS1 minus its success@5km on A256's same cases (all four A256 atmospheres); descriptive (the error sets differ, so this is not a paired effect)
+- Data on Drive: classical: 256 DS1 flights; fnpeg: 256 DS1 flights; predguid: 256 DS1 flights
+- Result: classical +0.4 pp; fnpeg +1.6 pp; predguid +21.5 pp
+- Checked against Drive: T05 D-shift: 16 of 16 cells equal; T13b classical, fnpeg, predguid: 21 of 21 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T13, T13b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 A1: v2 beats FNPEG on the published Orion aerodynamics (AS1)**
+
+Verdict **open** (status: not run). Experiment: AS1.
+
+- Question: Does v2 beat fnpeg when the true vehicle has the published Orion aerodynamics? (v2single − fnpeg, AS1)
+- Design: AS1 (the true vehicle on the published Orion trim aerodynamics) on A256's 64 cases: v2single − FNPEG / PredGuid, success@5km paired by condition, a case's conditions averaged, cases resampled within training-seed strata; met: > 0 with the 95% interval above 0, Holm over A1 and A2; '-reach': the same on the conditions whose target the true vehicle can still reach (120 of 128)
+- Data on Drive: v2single: 0 AS1 flights of 128
+- Result: not run
+- Checked against Drive: T05 A1: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T14, T14b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling. 4c4b011 (7311be7) resamples seeds, then cases within each seed, here too; this ledger uses the frozen scheme.
+
+**v5 A2: v2 beats PredGuid on the published Orion aerodynamics (AS1)**
+
+Verdict **open** (status: not run). Experiment: AS1.
+
+- Question: Does v2 beat predguid when the true vehicle has the published Orion aerodynamics? (v2single − predguid, AS1)
+- Design: AS1 (the true vehicle on the published Orion trim aerodynamics) on A256's 64 cases: v2single − FNPEG / PredGuid, success@5km paired by condition, a case's conditions averaged, cases resampled within training-seed strata; met: > 0 with the 95% interval above 0, Holm over A1 and A2; '-reach': the same on the conditions whose target the true vehicle can still reach (120 of 128)
+- Data on Drive: v2single: 0 AS1 flights of 128
+- Result: not run
+- Checked against Drive: T05 A2: 16 of 16 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T14, T14b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling. 4c4b011 (7311be7) resamples seeds, then cases within each seed, here too; this ledger uses the frozen scheme.
+
+**v5 A-shift: How much each arm loses on the published Orion aerodynamics**
+
+Verdict **estimate** (status: estimate). Experiment: AS1 (AS1 (estimate)).
+
+- Question: How much does each arm lose from A256's nominal atmosphere to AS1 (published Orion aerodynamics), same 64 cases? (descriptive)
+- Design: each arm's success@5km on AS1 minus its success@5km on A256's same cases (A256's nominal atmosphere only); descriptive (the error sets differ, so this is not a paired effect)
+- Data on Drive: classical: 128 AS1 flights; fnpeg: 128 AS1 flights; predguid: 128 AS1 flights
+- Result: classical -51.6 pp; fnpeg -92.2 pp; predguid -83.6 pp
+- Checked against Drive: T05 A-shift: 16 of 16 cells equal; T14b classical, fnpeg, predguid: 21 of 21 cells equal
+- Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T14, T14b
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+**v5 RQ5: v2's planner fits the decision budget (descriptive)**
+
+Verdict **open** (status: not run). Experiment: timing (RQ5).
+
+- Question: What does a guidance decision cost? (compute per decision, median and p99 ms)
+- Design: 01_checks/compute_per_decision.csv: per arm, one A256 flight in nominal air, ms per guidance decision on one CPU thread and on the GPU of record, and parameter counts
+- Data on Drive: no timing file on Drive yet
+- Result: not run
+- Source: 01_checks/compute_per_decision.csv
+- Caveats: The GPU of record is an NVIDIA L4 (decided in 7311be7, 2026-11-17); the timing must say so.
+
+**v5 legacy: The legacy RL policies are not competitive (descriptive)**
+
+Verdict **estimate** (status: estimate). Experiment: legacy RL (section 4.6).
+
+- Question: How do the legacy RL policies fly in v5's simulator? (descriptive)
+- Design: each final legacy model flown with its own settings on heldout_testset.csv (first 256 cases, its own held-out set) and on A256 (outside its training distribution); success at 5 and 25 km, median miss, landed share
+- Data on Drive: 2,560 flights of 5 models
+- Result: bc_orion_entry_v1 on A256: 2.0% @5 km, 6.6% @25 km, median miss 286 km, landed 100%; bc_orion_entry_v1 on HELD256: 2.7% @5 km, 15.6% @25 km, median miss 88 km, landed 100%; ppo_ft_from_bc_v1_final on A256: 0.0% @5 km, 0.0% @25 km, median miss 542 km, landed 100%; ppo_ft_from_bc_v1_final on HELD256: 0.0% @5 km, 0.0% @25 km, median miss 423 km, landed 100%; ppo_orion_entry_final on A256: 0.0% @5 km, 0.4% @25 km, median miss 329 km, landed 100%; ppo_orion_entry_final on HELD256: 0.0% @5 km, 0.0% @25 km, median miss 470 km, landed 100%; ppo_orion_entry_v3_final on A256: 0.0% @5 km, 0.4% @25 km, median miss 272 km, landed 100%; ppo_orion_entry_v3_final on HELD256: 0.0% @5 km, 1.2% @25 km, median miss 212 km, landed 100%; ppo_orion_entry_v4_diag_final on A256: 0.0% @5 km, 0.0% @25 km, median miss 392 km, landed 100%; ppo_orion_entry_v4_diag_final on HELD256: 0.0% @5 km, 0.0% @25 km, median miss 487 km, landed 100%
+- Checked against Drive: T11 (10 rows): 50 of 50 cells equal
+- Source: v5 04_flights (arms rl_legacy_*); T11 part evaluation
+- Caveats: v5 is still being flown: numbers are as of the snapshot. v5's flights so far come from five commits (frozen f4503a7 and four later ones whose diffs touch orchestration and cache keys only). Drive's tables are the provisional analysis run by 4c4b011, which adds a seed-level t-test to the comparisons (stripped from the measured text before comparing; its columns are compared) and changes ORB-1's resampling.
+
+#### legacy RL
+
+**legacy RL legacy-eval: The legacy RL policies are far behind the classical baseline (descriptive)**
+
+Verdict **estimate** (status: estimate). Experiment: legacy RL (training era) (descriptive).
+
+- Question: How did the legacy RL policies do in their own evaluations? (descriptive)
+- Design: the training-era evaluation files (ReEntryAI/data/*.csv): one row per test case, the simulator's success flag; 95% Clopper-Pearson intervals added here
+- Data on Drive: baseline_metrics.csv 1000 rows; bc_policy_metrics.csv 1000 rows; ft_policy_metrics.csv 1000 rows; policy_metrics.csv 1000 rows
+- Result: classical predictor-corrector (baseline): 99.9% [99.4, 100.0] within 25 km, 94.3% within 5 km, median miss 2.1 km; behaviour clone: 14.8% [12.7, 17.2] within 25 km, 2.2% within 5 km, median miss 91.2 km; PPO fine-tuned from the clone: 0.0% [0.0, 0.4] within 25 km, 0.0% within 5 km, median miss 438.2 km; PPO with the safety shield: 0.0% [0.0, 0.4] within 25 km, 0.0% within 5 km, median miss 478.4 km
+- Checked against Drive: against git origin/jepa-variant:StochasticEntrySim/jepa/build_notebook.py: baseline_metrics.csv median miss 2.05 km, 99.9% success: equal to the quoted 2.05 km, 99.9%; bc_policy_metrics.csv median miss 91.2 km: matches the quoted ~91 km; the quoted ~1% success of PPO from scratch matches neither PPO file (ft_policy_metrics.csv 0 of 1000, policy_metrics.csv 0 of 1000)
+- Source: ReEntryAI/data/*.csv
+- Caveats: The files do not state the success rule; the data bracket a 25 km radius (largest successful / smallest failed miss: baseline_metrics 20.81 / 27.63 km; bc_policy_metrics 24.94 / 25.02 km; ft_policy_metrics none / 73.09 km; policy_metrics none / 77.92 km). The policy labels are read from the file names and columns (policy_metrics.csv carries the shield's columns, interval_violations and shield_intervention_rate); the files name no policy. The test set and simulator version of these runs are not recorded in the files. v5 re-flew the final models in its own simulator (entry v5 legacy).
 
