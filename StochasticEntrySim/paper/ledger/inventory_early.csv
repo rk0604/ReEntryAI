@@ -1,0 +1,18 @@
+snapshot_utc,study,arm,grid,expected,present,status,source,note
+2026-11-18T19:55:09Z,v1,classical,"16 held-out cases x 2 conditions (nominal, mismatch), 1 seed",32.0,0,summary only,git origin/jepa-variant:StochasticEntrySim/jepa_runs/full/ReEntryAI_JEPA_full_executed.ipynb,"28 flown in the notebook, 4 from its local cache; printed summary tables only, no per-flight records saved"
+2026-11-18T19:55:09Z,v1,jepa,"16 held-out cases x 2 conditions (nominal, mismatch), 1 seed",32.0,0,summary only,git origin/jepa-variant:StochasticEntrySim/jepa_runs/full/ReEntryAI_JEPA_full_executed.ipynb,"flown in the notebook; printed summary tables only, no per-flight records saved"
+2026-11-18T19:55:09Z,v1,pred,"16 held-out cases x 2 conditions (nominal, mismatch), 1 seed",32.0,0,summary only,git origin/jepa-variant:StochasticEntrySim/jepa_runs/full/ReEntryAI_JEPA_full_executed.ipynb,"flown in the notebook; printed summary tables only, no per-flight records saved"
+2026-11-18T19:55:09Z,v2,classical,"16 cases x 4 atmospheres (mismatch, mismatch_high, nominal, out_of_range), 1 seed",64.0,64,complete,ReEntryAI_jepa_v2/full/closed_loop.csv,success is defined at 25 km in this file
+2026-11-18T19:55:09Z,v2,v1,"16 cases x 4 atmospheres (mismatch, mismatch_high, nominal, out_of_range), 1 seed",64.0,64,complete,ReEntryAI_jepa_v2/full/closed_loop.csv,success is defined at 25 km in this file
+2026-11-18T19:55:09Z,v2,v1-wide,"16 cases x 4 atmospheres (mismatch, mismatch_high, nominal, out_of_range), 1 seed",64.0,64,complete,ReEntryAI_jepa_v2/full/closed_loop.csv,success is defined at 25 km in this file
+2026-11-18T19:55:09Z,v2,v2,"16 cases x 4 atmospheres (mismatch, mismatch_high, nominal, out_of_range), 1 seed",64.0,64,complete,ReEntryAI_jepa_v2/full/closed_loop.csv,success is defined at 25 km in this file
+2026-11-18T19:55:09Z,v2,v2 (no unc.),"16 cases x 4 atmospheres (mismatch, mismatch_high, nominal, out_of_range), 1 seed",64.0,64,complete,ReEntryAI_jepa_v2/full/closed_loop.csv,success is defined at 25 km in this file
+2026-11-18T19:55:09Z,legacy RL,bc_orion_entry_v1,final model,1.0,1,complete,ReEntryAI/models/bc_orion_entry_v1.zip,re-flown by v5 (stage legacy: HELD256 and A256)
+2026-11-18T19:55:09Z,legacy RL,ppo_ft_from_bc_v1_final,final model,1.0,1,complete,ReEntryAI/models/ppo_ft_from_bc_v1_final.zip,re-flown by v5 (stage legacy: HELD256 and A256)
+2026-11-18T19:55:09Z,legacy RL,ppo_orion_entry_final,final model,1.0,1,complete,ReEntryAI/models/ppo_orion_entry_final.zip,re-flown by v5 (stage legacy: HELD256 and A256)
+2026-11-18T19:55:09Z,legacy RL,ppo_orion_entry_v3_final,final model,1.0,1,complete,ReEntryAI/models/ppo_orion_entry_v3_final.zip,re-flown by v5 (stage legacy: HELD256 and A256)
+2026-11-18T19:55:09Z,legacy RL,ppo_orion_entry_v4_diag_final,final model,1.0,1,complete,ReEntryAI/models/ppo_orion_entry_v4_diag_final.zip,re-flown by v5 (stage legacy: HELD256 and A256)
+2026-11-18T19:55:09Z,legacy RL,baseline_metrics,training-era evaluation,,1000,present,ReEntryAI/data/baseline_metrics.csv,rows
+2026-11-18T19:55:09Z,legacy RL,bc_policy_metrics,training-era evaluation,,1000,present,ReEntryAI/data/bc_policy_metrics.csv,rows
+2026-11-18T19:55:09Z,legacy RL,ft_policy_metrics,training-era evaluation,,1000,present,ReEntryAI/data/ft_policy_metrics.csv,rows
+2026-11-18T19:55:09Z,legacy RL,policy_metrics,training-era evaluation,,1000,present,ReEntryAI/data/policy_metrics.csv,rows
