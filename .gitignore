@@ -38,3 +38,7 @@ StochasticEntrySim/data_intv/
 StochasticEntrySim/revision_v1/
 StochasticEntrySim/revision_v1_py/
 StochasticEntrySim/runs/
+
+# The results ledger's local cache: Drive listings, mirrored small files, flight-record pickles (re-built by
+# `python -m paper.ledger`; never committed)
+StochasticEntrySim/paper/ledger/.cache/

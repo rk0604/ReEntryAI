@@ -1,0 +1,358 @@
+"""
+paper/ledger.py
+
+The SpaceJEPA results ledger: what every experiment (v1-v5) has on Drive, and what its raw per-flight files say,
+recomputed with the pre-registered statistics. Every number in paper/LEDGER.md and paper/ledger/*.csv is written by
+this script from the files it names; nothing is typed by hand.
+
+    python -m paper.ledger                     # from StochasticEntrySim/: the inventory (step 1)
+    python -m paper.ledger --drive "G:\\My Drive"
+
+Sources, in the order they win (a lower one never overrides a higher one; a disagreement is reported):
+    1. the study folders on Google Drive (read-only: nothing is ever written there)
+    2. the code of each study's frozen commit (00_study/study_config.json git_commit), read with git show
+    3. the published reports and tables (cross-checks only)
+
+Outputs (all stamped with the snapshot time; the v5 GPU pass may still be writing):
+    paper/ledger/inventory_flights.csv     per study, stage, suite, arm, load, seed: expected / present / status
+    paper/ledger/inventory_summary.csv     the same over seeds
+    paper/ledger/inventory_artifacts.csv   models, policies, tuning, gates, tables, figures, reports
+    paper/ledger/inventory_early.csv       v1 (notebook), v2 (closed_loop.csv), the legacy RL models and metrics
+    paper/ledger/inventory_folders.csv     file counts of the folders without a frozen job list
+    paper/ledger/inventory_commits.csv     which git commit flew which v5 arm (from the flight records)
+    paper/ledger/inventory_changes.csv     what changed since the previous run of this script
+    paper/LEDGER.md                        the readable ledger
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Dict, List, Optional
+
+SIM_DIR = Path(__file__).resolve().parents[1]
+if str(SIM_DIR) not in sys.path:
+    sys.path.insert(0, str(SIM_DIR))
+
+import numpy as np
+import pandas as pd
+
+from paper import ledger_inventory as INV
+from paper import ledger_io as IO
+
+OUT = SIM_DIR / "paper" / "ledger"
+CACHE = OUT / ".cache"
+MIRROR = CACHE / "mirror"
+LEDGER_MD = SIM_DIR / "paper" / "LEDGER.md"
+V1_NOTEBOOK = ("origin/jepa-variant", "StochasticEntrySim/jepa_runs/full/ReEntryAI_JEPA_full_executed.ipynb")
+
+# small files mirrored from each study folder (never checkpoints, telemetry or per-flight results)
+SMALL = (r"^(00_study/[^/]+\.(json|csv|md)|00_study/logs/.*|00_study/kaggle/.*\.json|01_checks/.*|01_testset/.*\.(csv|json)"
+         r"|01_benchmark/.*|03_open_loop/.*\.csv|03_tuning/[^/]+/[^/]+\.(json|csv)|03_tuning/[^/]+/config_\d+/"
+         r"(run|hardware)\.json|03_tuning/[^/]+/config_\d+/learning_curve\.csv|02_models/[^/]+/seed_\d+/"
+         r"(model|variant)\.json|02_policies/[^/]+/seed_\d+/(run|fast_eval)\.json|04_flights/flights\.csv"
+         r"|05_analysis/(tables/.*|captions\.json|inputs\.json)|full/[^/]+\.csv|data/[^/]+\.csv|[^/]+\.(json|txt))$")
+SMALL_EXCLUDE = ("00_study/manifest.csv",)
+
+
+def log(msg: str) -> None:
+    print(msg, flush=True)
+
+
+def fmt_time(t: float) -> str:
+    return "" if t is None or not np.isfinite(t) else time.strftime("%Y-%m-%d %H:%M", time.localtime(t))
+
+
+def repo_head() -> str:
+    """The commit of the ledger's own code (paper/*.py), and whether that code has uncommitted changes."""
+    r = subprocess.run(["git", "-C", str(SIM_DIR), "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
+    dirty = subprocess.run(["git", "-C", str(SIM_DIR), "status", "--porcelain", "--untracked-files=all", "--",
+                            "paper/*.py"], capture_output=True, text=True).stdout.strip()
+    return r.stdout.strip() + (" + uncommitted changes to paper/*.py" if dirty else "")
+
+
+# ============================================================================
+# Step 1: listings, small files, inventory
+# ============================================================================
+def scan_all(drive: Path) -> Dict[str, pd.DataFrame]:
+    out = {}
+    for name, folder in INV.FOLDERS.items():
+        root = drive / folder
+        t = time.time()
+        df = IO.scan_tree(root, log=log)
+        out[name] = df
+        log(f"  [scan] {folder}: {len(df)} files, {df['size'].clip(lower=0).sum() / 1e9:.2f} GB, "
+            f"{len(df.attrs.get('errors', []))} listing errors, {time.time() - t:.0f} s"
+            if root.is_dir() else f"  [scan] {folder}: not found")
+        df.to_pickle(CACHE / f"listing_{name}.pkl")
+    return out
+
+
+def mirror_small(drive: Path, scans: Dict[str, pd.DataFrame]) -> None:
+    for name, folder in INV.FOLDERS.items():
+        s = scans[name]
+        if not len(s):
+            continue
+        want = [r for r in s.rel[s.rel.str.match(SMALL)] if r not in SMALL_EXCLUDE]
+        t = time.time()
+        got = IO.mirror(drive / folder, want, MIRROR / folder, log=log)
+        log(f"  [mirror] {folder}: {len(got)} of {len(want)} small files, {time.time() - t:.0f} s")
+
+
+def mfile(name: str, rel: str) -> Path:
+    return MIRROR / INV.FOLDERS[name] / rel
+
+
+def study_doc(name: str) -> Optional[dict]:
+    return IO.read_json(mfile(name, "00_study/study_config.json"))
+
+
+def early_inventory(scans: Dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """The studies without a frozen job list: v1 (the executed notebook, in git), v2 (closed_loop.csv on Drive), the
+    legacy RL folder (models and training metrics). One row per arm or item: the grid it should span, what is there."""
+    import re
+    R = []
+    src = "git " + ":".join(V1_NOTEBOOK)
+    b = IO.git_show(*V1_NOTEBOOK)
+    if b is None:
+        R.append({"study": "v1", "arm": "(notebook not found)", "source": src, "status": "missing"})
+    else:
+        nb = json.loads(b.decode("utf-8"))
+        code = [c for c in nb["cells"] if c["cell_type"] == "code"]
+        out = "".join("".join(o.get("text", "")) for c in code for o in c.get("outputs", []))
+        cl = next(("".join(c["source"]) for c in code if "CONDITIONS = {" in "".join(c["source"])), "")
+        n_cases = re.search(r"'n_cases': (\d+)", out)
+        conds = re.search(r"CONDITIONS = \{(.*?)\}\n", cl, re.S)
+        conds = re.findall(r'"(\w+)":\s*(?:dict\(|\{)', conds.group(1)) if conds else []
+        learned = re.search(r"for ctrl in \(([^)]*)\)", cl)             # the closed-loop jobs cell: classical
+        learned = re.findall(r'"(\w+)"', learned.group(1)) if learned else []   # (unless cached) + these
+        flown = re.search(r"closed loop: (\d+) episodes", out)
+        n = int(n_cases.group(1)) if n_cases else 0
+        grid = f"{n} held-out cases x {len(conds)} conditions ({', '.join(conds)}), 1 seed"
+        n_cl = (int(flown.group(1)) - n * len(conds) * len(learned)) if flown else None
+        for ctrl in ["classical"] + learned:
+            R.append({"study": "v1", "arm": ctrl, "grid": grid, "expected": n * len(conds), "present": 0,
+                      "status": "summary only", "source": src,
+                      "note": ("flown in the notebook" if ctrl != "classical" else
+                               f"{n_cl} flown in the notebook, {n * len(conds) - n_cl} from its local cache"
+                               if n_cl is not None else "flown or cached") +
+                              "; printed summary tables only, no per-flight records saved"})
+    p = mfile("v2", "full/closed_loop.csv")
+    d = IO.read_csv(p)
+    if d is None:
+        R.append({"study": "v2", "arm": "(closed_loop.csv not found)", "status": "missing"})
+    else:
+        tags, cases = sorted(d.tag.unique()), sorted(d.case.unique())
+        for ctrl, g in d.groupby("controller", sort=False):
+            cells = g.groupby(["tag", "case"]).size()
+            ok = len(cells) == len(tags) * len(cases) and (cells == 1).all()
+            R.append({"study": "v2", "arm": ctrl, "grid": f"{len(cases)} cases x {len(tags)} atmospheres "
+                      f"({', '.join(tags)}), 1 seed", "expected": len(tags) * len(cases), "present": len(g),
+                      "status": "complete" if ok else "partial", "source": f"{INV.FOLDERS['v2']}/full/closed_loop.csv",
+                      "note": "success is defined at 25 km in this file"})
+    s = scans.get("legacy_rl", pd.DataFrame(columns=["rel", "size", "mtime"]))
+    for r in s.rel[s.rel.str.match(r"models/[^/]+\.zip$")]:
+        R.append({"study": "legacy RL", "arm": r[len("models/"):-4], "grid": "final model", "expected": 1, "present": 1,
+                  "status": "complete", "source": f"{INV.FOLDERS['legacy_rl']}/{r}",
+                  "note": "re-flown by v5 (stage legacy: HELD256 and A256)"})
+    for r in s.rel[s.rel.str.match(r"data/[^/]+\.csv$")]:
+        d = IO.read_csv(mfile("legacy_rl", r))
+        R.append({"study": "legacy RL", "arm": r[len("data/"):-4], "grid": "training-era evaluation",
+                  "expected": np.nan, "present": np.nan if d is None else len(d), "status": "present",
+                  "source": f"{INV.FOLDERS['legacy_rl']}/{r}", "note": "rows"})
+    cols = ["study", "arm", "grid", "expected", "present", "status", "source", "note"]
+    return pd.DataFrame(R).reindex(columns=cols)
+
+
+def flight_table_check(study: str, present: pd.DataFrame) -> pd.DataFrame:
+    """04_flights/flights.csv (the table the study's own analysis read) against the result files on Drive."""
+    p = mfile(study, "04_flights/flights.csv")
+    row = {"study": study, "kind": "flight table", "item": "04_flights/flights.csv (rows vs result files)",
+           "expected": len(present), "present": 0, "status": "missing", "newest": np.nan, "note": ""}
+    d = IO.read_csv(p, usecols=["flight_id"]) if p.exists() else None
+    if d is not None:
+        ids, files = set(d.flight_id.astype(str)), set(present.fid)
+        only_files, only_csv = sorted(files - ids), sorted(ids - files)
+        pf = present.set_index("fid")
+        non_res = [f for f in only_files if study == "v5" and INV.v5_non_result_stage(pf.at[f, "arm"], pf.at[f, "suite"])]
+        row.update(present=len(d), newest=p.stat().st_mtime,
+                   status="complete" if not only_files and not only_csv and len(d) == len(ids) else
+                          ("complete for results" if len(non_res) == len(only_files) and not only_csv else "stale"),
+                   note=(f"{len(only_files)} result files not in it ({len(non_res)} of them gate/tuning flights"
+                         + (f", e.g. {only_files[0]}" if only_files else "") + f"); {len(only_csv)} rows without a "
+                         f"result file; {len(d) - len(ids)} duplicate ids"))
+    return pd.DataFrame([row])
+
+
+def inventory(scans: Dict[str, pd.DataFrame], snap: IO.Snapshot) -> Dict[str, pd.DataFrame]:
+    docs = {v: study_doc(v) for v in INV.FLIGHT_STUDIES}
+    exp, pres = {}, {}
+    for v, doc in docs.items():
+        if doc is None:
+            log(f"  [inventory] {v}: no study_config.json on Drive")
+            continue
+        cfg, commit = doc["config"], doc["git_commit"]
+        cases = INV.testset_cases(commit, cfg)
+        if v == "v3":
+            exp[v] = INV.expected_v3(cfg, cases)
+        elif v == "v4":
+            e0b = IO.read_json(mfile("v4", "01_checks/E0b_summary.json")) or {}
+            exp[v] = INV.expected_v4(cfg, cases, e0b_failed=(e0b.get("pass") is False))
+        else:
+            st = IO.read_json(mfile("v5", "00_study/status.json")) or {}
+            legacy = sorted({a["arm"] for a in st.get("arms", []) if a.get("stage") == "legacy"})
+            exp[v] = INV.expected_v5(cfg, INV.v5_conditions(commit, cfg, cases), legacy)
+        pres[v] = INV.present_flights(scans[v], v)
+    flights = pd.concat([INV.flight_inventory(exp[v], pres[v], v) for v in exp], ignore_index=True)
+    summary = INV.summarize(flights)
+    arts = pd.concat([INV.artifact_inventory(v, scans[v], docs[v]["config"]) for v in exp]
+                     + [flight_table_check(v, pres[v]) for v in exp], ignore_index=True)
+    early = early_inventory(scans)
+    folders = pd.concat([INV.folder_summary(n, scans[n]) for n in INV.FOLDERS if n not in INV.FLIGHT_STUDIES],
+                        ignore_index=True)
+    # v5's own accounting (00_study/status.json) against this inventory
+    st = IO.read_json(mfile("v5", "00_study/status.json")) or {}
+    if st.get("arms"):
+        s = pd.DataFrame(st["arms"])[["stage", "suite", "arm", "load", "done", "total"]]
+        mine = summary[summary.study == "v5"][["stage", "suite", "arm", "load", "expected", "results"]]
+        chk = s.merge(mine, on=["stage", "suite", "arm", "load"], how="left")
+        bad = chk[(chk.total != chk.expected) | (chk.done > chk.results)]
+        summary.attrs["v5_status_check"] = {
+            "status_time_utc": st.get("time"), "runtime": st.get("runtime"), "rows": len(chk), "disagree": len(bad),
+            "flights_done": st.get("flights_done"), "flights_total": st.get("flights_total"),
+            "trainings_done": st.get("trainings_done"), "trainings_total": st.get("trainings_total")}
+    # which commit flew which v5 arm (flight records; flights.csv until the per-flight cache is complete)
+    commits = pd.DataFrame()
+    f5 = mfile("v5", "04_flights/flights.csv")
+    if f5.exists():
+        d = pd.read_csv(f5, low_memory=False, usecols=lambda c: c in ("arm", "suite", "stage", "git_commit"))
+        d = d[~d.arm.astype(str).str.startswith(("tune_", "gate_"))]
+        commits = (d.assign(commit=d.git_commit.astype(str).str[:7]).groupby(["stage", "suite", "arm", "commit"])
+                   .size().rename("flights").reset_index())
+        frozen = docs["v5"]["git_commit"][:7] if docs.get("v5") else ""
+        commits["is_frozen_commit"] = commits.commit == frozen
+        commits["commit_info"] = [IO.git_describe(c) for c in commits.commit]
+        commits.attrs["source"] = f"{INV.FOLDERS['v5']}/04_flights/flights.csv ({fmt_time(f5.stat().st_mtime)})"
+    for t in (flights, summary, arts, early, folders, commits):
+        t.insert(0, "snapshot_utc", snap.utc) if len(t) else None
+    return {"flights": flights, "summary": summary, "artifacts": arts, "early": early, "folders": folders,
+            "commits": commits, "docs": docs}
+
+
+def changes(new: pd.DataFrame) -> pd.DataFrame:
+    """Rows of inventory_summary.csv whose counts or status differ from the previous run's file."""
+    p = OUT / "inventory_summary.csv"
+    keys = ["study", "stage", "suite", "arm", "load"]
+    if not p.exists():
+        return pd.DataFrame(columns=keys + ["field", "before", "after", "previous_snapshot_utc"])
+    old = pd.read_csv(p, dtype={"seeds": str})
+    m = new.merge(old, on=keys, how="outer", suffixes=("", "_old"), indicator=True)
+    rows = []
+    for r in m.itertuples(index=False):
+        r = r._asdict()
+        for f in ("expected", "results", "telemetry", "status"):
+            a, b = r.get(f"{f}_old"), r.get(f)
+            if (pd.isna(a) and pd.isna(b)) or a == b:
+                continue
+            rows.append({**{k: r[k] for k in keys}, "field": f, "before": a, "after": b,
+                         "previous_snapshot_utc": r.get("snapshot_utc_old")})
+    return pd.DataFrame(rows, columns=keys + ["field", "before", "after", "previous_snapshot_utc"])
+
+
+# ============================================================================
+# Markdown
+# ============================================================================
+def md_table(df: pd.DataFrame, cols: List[str], heads: Optional[List[str]] = None) -> str:
+    heads = heads or cols
+    out = ["| " + " | ".join(heads) + " |", "|" + "|".join("---" for _ in cols) + "|"]
+    for r in df[cols].itertuples(index=False):
+        out.append("| " + " | ".join("" if (isinstance(v, float) and np.isnan(v)) else str(v) for v in r) + " |")
+    return "\n".join(out)
+
+
+def render(inv: Dict[str, pd.DataFrame], ch: pd.DataFrame, snap: IO.Snapshot, drive: Path) -> str:
+    S, A, F, C = inv["summary"], inv["artifacts"], inv["folders"], inv["commits"]
+    docs = inv["docs"]
+    L = ["# SpaceJEPA results ledger", "",
+         f"Snapshot **{snap.local}** ({snap.utc}). Drive `{drive}` (read only). Written by `python -m paper.ledger` "
+         f"(StochasticEntrySim/, repo {repo_head()}). Every number here is computed by `paper/ledger*.py` from the files "
+         "it names; the v5 GPU pass may still be writing, so a v5 number is as of the snapshot.", "",
+         "Frozen commits: " + ", ".join(f"{v} `{d['git_commit'][:10]}` ({d['created']})" for v, d in docs.items() if d)
+         + ".", "", "## 1. Inventory", ""]
+    tot = (S[S.status != "not_a_result"].groupby("study")[["expected", "results", "telemetry"]].sum())
+    L += ["Flights per study (result flights; gate and tuning flights counted separately):", "",
+          md_table(tot.reset_index().assign(complete=lambda d: np.where(d.results == d.expected, "yes", "no")),
+                   ["study", "expected", "results", "telemetry", "complete"]), ""]
+    nr = S[S.status == "not_a_result"].groupby(["study", "stage"]).results.sum()
+    if len(nr):
+        L += ["Not results (gates, tuning, learning curves): " + ", ".join(f"{s} {g} {n}" for (s, g), n in nr.items())
+              + " flights.", ""]
+    chk = S.attrs.get("v5_status_check")
+    if chk:
+        L += [f"v5's own accounting (`00_study/status.json`, {chk['status_time_utc']} UTC, runtime {chk['runtime']}): "
+              f"{chk['flights_done']} of {chk['flights_total']} flights, {chk['trainings_done']} of "
+              f"{chk['trainings_total']} trainings; {chk['disagree']} of {chk['rows']} arm rows disagree with this "
+              "inventory.", ""]
+    L += ["### 1.1 Flights by stage and arm", "",
+          "status: complete = every expected flight has its result and telemetry; partial; missing = none yet.", ""]
+    S2 = S[S.status != "not_a_result"].assign(newest=lambda d: d.newest.map(fmt_time))
+    L += [md_table(S2, ["study", "stage", "suite", "arm", "load", "seeds", "expected", "results", "telemetry", "status",
+                        "newest"]), ""]
+    L += ["### 1.2 Models, policies, tuning, gates, analysis outputs", "",
+          md_table(A.assign(newest=lambda d: d.newest.map(fmt_time),
+                            expected=lambda d: d.expected.map(lambda x: "" if pd.isna(x) else int(x))),
+                   ["study", "kind", "item", "expected", "present", "status", "newest", "note"]), ""]
+    if len(C):
+        L += ["### 1.3 Which code flew the v5 flights", "",
+              f"From the flight records' `git_commit` ({C.attrs.get('source', '')}). The study is frozen at "
+              f"`{docs['v5']['git_commit'][:7]}`; later commits must not change a flight (checked in the entries).", "",
+              md_table(C, ["stage", "suite", "arm", "commit", "flights", "is_frozen_commit"]), "",
+              "Commits: " + "; ".join(sorted({f"`{c}` {i.split(' ', 1)[1] if ' ' in i else i}"
+                                              for c, i in zip(C.commit, C.commit_info)})), ""]
+    E = inv["early"]
+    L += ["### 1.4 Before pre-registration (v1, v2) and the legacy RL folder", "",
+          "No frozen job list: the grid is the one the study's own file or notebook spans.", "",
+          md_table(E.assign(expected=lambda d: d.expected.map(lambda x: "" if pd.isna(x) else int(x)),
+                            present=lambda d: d.present.map(lambda x: "" if pd.isna(x) else int(x))),
+                   ["study", "arm", "grid", "expected", "present", "status", "source", "note"]), ""]
+    L += ["### 1.5 Other folders (file counts only; nothing opened)", "",
+          md_table(F.assign(newest=lambda d: d.newest.map(fmt_time), mb=lambda d: d.mb.round(2)),
+                   ["folder", "sub", "files", "mb", "newest"]), ""]
+    if len(ch):
+        L += ["### 1.6 Changes since the previous run", "",
+              md_table(ch, ["study", "stage", "suite", "arm", "load", "field", "before", "after",
+                            "previous_snapshot_utc"]), ""]
+    return "\n".join(L) + "\n"
+
+
+# ============================================================================
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--drive", help="the folder holding the study folders (default: G:\\My Drive, or SPACEJEPA_DRIVE)")
+    a = ap.parse_args(argv)
+    drive = IO.find_drive(a.drive)
+    if drive is None:
+        log("Google Drive not found (tried --drive, SPACEJEPA_DRIVE, " + ", ".join(IO.DRIVE_CANDIDATES) + ").")
+        return 2
+    OUT.mkdir(parents=True, exist_ok=True)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    snap = IO.Snapshot()
+    log(f"[ledger] snapshot {snap.local} ({snap.utc}), drive {drive}")
+    scans = scan_all(drive)
+    mirror_small(drive, scans)
+    inv = inventory(scans, snap)
+    ch = changes(inv["summary"])
+    for k in ("flights", "summary", "artifacts", "early", "folders", "commits"):
+        inv[k].to_csv(OUT / f"inventory_{k}.csv", index=False)
+    ch.to_csv(OUT / "inventory_changes.csv", index=False)
+    LEDGER_MD.write_text(render(inv, ch, snap, drive), encoding="utf-8")
+    log(f"[ledger] wrote {LEDGER_MD.relative_to(SIM_DIR)} and {OUT.relative_to(SIM_DIR)}/inventory_*.csv")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
