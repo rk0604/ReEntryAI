@@ -1,6 +1,6 @@
 # SpaceJEPA results ledger
 
-Snapshot **2026-11-18 15:02:27 Eastern Standard Time** (2026-11-18T20:02:27Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo 4ede007). Every number here is computed by `paper/ledger*.py` from the files it names; the v5 GPU pass may still be writing, so a v5 number is as of the snapshot.
+Snapshot **2026-11-18 16:04:45 Eastern Standard Time** (2026-11-18T21:04:45Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo 43705bb). Every number here is computed by `paper/ledger*.py` from the files it names; the v5 GPU pass may still be writing, so a v5 number is as of the snapshot.
 
 Frozen commits: v3 `f0094aa6ca` (2026-10-19 19:30:12), v4 `25658086fa` (2026-10-24 18:52:40), v5 `f4503a7224` (2026-11-16 15:08:21).
 
@@ -14,7 +14,7 @@ Flights per study (result flights; gate and tuning flights counted separately):
 | v4 | 27720 | 27720 | 27720 | yes |
 | v5 | 23688 | 8248 | 8248 | no |
 
-Not results (gates, tuning, learning curves): v5 gates 55, v5 tuning 3600 flights.
+Not results (gates, tuning, learning curves): v5 gates 55, v5 tuning 3696 flights.
 
 v5's own accounting (`00_study/status.json`, 2026-11-18 18:16:08 UTC, runtime NVIDIA L4): 8248 of 23688 flights, 0 of 35 trainings; 0 of 46 arm rows disagree with this inventory.
 
@@ -151,7 +151,7 @@ status: complete = every expected flight has its result and telemetry; partial; 
 | v5 | policy (E4) | 02_policies/ppo_hist/seed_k/policy.pt | 5 | 0 | missing |  |  |
 | v5 | tuning | 03_tuning/fnpeg/chosen.json | 1 | 1 | complete | 2026-11-18 00:22 |  |
 | v5 | tuning | 03_tuning/predguid/chosen.json | 1 | 1 | complete | 2026-11-18 00:22 |  |
-| v5 | tuning (RL) | 03_tuning/rl_dagger_fnpeg/config_jj.json (12 configurations planned) | 12 | 2 | partial | 2026-11-18 14:31 | 2 configuration files on Drive |
+| v5 | tuning (RL) | 03_tuning/rl_dagger_fnpeg/config_jj.json (12 configurations planned) | 12 | 4 | partial | 2026-11-18 15:46 | 4 configuration files on Drive |
 | v5 | tuning (RL) | 03_tuning/rl_dagger_fnpeg/chosen.json | 1 | 0 | missing |  |  |
 | v5 | tuning (RL) | 03_tuning/rl_bcppo_fnpeg/config_jj.json (12 configurations planned) | 12 | 0 | missing |  | 0 configuration files on Drive |
 | v5 | tuning (RL) | 03_tuning/rl_bcppo_fnpeg/chosen.json | 1 | 0 | missing |  |  |
@@ -171,7 +171,7 @@ status: complete = every expected flight has its result and telemetry; partial; 
 | v5 | report | 06_report/* |  | 1 | present | 2026-11-18 12:18 | SpaceJEPA_v5_report |
 | v3 | flight table | 04_flights/flights.csv (rows vs result files) | 5120 | 5120 | complete | 2026-10-22 12:42 | 0 result files not in it (0 of them gate/tuning flights); 0 rows without a result file; 0 duplicate ids |
 | v4 | flight table | 04_flights/flights.csv (rows vs result files) | 27720 | 27720 | complete | 2026-11-16 00:24 | 0 result files not in it (0 of them gate/tuning flights); 0 rows without a result file; 0 duplicate ids |
-| v5 | flight table | 04_flights/flights.csv (rows vs result files) | 11903 | 11807 | complete for results | 2026-11-18 12:05 | 96 result files not in it (96 of them gate/tuning flights, e.g. DEV48/tune_dagger_fnpeg_c00/seed0/mismatch_case00); 0 rows without a result file; 0 duplicate ids |
+| v5 | flight table | 04_flights/flights.csv (rows vs result files) | 11999 | 11807 | complete for results | 2026-11-18 12:05 | 192 result files not in it (192 of them gate/tuning flights, e.g. DEV48/tune_dagger_fnpeg_c00/seed0/mismatch_case00); 0 rows without a result file; 0 duplicate ids |
 
 ### 1.3 Which code flew the v5 flights
 
@@ -263,4 +263,59 @@ Each CSV/JSON in the project's local results folder against the Drive file of th
 | SpaceJEPA/results/v2run | ReEntryAI_jepa_v2 | 6 | 6 | 0 | 0 | 11 (.pdf, .png) |
 | SpaceJEPA/results/v3 run | ReEntryAI_jepa_v3 | 0 | 0 | 0 | 0 | 1 (.pdf) |
 | SpaceJEPA/results/V4 run | ReEntryAI_jepa_v4 | 14 | 14 | 0 | 0 | 16 (.pdf, .png, .zip) |
+
+### 1.7 Changes since the previous run
+
+| study | stage | suite | arm | load | field | before | after | previous_snapshot_utc |
+|---|---|---|---|---|---|---|---|---|
+| v5 | tuning | DEV48 | tune_dagger_fnpeg_c02 | own | expected |  | 0 | 2026-11-18T20:02:27Z |
+| v5 | tuning | DEV48 | tune_dagger_fnpeg_c02 | own | results |  | 48 | 2026-11-18T20:02:27Z |
+| v5 | tuning | DEV48 | tune_dagger_fnpeg_c02 | own | telemetry |  | 48 | 2026-11-18T20:02:27Z |
+| v5 | tuning | DEV48 | tune_dagger_fnpeg_c02 | own | status |  | not_a_result | 2026-11-18T20:02:27Z |
+| v5 | tuning | DEV48 | tune_dagger_fnpeg_c03 | own | expected |  | 0 | 2026-11-18T20:02:27Z |
+| v5 | tuning | DEV48 | tune_dagger_fnpeg_c03 | own | results |  | 48 | 2026-11-18T20:02:27Z |
+| v5 | tuning | DEV48 | tune_dagger_fnpeg_c03 | own | telemetry |  | 48 | 2026-11-18T20:02:27Z |
+| v5 | tuning | DEV48 | tune_dagger_fnpeg_c03 | own | status |  | not_a_result | 2026-11-18T20:02:27Z |
+
+## 2. Reproduction gate
+
+**13 of 13 headline numbers reproduced; 2,843 of 2,843 cells of the source tables equal.**
+
+The ledger recomputed each number from the per-flight records with the pre-registered statistics, replaying the frozen code's random streams, and compared it with the study's own table on Drive (at the precision the table was written) and with the published report (at the precision it prints). Nothing was adjusted.
+
+Inputs, each study's `04_flights/flights.csv`, read the way each analysis read its inputs: a study's own flights with pandas' round-trip float parser (its analysis took them from the result JSONs, which these values equal exactly, below), an earlier study's table with pandas' default parser: v3 5,120 result rows used (2026-10-22 12:42); v4 27,720 result rows used (2026-11-16 00:24); v5 2,816 A256 result rows used (2026-11-18 12:05).
+
+flights.csv against the result JSONs, on the columns used here (controller, load, seed, mppi_rep, case, atmosphere, outcome, miss_km, success_5km, peak_g), read with pandas' round-trip float parser: v3: 5,120 of 5,120 rows checked, 0 differ; v4: 27,720 of 27,720 rows checked, 0 differ; v5: 11,807 of 11,807 rows checked, 0 differ.
+
+Caveat, immaterial at the published precision: `analyze_v4` and `analyze_v5` read v3's flights.csv, and `analyze_v5` read v4's, with pandas' default float parser, which reads some values one unit in the last place off the stored text: v3 1,607 of 10,240 miss_km and peak_g values; v4 9,185 of 55,440 miss_km and peak_g values. No flight moves across the 2, 5, 10 or 25 km success thresholds. The gate reads these files as the analyses did, so it reproduces the misreads rather than correcting them.
+
+Code: v4 numbers by `analyze_v4` as frozen at `2565808`; v5 numbers by `analyze_v5`'s A256 path, which is the same at the frozen `f4503a7` and at `4c4b011`, the code the provisional analysis ran. On this path the later commit 7311be7 only added seed-level t columns to the comparisons, which no number here uses; its ORB-1 changes are outside the gate.
+
+| target | what | ledger | Drive table | equal | report | equal | status |
+|---|---|---|---|---|---|---|---|
+| v4 gap: total | classical -> v2 at 4.5 g, success@5km (pp) | +54.1 | 54.0625 | yes | +54.1 | yes | reproduced |
+| v4 gap: planner | MPPI + nominal physics - classical (pp) | -5.9 | -5.8594 | yes | -5.9 | yes | reproduced |
+| v4 gap: model | v2 - MPPI + nominal physics (pp) | +59.9 | 59.9219 | yes | +59.9 | yes | reproduced |
+| v4 ceiling | largest \|MPPI + true physics - v2\| over the 4 atmospheres (pp) | 0.6 | 0.625 | yes | 0.6 | yes | reproduced |
+| v4 mechanism | Spearman rho, open-loop error vs closed-loop log miss | +0.77 | 0.775 | yes | +0.77 | yes | reproduced |
+| v4 mechanism CI low | 95% interval, low end | +0.65 | 0.65 | yes | +0.65 | yes | reproduced |
+| v4 mechanism CI high | 95% interval, high end | +0.89 | 0.889286 | yes | +0.89 | yes | reproduced |
+| v5 FNPEG rate | FNPEG success@5km on A256 (%) | 96.9 | 96.875 | yes | 96.9 | yes | reproduced |
+| v5 v2single rate | v2single success@5km on A256 (%) | 96.7 | 96.719 | yes | 96.7 | yes | reproduced |
+| v5 G1 | v2single - FNPEG, success@5km (pp) | -0.2 | -0.15625 | yes | -0.2 | yes | reproduced |
+| v5 G1 CI low | 95% interval, low end | -1.3 | -1.32813 | yes | -1.3 | yes | reproduced |
+| v5 G1 CI high | 95% interval, high end | +0.9 | 0.9375 | yes | +0.9 | yes | reproduced |
+| v5 G1 seeds | seeds (of 5) where the pooled sign holds | 3 | 3 | yes | 3 | yes | reproduced |
+
+Cell by cell (every cell of the rows the headlines come from):
+
+| table | cells | equal | first differences |
+|---|---|---|---|
+| v4 T06_gap_decomposition | 340 | 340 |  |
+| v4 T10_open_loop_by_variant (mechanism input) | 2250 | 2250 |  |
+| v4 T05_criteria (M) | 3 | 3 |  |
+| v5 T04_rq1_paired_differences (G1) | 230 | 230 |  |
+| v5 T01_metrics_by_arm (success@5km) | 20 | 20 |  |
+
+The ceiling per atmosphere (MPPI + true physics − v2, success@5km, pp): nominal +0.0000, mismatch -0.6250, mismatch_high -0.3125, out_of_range -0.3125.
 
