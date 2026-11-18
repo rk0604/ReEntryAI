@@ -5,7 +5,9 @@ The SpaceJEPA results ledger: what every experiment (v1-v5) has on Drive, and wh
 recomputed with the pre-registered statistics. Every number in paper/LEDGER.md and paper/ledger/*.csv is written by
 this script from the files it names; nothing is typed by hand.
 
-    python -m paper.ledger                     # from StochasticEntrySim/: the inventory (step 1)
+    python -m paper.ledger                     # from StochasticEntrySim/: inventory, reproduction gate, entries
+    python -m paper.ledger --inventory-only    # step 1 only
+    python -m paper.ledger --gate-only         # steps 1 and 2
     python -m paper.ledger --drive "G:\\My Drive"
 
 Sources, in the order they win (a lower one never overrides a higher one; a disagreement is reported):
@@ -22,6 +24,12 @@ Outputs (all stamped with the snapshot time; the v5 GPU pass may still be writin
     paper/ledger/inventory_commits.csv     which git commit flew which v5 arm (from the flight records)
     paper/ledger/inventory_local.csv       the project's local results folder against Drive (cross-check only)
     paper/ledger/inventory_changes.csv     what changed since the previous run of this script
+    paper/ledger/gate_*.csv                the reproduction gate: headline numbers and the cells behind them (step 2)
+    paper/ledger/entries.csv               one row per experiment entry: question, claim, design, data, result with
+                                           its interval, status, verdict, Drive check, source, caveats (step 3)
+    paper/ledger/entries_criteria.csv      every study's criteria table (T05) as the ledger recomputed it
+    paper/ledger/entries_cells.csv         every recomputed cell against the study's own table on Drive
+    paper/ledger/entries_<table>.csv       the recomputed comparison tables behind the entries (v3 T03, T04, ...)
     paper/LEDGER.md                        the readable ledger
 """
 
@@ -30,6 +38,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -43,6 +52,7 @@ if str(SIM_DIR) not in sys.path:
 import numpy as np
 import pandas as pd
 
+from paper import ledger_entries as ENT
 from paper import ledger_gate as GATE
 from paper import ledger_inventory as INV
 from paper import ledger_io as IO
@@ -51,7 +61,7 @@ OUT = SIM_DIR / "paper" / "ledger"
 CACHE = OUT / ".cache"
 MIRROR = CACHE / "mirror"
 LEDGER_MD = SIM_DIR / "paper" / "LEDGER.md"
-V1_NOTEBOOK = ("origin/jepa-variant", "StochasticEntrySim/jepa_runs/full/ReEntryAI_JEPA_full_executed.ipynb")
+V1_NOTEBOOK = ENT.V1_NOTEBOOK
 # where v1 ran, and the project's local results folder (cross-checks only; absent on another machine is fine)
 LOCAL_CHECKOUT = Path(os.environ.get("SPACEJEPA_LOCAL_CHECKOUT", str(Path.home() / "Desktop" / "ReEntryAI")))
 LOCAL_RESULTS = Path(os.environ.get("SPACEJEPA_LOCAL_RESULTS", str(Path.home() / "Desktop" / "SpaceJEPA" / "results")))
@@ -407,6 +417,8 @@ def render(inv: Dict[str, pd.DataFrame], ch: pd.DataFrame, snap: IO.Snapshot, dr
                             "previous_snapshot_utc"]), ""]
     if inv.get("gate") is not None:
         L += render_gate(inv["gate"], docs)
+    if inv.get("entries") is not None:
+        L += render_entries(inv["entries"])
     return "\n".join(L) + "\n"
 
 
@@ -474,11 +486,94 @@ def render_gate(g: dict, docs: dict) -> List[str]:
     return L
 
 
+VERDICT_MEANING = {
+    "supported": "the pre-registered criterion is met (for a check: the property holds)",
+    "contradicted": "the data point the other way: a check fails, or a test's 95% interval lies wholly on the side "
+                    "opposite to the claim",
+    "not supported": "decided on complete data: the criterion is not met, and nothing points the other way",
+    "open": "cannot be decided yet: flights not run or still pending, or no per-flight record to recompute from",
+    "estimate": "a pre-registered estimate or a descriptive result: no pass/fail claim",
+}
+STUDIES = ("v1", "v2", "v3", "v4", "v5", "legacy RL")
+
+
+def _md(v) -> str:
+    """Free text for Markdown: a '<' that could open an HTML tag or autolink ('<id>', '<a>') as an entity."""
+    return "" if v is None or (isinstance(v, float) and np.isnan(v)) else re.sub(r"<(?=[A-Za-z/!?])", "&lt;", str(v))
+
+
+def _num(v, fmt: str = "{:.3g}") -> str:
+    try:
+        return fmt.format(float(v)) if v is not None and np.isfinite(float(v)) else ""
+    except (TypeError, ValueError):
+        return ""
+
+
+def render_entries(ent: dict) -> List[str]:
+    E, C = ent["entries"], ent["cells"]
+    vs = list(ENT.VERDICTS)
+    L = ["## 3. Ledger entries", "",
+         f"**{len(E)} entries; {int(C.equal.sum()):,} of {len(C):,} recomputed cells equal the studies' own tables on "
+         "Drive.**", "",
+         "One entry per pre-registered criterion, estimate or descriptive result, v1 to v5 and the legacy RL policies. "
+         "Each number is recomputed from the per-flight records with the frozen analysis's statistics and random "
+         "streams (section 2 shows this reproduces the headlines), then compared cell by cell with the study's own "
+         "table on Drive. Each verdict is on the claim the entry names:", "",
+         md_table(pd.DataFrame({"verdict": vs, "meaning": [VERDICT_MEANING[v] for v in vs]}), ["verdict", "meaning"]),
+         ""]
+    cnt = (E.groupby(["study", "verdict"]).size().unstack(fill_value=0).reindex(columns=vs, fill_value=0)
+           .reindex([s for s in STUDIES if s in set(E.study)]).fillna(0).astype(int))
+    cnt["entries"] = cnt.sum(axis=1)
+    L += ["### 3.1 Verdicts by study", "", md_table(cnt.reset_index(), ["study"] + vs + ["entries"]), ""]
+    rows = []
+    for t, d in C.groupby("table", sort=False):
+        bad = d[~d.equal]
+        rows.append({"table": t, "cells": len(d), "equal": int(d.equal.sum()),
+                     "first differences": _md("; ".join(f"{r.row} {r.column}: Drive {r.drive}, ledger {r.ledger}"
+                                                        for r in bad.head(3).itertuples()))})
+    L += ["### 3.2 Recomputed cells against Drive", "",
+          "Each recomputed cell next to the study's own table, at the precision the table was written (criteria text "
+          "exactly; v5's measured text without the seed-level t clause 4c4b011 appends, whose columns are compared):",
+          "", md_table(pd.DataFrame(rows), ["table", "cells", "equal", "first differences"]), ""]
+    G = E.assign(claim=[_md(c if isinstance(c, str) and c else q) for c, q in zip(E.claim, E.question)],
+                 headline=E.headline.map(_md))
+    L += ["### 3.3 Claims at a glance", "",
+          "The result column is each entry's first clause; the entry below gives the rest.", "",
+          md_table(G, ["study", "id", "claim", "headline", "verdict"], ["study", "id", "claim", "result", "verdict"]),
+          ""]
+    L += ["### 3.4 Entries", ""]
+    for s in STUDIES:
+        d = E[E.study == s]
+        if not len(d):
+            continue
+        L += [f"#### {s}", ""]
+        for r in d.itertuples(index=False):
+            stats = ", ".join(x for x in (
+                f"p = {_num(r.p)}" if _num(r.p) else "", f"Holm p = {_num(r.p_holm)}" if _num(r.p_holm) else "",
+                f"seeds holding {r.seeds_holding}" if isinstance(r.seeds_holding, str) and r.seeds_holding else "")
+                if x)
+            title = r.claim if isinstance(r.claim, str) and r.claim else r.question
+            label = str(r.id) if str(r.id).startswith(s) else f"{s} {r.id}"
+            exp = r.experiment if isinstance(r.experiment, str) else ""
+            fam = r.family if isinstance(r.family, str) and r.family and r.family not in exp else ""
+            L += [f"**{_md(label)}: {_md(title)}**", "",
+                  f"Verdict **{r.verdict}** (status: {_md(r.status)}). Experiment: {_md(exp)}"
+                  + (f" ({_md(fam)})" if fam else "") + ".", ""]
+            for k, v in (("Question", r.question), ("Design", r.design), ("Data on Drive", r.data),
+                         ("Result", (r.result if isinstance(r.result, str) else "") + (f" ({stats})" if stats else "")),
+                         ("Checked against Drive", r.drive_check), ("Source", r.source), ("Caveats", r.caveats)):
+                if isinstance(v, str) and v.strip():
+                    L.append(f"- {k}: {_md(v.strip())}")
+            L.append("")
+    return L
+
+
 # ============================================================================
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--drive", help="the folder holding the study folders (default: G:\\My Drive, or SPACEJEPA_DRIVE)")
     ap.add_argument("--inventory-only", action="store_true", help="step 1 only (no reproduction gate)")
+    ap.add_argument("--gate-only", action="store_true", help="steps 1 and 2 (no entries)")
     a = ap.parse_args(argv)
     drive = IO.find_drive(a.drive)
     if drive is None:
@@ -510,9 +605,25 @@ def main(argv=None) -> int:
         stamp(g["mechanism"]["table"]).to_csv(OUT / "gate_v4_mechanism.csv", index=False)
         stamp(g["g1"]).to_csv(OUT / "gate_v5_G1.csv", index=False)
         inv["gate"] = g
+        if not a.gate_only:
+            t = time.time()
+            ent = ENT.run({"docs": inv["docs"], "gate": g, "mfile": mfile, "scans": scans}, CACHE, log=log)
+            log(f"  [entries] {time.time() - t:.0f} s; bootstrap {ent['boot']['computed']} computed, "
+                f"{ent['boot']['reused']} reused from the cache")
+            written = {"entries.csv", "entries_criteria.csv", "entries_cells.csv"}
+            stamp(ent["entries"]).to_csv(OUT / "entries.csv", index=False)
+            stamp(ent["criteria"]).to_csv(OUT / "entries_criteria.csv", index=False)
+            stamp(ent["cells"]).to_csv(OUT / "entries_cells.csv", index=False)
+            for k, d in ent["details"].items():
+                stamp(d).to_csv(OUT / f"entries_{k}.csv", index=False)
+                written.add(f"entries_{k}.csv")
+            for p in OUT.glob("entries_*.csv"):                 # a table this run no longer has (this script's own)
+                if p.name not in written:
+                    p.unlink()
+            inv["entries"] = ent
     LEDGER_MD.write_text(render(inv, ch, snap, drive), encoding="utf-8")
     log(f"[ledger] wrote {LEDGER_MD.relative_to(SIM_DIR)} and {OUT.relative_to(SIM_DIR)}/inventory_*.csv"
-        + ("" if a.inventory_only else ", gate_*.csv"))
+        + ("" if a.inventory_only else ", gate_*.csv") + ("" if a.inventory_only or a.gate_only else ", entries*.csv"))
     return 0
 
 

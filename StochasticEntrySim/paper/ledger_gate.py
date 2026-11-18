@@ -497,4 +497,6 @@ def run(mfile: Callable[[str, str], Path], docs: Dict[str, dict], reports: Dict[
     for s in ("v3", "v4", "v5"):
         inputs[s]["json_check"] = verify_flights_csv(mfile(s, "04_flights/flights.csv"), cache_dir / f"results_{s}.pkl")
     return {"targets": targets, "cells": cells, "t06": t06, "mechanism": mech, "g1": g1, "rates": rates,
-            "inputs": inputs, "ceiling": dict(zip(atm4, ceil_l))}
+            "inputs": inputs, "ceiling": dict(zip(atm4, ceil_l)),
+            "frames": {"df4": df4, "atm4": atm4, "cases4": cases4, "seeds4": seeds4, "ol": ol,
+                       "atm5": atm5, "cases5": cases5, "seeds5": seeds5, "e0b_failed": e0b_failed}}
