@@ -43,6 +43,7 @@ if str(SIM_DIR) not in sys.path:
 import numpy as np
 import pandas as pd
 
+from paper import ledger_gate as GATE
 from paper import ledger_inventory as INV
 from paper import ledger_io as IO
 
@@ -60,7 +61,8 @@ SMALL = (r"^(00_study/[^/]+\.(json|csv|md)|00_study/logs/.*|00_study/kaggle/.*\.
          r"|01_benchmark/.*|03_open_loop/.*\.csv|03_tuning/[^/]+/[^/]+\.(json|csv)|03_tuning/[^/]+/config_\d+/"
          r"(run|hardware)\.json|03_tuning/[^/]+/config_\d+/learning_curve\.csv|02_models/[^/]+/seed_\d+/"
          r"(model|variant)\.json|02_policies/[^/]+/seed_\d+/(run|fast_eval)\.json|04_flights/flights\.csv"
-         r"|05_analysis/(tables/.*|captions\.json|inputs\.json)|full/[^/]+\.csv|data/[^/]+\.csv|[^/]+\.(json|txt))$")
+         r"|05_analysis/(tables/.*|captions\.json|inputs\.json)|06_report/[^/]+\.pdf|full/[^/]+\.csv|data/[^/]+\.csv"
+         r"|[^/]+\.(json|txt))$")
 SMALL_EXCLUDE = ("00_study/manifest.csv",)
 
 
@@ -317,6 +319,8 @@ def changes(new: pd.DataFrame) -> pd.DataFrame:
     if not p.exists():
         return pd.DataFrame(columns=keys + ["field", "before", "after", "previous_snapshot_utc"])
     old = pd.read_csv(p, dtype={"seeds": str})
+    prev = (str(old.snapshot_utc.dropna().iloc[0])
+            if "snapshot_utc" in old and old.snapshot_utc.notna().any() else None)   # one snapshot per file
     m = new.merge(old, on=keys, how="outer", suffixes=("", "_old"), indicator=True)
     rows = []
     for r in m.itertuples(index=False):
@@ -326,7 +330,7 @@ def changes(new: pd.DataFrame) -> pd.DataFrame:
             if (pd.isna(a) and pd.isna(b)) or a == b:
                 continue
             rows.append({**{k: r[k] for k in keys}, "field": f, "before": a, "after": b,
-                         "previous_snapshot_utc": r.get("snapshot_utc_old")})
+                         "previous_snapshot_utc": prev})
     return pd.DataFrame(rows, columns=keys + ["field", "before", "after", "previous_snapshot_utc"])
 
 
@@ -400,13 +404,80 @@ def render(inv: Dict[str, pd.DataFrame], ch: pd.DataFrame, snap: IO.Snapshot, dr
         L += ["### 1.7 Changes since the previous run", "",
               md_table(ch, ["study", "stage", "suite", "arm", "load", "field", "before", "after",
                             "previous_snapshot_utc"]), ""]
+    if inv.get("gate") is not None:
+        L += render_gate(inv["gate"], docs)
     return "\n".join(L) + "\n"
+
+
+def render_gate(g: dict, docs: dict) -> List[str]:
+    T, C, I = g["targets"], g["cells"], g["inputs"]
+    ok, cok = int((T.status == "reproduced").sum()), int(C.equal.sum())
+    L = ["## 2. Reproduction gate", "",
+         f"**{ok} of {len(T)} headline numbers reproduced; {cok:,} of {len(C):,} cells of the source tables equal.**",
+         "",
+         "The ledger recomputed each number from the per-flight records with the pre-registered statistics, replaying "
+         "the frozen code's random streams, and compared it with the study's own table on Drive (at the precision the "
+         "table was written) and with the published report (at the precision it prints). Nothing was adjusted.", ""]
+    L += ["Inputs, each study's `04_flights/flights.csv`, read the way each analysis read its inputs: a study's own "
+          "flights with pandas' round-trip float parser (its analysis took them from the result JSONs, which these "
+          "values equal exactly, below), an earlier study's table with pandas' default parser: " + "; ".join(
+        f"{s} {I[s]['rows']:,} {'A256 ' if s == 'v5' else ''}result rows used ({fmt_time(I[s]['mtime'])})"
+        for s in ("v3", "v4", "v5")) + ".", ""]
+    jc = []
+    for s in ("v3", "v4", "v5"):
+        j = I[s]["json_check"]
+        if not j["rows"]:
+            jc.append(f"{s}: not checked yet (result JSONs still being read)")
+        else:
+            jc.append(f"{s}: {j['checked']} of {j['rows']} rows checked, {j['mismatches']} differ"
+                      + (f", {j['missing_json']} JSONs not read yet" if j["missing_json"] else ""))
+    L += ["flights.csv against the result JSONs, on the columns used here (" + ", ".join(GATE.VERIFY_COLS) + "), "
+          "read with pandas' round-trip float parser: " + "; ".join(jc) + ".", ""]
+    ulp = [(s, I[s]["json_check"]) for s in ("v3", "v4") if I[s]["json_check"].get("ulp_reads") is not None]
+    if ulp:
+        fl = sum(j["ulp_flips"] for _, j in ulp)
+        L += ["Caveat, immaterial at the published precision: `analyze_v4` and `analyze_v5` read v3's flights.csv, "
+              "and `analyze_v5` read v4's, with pandas' default float parser, which reads some values one unit in the "
+              "last place off the stored text: "
+              + "; ".join(f"{s} {j['ulp_reads']:,} of {j['ulp_of']:,} miss_km and peak_g values" for s, j in ulp)
+              + ". " + ("No flight moves across the 2, 5, 10 or 25 km success thresholds. " if fl == 0 else
+                        f"**{fl} flights move across a success threshold (2, 5, 10 or 25 km).** ")
+              + "The gate reads these files as the analyses did, so it reproduces the misreads rather than correcting "
+              "them.", ""]
+    L += ["Code: v4 numbers by `analyze_v4` as frozen at `" + docs["v4"]["git_commit"][:7] + "`; v5 numbers by "
+          "`analyze_v5`'s A256 path, which is the same at the frozen `" + docs["v5"]["git_commit"][:7] + "` and at "
+          "`4c4b011`, the code the provisional analysis ran. On this path the later commit 7311be7 only added "
+          "seed-level t columns to the comparisons, which no number here uses; its ORB-1 changes are outside the "
+          "gate.", ""]
+    show = T.assign(drive_table=T.drive_table.map(lambda v: f"{v:.6g}"),
+                    table_equal=T.table_equal.map(lambda v: "yes" if v else "NO"),
+                    report_equal=T.report_equal.map(lambda v: "" if v == "" else ("yes" if v else "NO")))
+    L += [md_table(show, ["target", "what", "ledger_shown", "drive_table", "table_equal", "report_shows",
+                          "report_equal", "status"],
+                   ["target", "what", "ledger", "Drive table", "equal", "report", "equal", "status"]), ""]
+    rows = []
+    for t, d in C.groupby("table", sort=False):
+        bad = d[~d.equal]
+        rows.append({"table": t, "cells": len(d), "equal": int(d.equal.sum()),
+                     "first differences": "; ".join(f"{r.row} {r.column}: Drive {r.drive} ledger {r.ledger}"
+                                                    for r in bad.head(3).itertuples())})
+    L += ["Cell by cell (every cell of the rows the headlines come from):", "",
+          md_table(pd.DataFrame(rows), ["table", "cells", "equal", "first differences"]), ""]
+    ce = g["ceiling"]
+    L += ["The ceiling per atmosphere (MPPI + true physics − v2, success@5km, pp): "
+          + ", ".join(f"{a} {v:+.4f}" for a, v in ce.items()) + ".", ""]
+    bad = T[T.status != "reproduced"]
+    if len(bad):
+        L += ["Mismatches: " + "; ".join(f"{r.target} (ledger {r.ledger_shown}, table {r.drive_table:.6g}, report "
+                                         f"{r.report_shows})" for r in bad.itertuples()) + ".", ""]
+    return L
 
 
 # ============================================================================
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--drive", help="the folder holding the study folders (default: G:\\My Drive, or SPACEJEPA_DRIVE)")
+    ap.add_argument("--inventory-only", action="store_true", help="step 1 only (no reproduction gate)")
     a = ap.parse_args(argv)
     drive = IO.find_drive(a.drive)
     if drive is None:
@@ -423,8 +494,24 @@ def main(argv=None) -> int:
     for k in ("flights", "summary", "artifacts", "early", "folders", "commits", "local"):
         inv[k].to_csv(OUT / f"inventory_{k}.csv", index=False)
     ch.to_csv(OUT / "inventory_changes.csv", index=False)
+    if not a.inventory_only:
+        reports = {}
+        for v in ("v4", "v5"):
+            pdfs = sorted((MIRROR / INV.FOLDERS[v] / "06_report").glob("*.pdf"))
+            reports[v] = IO.pdf_text(pdfs[0]) if pdfs else ""
+        t = time.time()
+        g = GATE.run(mfile, inv["docs"], reports, CACHE, log=log)
+        log(f"  [gate] {time.time() - t:.0f} s")
+        stamp = lambda d: d.assign(snapshot_utc=snap.utc)
+        stamp(g["targets"]).to_csv(OUT / "gate_targets.csv", index=False)
+        stamp(g["cells"]).to_csv(OUT / "gate_cells.csv", index=False)
+        stamp(g["t06"]).to_csv(OUT / "gate_v4_T06.csv", index=False)
+        stamp(g["mechanism"]["table"]).to_csv(OUT / "gate_v4_mechanism.csv", index=False)
+        stamp(g["g1"]).to_csv(OUT / "gate_v5_G1.csv", index=False)
+        inv["gate"] = g
     LEDGER_MD.write_text(render(inv, ch, snap, drive), encoding="utf-8")
-    log(f"[ledger] wrote {LEDGER_MD.relative_to(SIM_DIR)} and {OUT.relative_to(SIM_DIR)}/inventory_*.csv")
+    log(f"[ledger] wrote {LEDGER_MD.relative_to(SIM_DIR)} and {OUT.relative_to(SIM_DIR)}/inventory_*.csv"
+        + ("" if a.inventory_only else ", gate_*.csv"))
     return 0
 
 

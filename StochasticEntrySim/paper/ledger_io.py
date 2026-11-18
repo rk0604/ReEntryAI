@@ -174,8 +174,10 @@ def read_results(study_root: Path, cache_path: Path, snap: Snapshot, threads: in
             problems.append({"rel": rel, "reason": "vanished during the scan"})
             continue
         if snap.t0 - st.st_mtime < SETTLE_S:
-            problems.append({"rel": rel, "reason": f"modified {snap.t0 - st.st_mtime:.0f} s before the snapshot "
-                                                   f"(< {SETTLE_S:.0f} s: may still be syncing; next run)"})
+            age = snap.t0 - st.st_mtime
+            when = (f"modified {age:.0f} s before the snapshot (< {SETTLE_S:.0f} s: may still be syncing)" if age >= 0
+                    else f"modified {-age:.0f} s after the snapshot (written during this read)")
+            problems.append({"rel": rel, "reason": when + "; read on the next run"})
             continue
         files.append((rel, p, st.st_size, st.st_mtime))
     todo = [f for f in files if not (f[0] in cache and cache[f[0]][0] == f[2] and cache[f[0]][1] == f[3])]
@@ -276,6 +278,30 @@ def read_csv(p: Path, **kw) -> Optional[pd.DataFrame]:
         return pd.read_csv(p, **kw)
     except (OSError, ValueError, pd.errors.EmptyDataError):
         return None
+
+
+def pdf_text(pdf: Path) -> str:
+    """A PDF's text (PyMuPDF, else pypdf), one '===== PAGE n =====' header per page; cached as <name>.txt beside the
+    (mirrored) PDF and extracted again when the PDF's size or modification time changes."""
+    pdf = Path(pdf)
+    if not pdf.exists():
+        return ""
+    txt, stamp = pdf.with_name(pdf.name + ".txt"), pdf.with_name(pdf.name + ".txt.stamp")
+    st = os.stat(pdf)
+    key = f"{st.st_size} {st.st_mtime}"
+    if txt.exists() and stamp.exists() and stamp.read_text() == key:
+        return txt.read_text(encoding="utf-8")
+    try:
+        import fitz                                   # PyMuPDF
+        with fitz.open(str(pdf)) as doc:
+            pages = [p.get_text() for p in doc]
+    except ImportError:
+        from pypdf import PdfReader
+        pages = [p.extract_text() or "" for p in PdfReader(str(pdf)).pages]
+    out = "".join(f"===== PAGE {i + 1} =====\n{t}\n" for i, t in enumerate(pages))
+    txt.write_text(out, encoding="utf-8")
+    stamp.write_text(key)
+    return out
 
 
 # ============================================================================
