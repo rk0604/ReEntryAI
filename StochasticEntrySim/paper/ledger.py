@@ -20,6 +20,7 @@ Outputs (all stamped with the snapshot time; the v5 GPU pass may still be writin
     paper/ledger/inventory_early.csv       v1 (notebook), v2 (closed_loop.csv), the legacy RL models and metrics
     paper/ledger/inventory_folders.csv     file counts of the folders without a frozen job list
     paper/ledger/inventory_commits.csv     which git commit flew which v5 arm (from the flight records)
+    paper/ledger/inventory_local.csv       the project's local results folder against Drive (cross-check only)
     paper/ledger/inventory_changes.csv     what changed since the previous run of this script
     paper/LEDGER.md                        the readable ledger
 """
@@ -28,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -49,6 +51,9 @@ CACHE = OUT / ".cache"
 MIRROR = CACHE / "mirror"
 LEDGER_MD = SIM_DIR / "paper" / "LEDGER.md"
 V1_NOTEBOOK = ("origin/jepa-variant", "StochasticEntrySim/jepa_runs/full/ReEntryAI_JEPA_full_executed.ipynb")
+# where v1 ran, and the project's local results folder (cross-checks only; absent on another machine is fine)
+LOCAL_CHECKOUT = Path(os.environ.get("SPACEJEPA_LOCAL_CHECKOUT", str(Path.home() / "Desktop" / "ReEntryAI")))
+LOCAL_RESULTS = Path(os.environ.get("SPACEJEPA_LOCAL_RESULTS", str(Path.home() / "Desktop" / "SpaceJEPA" / "results")))
 
 # small files mirrored from each study folder (never checkpoints, telemetry or per-flight results)
 SMALL = (r"^(00_study/[^/]+\.(json|csv|md)|00_study/logs/.*|00_study/kaggle/.*\.json|01_checks/.*|01_testset/.*\.(csv|json)"
@@ -154,6 +159,31 @@ def early_inventory(scans: Dict[str, pd.DataFrame]) -> pd.DataFrame:
                       f"({', '.join(tags)}), 1 seed", "expected": len(tags) * len(cases), "present": len(g),
                       "status": "complete" if ok else "partial", "source": f"{INV.FOLDERS['v2']}/full/closed_loop.csv",
                       "note": "success is defined at 25 km in this file"})
+    # v1's other files: the classical flights' cache (the notebook re-used it) and the checkpoint, in git and in the
+    # local checkout that ran the notebook; figure images in the local results folder. No v1 folder on Drive.
+    for rel, what in (("StochasticEntrySim/jepa_runs/classical_cache.pkl", "classical flights (the cache the "
+                       "notebook loaded and re-saved; the only per-flight v1 records; re-saved after the full run of "
+                       "2026-10-01, so whether it holds that run's flights is checked in the v1 entry)"),
+                      ("StochasticEntrySim/jepa_runs/full/jepa_ckpt.pt", "v1 model checkpoint")):
+        blob = IO.git_show(V1_NOTEBOOK[0], rel)
+        loc = LOCAL_CHECKOUT / rel
+        note = what
+        if loc.exists():
+            same = blob is not None and blob == loc.read_bytes()
+            note += (f"; local copy {'identical to git' if same else 'differs from git'}, last written "
+                     f"{fmt_time(loc.stat().st_mtime)}")
+        R.append({"study": "v1", "arm": Path(rel).name, "grid": "", "expected": np.nan,
+                  "present": 1 if blob is not None else 0, "status": "present" if blob is not None else "missing",
+                  "source": f"git {V1_NOTEBOOK[0]}:{rel}", "note": note})
+    figs = LOCAL_RESULTS / "initial_runs_results_with_reentryAI"
+    if figs.is_dir():
+        n = len([p for p in figs.iterdir() if p.suffix.lower() == ".png"])
+        R.append({"study": "v1", "arm": "figures", "grid": "", "expected": np.nan, "present": n, "status": "present",
+                  "source": "local SpaceJEPA/results/initial_runs_results_with_reentryAI",
+                  "note": "PNG images of the notebook's plots (e.g. training-episode bank profiles); no data files"})
+    R.append({"study": "v1", "arm": "(Drive)", "grid": "", "expected": np.nan, "present": 0, "status": "none on Drive",
+              "source": "study folders listed in 1.5", "note": "no v1 folder; the v1 arms inside v2's and v3's "
+              "folders are those studies' own re-runs of a v1 model, not the v1 study"})
     s = scans.get("legacy_rl", pd.DataFrame(columns=["rel", "size", "mtime"]))
     for r in s.rel[s.rel.str.match(r"models/[^/]+\.zip$")]:
         R.append({"study": "legacy RL", "arm": r[len("models/"):-4], "grid": "final model", "expected": 1, "present": 1,
@@ -164,8 +194,44 @@ def early_inventory(scans: Dict[str, pd.DataFrame]) -> pd.DataFrame:
         R.append({"study": "legacy RL", "arm": r[len("data/"):-4], "grid": "training-era evaluation",
                   "expected": np.nan, "present": np.nan if d is None else len(d), "status": "present",
                   "source": f"{INV.FOLDERS['legacy_rl']}/{r}", "note": "rows"})
+    for name in ("v5_gpu_cost", "v5_rl_cost"):                     # cost probes: projections, not results
+        sc = scans.get(name, pd.DataFrame(columns=["rel"]))
+        for rel in sc.rel[sc.rel.str.endswith(".txt")]:
+            txt = (mfile(name, rel).read_text(encoding="utf-8", errors="replace")
+                   if mfile(name, rel).exists() else "")
+            lines = [l.strip() for l in txt.splitlines() if l.strip()]
+            head = lines[0] if lines else ""
+            total = next((l for l in lines if l.startswith("ALL ")), "")
+            R.append({"study": "v5 cost probe", "arm": rel[:-4], "grid": head, "expected": np.nan, "present": 1,
+                      "status": "not a result", "source": f"{INV.FOLDERS[name]}/{rel}",
+                      "note": f"time and Colab-unit projection: {total}"})
     cols = ["study", "arm", "grid", "expected", "present", "status", "source", "note"]
     return pd.DataFrame(R).reindex(columns=cols)
+
+
+def local_copies() -> pd.DataFrame:
+    """The local results folder (cross-check only): each CSV/JSON there against the Drive copy of the same name."""
+    import hashlib
+    norm = lambda p: hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()   # line endings aside
+    R = []
+    for run, name in (("v2run", "v2"), ("v3 run", "v3"), ("V4 run", "v4")):
+        d = LOCAL_RESULTS / run
+        if not d.is_dir():
+            continue
+        mir: Dict[str, list] = {}
+        for p in (MIRROR / INV.FOLDERS[name]).rglob("*"):
+            if p.is_file():
+                mir.setdefault(p.name, []).append(p)
+        data = [p for p in d.rglob("*") if p.is_file() and p.suffix.lower() in (".csv", ".json")]
+        same = [p for p in data if any(norm(p) == norm(c) for c in mir.get(p.name, []))]
+        differ = [p for p in data if p.name in mir and p not in same]
+        other = [p for p in d.rglob("*") if p.is_file() and p not in data]
+        R.append({"folder": f"SpaceJEPA/results/{run}", "drive_folder": INV.FOLDERS[name], "data_files": len(data),
+                  "identical_to_drive": len(same), "differ": len(differ),
+                  "no_drive_copy": len(data) - len(same) - len(differ),
+                  "other_files": f"{len(other)} ({', '.join(sorted({p.suffix.lower() for p in other}))})",
+                  "differing": "; ".join(str(p.relative_to(d)) for p in differ)})
+    return pd.DataFrame(R)
 
 
 def flight_table_check(study: str, present: pd.DataFrame) -> pd.DataFrame:
@@ -212,6 +278,7 @@ def inventory(scans: Dict[str, pd.DataFrame], snap: IO.Snapshot) -> Dict[str, pd
     arts = pd.concat([INV.artifact_inventory(v, scans[v], docs[v]["config"]) for v in exp]
                      + [flight_table_check(v, pres[v]) for v in exp], ignore_index=True)
     early = early_inventory(scans)
+    local = local_copies()
     folders = pd.concat([INV.folder_summary(n, scans[n]) for n in INV.FOLDERS if n not in INV.FLIGHT_STUDIES],
                         ignore_index=True)
     # v5's own accounting (00_study/status.json) against this inventory
@@ -237,10 +304,10 @@ def inventory(scans: Dict[str, pd.DataFrame], snap: IO.Snapshot) -> Dict[str, pd
         commits["is_frozen_commit"] = commits.commit == frozen
         commits["commit_info"] = [IO.git_describe(c) for c in commits.commit]
         commits.attrs["source"] = f"{INV.FOLDERS['v5']}/04_flights/flights.csv ({fmt_time(f5.stat().st_mtime)})"
-    for t in (flights, summary, arts, early, folders, commits):
+    for t in (flights, summary, arts, early, folders, commits, local):
         t.insert(0, "snapshot_utc", snap.utc) if len(t) else None
     return {"flights": flights, "summary": summary, "artifacts": arts, "early": early, "folders": folders,
-            "commits": commits, "docs": docs}
+            "commits": commits, "local": local, "docs": docs}
 
 
 def changes(new: pd.DataFrame) -> pd.DataFrame:
@@ -314,7 +381,7 @@ def render(inv: Dict[str, pd.DataFrame], ch: pd.DataFrame, snap: IO.Snapshot, dr
               "Commits: " + "; ".join(sorted({f"`{c}` {i.split(' ', 1)[1] if ' ' in i else i}"
                                               for c, i in zip(C.commit, C.commit_info)})), ""]
     E = inv["early"]
-    L += ["### 1.4 Before pre-registration (v1, v2) and the legacy RL folder", "",
+    L += ["### 1.4 Before pre-registration (v1, v2), the legacy RL folder, the cost probes", "",
           "No frozen job list: the grid is the one the study's own file or notebook spans.", "",
           md_table(E.assign(expected=lambda d: d.expected.map(lambda x: "" if pd.isna(x) else int(x)),
                             present=lambda d: d.present.map(lambda x: "" if pd.isna(x) else int(x))),
@@ -322,8 +389,15 @@ def render(inv: Dict[str, pd.DataFrame], ch: pd.DataFrame, snap: IO.Snapshot, dr
     L += ["### 1.5 Other folders (file counts only; nothing opened)", "",
           md_table(F.assign(newest=lambda d: d.newest.map(fmt_time), mb=lambda d: d.mb.round(2)),
                    ["folder", "sub", "files", "mb", "newest"]), ""]
+    LC = inv["local"]
+    if len(LC):
+        L += ["### 1.6 Local copies (cross-check only)", "",
+              "Each CSV/JSON in the project's local results folder against the Drive file of the same name (line "
+              "endings aside). Drive wins wherever they differ.", "",
+              md_table(LC, ["folder", "drive_folder", "data_files", "identical_to_drive", "differ", "no_drive_copy",
+                            "other_files"]), ""]
     if len(ch):
-        L += ["### 1.6 Changes since the previous run", "",
+        L += ["### 1.7 Changes since the previous run", "",
               md_table(ch, ["study", "stage", "suite", "arm", "load", "field", "before", "after",
                             "previous_snapshot_utc"]), ""]
     return "\n".join(L) + "\n"
@@ -346,7 +420,7 @@ def main(argv=None) -> int:
     mirror_small(drive, scans)
     inv = inventory(scans, snap)
     ch = changes(inv["summary"])
-    for k in ("flights", "summary", "artifacts", "early", "folders", "commits"):
+    for k in ("flights", "summary", "artifacts", "early", "folders", "commits", "local"):
         inv[k].to_csv(OUT / f"inventory_{k}.csv", index=False)
     ch.to_csv(OUT / "inventory_changes.csv", index=False)
     LEDGER_MD.write_text(render(inv, ch, snap, drive), encoding="utf-8")
