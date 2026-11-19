@@ -31,6 +31,7 @@ Outputs (all stamped with the snapshot time; the v5 GPU pass may still be writin
     paper/ledger/entries_cells.csv         every recomputed cell against the study's own table on Drive
     paper/ledger/entries_<table>.csv       the recomputed comparison tables behind the entries (v3 T03, T04, ...)
     paper/LEDGER.md                        the readable ledger
+    paper/LEDGER.pdf                       the same as a PDF, drawn from LEDGER.md (paper/ledger_pdf.py)
 """
 
 from __future__ import annotations
@@ -624,7 +625,22 @@ def main(argv=None) -> int:
     LEDGER_MD.write_text(render(inv, ch, snap, drive), encoding="utf-8")
     log(f"[ledger] wrote {LEDGER_MD.relative_to(SIM_DIR)} and {OUT.relative_to(SIM_DIR)}/inventory_*.csv"
         + ("" if a.inventory_only else ", gate_*.csv") + ("" if a.inventory_only or a.gate_only else ", entries*.csv"))
+    log(f"[ledger] {write_pdf()}")
     return 0
+
+
+def write_pdf() -> str:
+    """paper/LEDGER.pdf from the LEDGER.md just written. The PDF is a reading copy: if it cannot be drawn the
+    ledger still succeeds, and a PDF left from an earlier run is removed so it never disagrees with LEDGER.md."""
+    pdf = SIM_DIR / "paper" / "LEDGER.pdf"
+    try:
+        from paper import ledger_pdf as PDF
+        rep = PDF.build(LEDGER_MD, pdf)
+        return f"wrote {pdf.relative_to(SIM_DIR)}: {PDF.summary(rep)}" + ("" if rep["ok"] else " (CHECK FAILED)")
+    except Exception as e:
+        if pdf.exists():
+            pdf.unlink()
+        return f"{pdf.relative_to(SIM_DIR)} not written ({type(e).__name__}: {e})"
 
 
 if __name__ == "__main__":
