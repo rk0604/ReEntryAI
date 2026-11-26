@@ -28,7 +28,7 @@ from paper import ledger_io as IO
 
 FOLDERS = {"v2": "ReEntryAI_jepa_v2", "v3": "ReEntryAI_jepa_v3", "v4": "ReEntryAI_jepa_v4", "v5": "ReEntryAI_jepa_v5",
            "data": "ReEntryAI_jepa_data", "legacy_rl": "ReEntryAI", "v5_gpu_cost": "ReEntryAI_v5_gpu_cost",
-           "v5_rl_cost": "ReEntryAI_v5_rl_cost"}
+           "v5_rl_cost": "ReEntryAI_v5_rl_cost", "rl_v5": "ReEntryAI_rl_v5", "orb1_diag": "ReEntryAI_orb1_diag"}
 FLIGHT_STUDIES = ("v3", "v4", "v5")
 RES, TEL = "04_flights/results/", "04_flights/telemetry/"
 SKIP_PREFIX = ("02_models/", "02_policies/", "03_tuning/", "05_analysis/cache/")   # listed, never opened
@@ -177,9 +177,25 @@ def _v5_arm_rows(stage, suite, arm, conds, cfg, seed=None) -> List[dict]:
     return R
 
 
-def expected_v5(cfg: dict, conds: Dict[str, list], legacy_arms: Sequence[str]) -> pd.DataFrame:
+def legacy_arms(inv: Optional[pd.DataFrame]) -> List[str]:
+    """The legacy RL arms v5 flies: one per final model in 00_study/legacy_rl_inventory.csv, named as
+    study_v5.legacy_policies names them ("rl_legacy_" + the file stem, non-word characters -> "_")."""
+    import re
+    from pathlib import PurePosixPath
+    if inv is None or not len(inv) or "kind" not in inv:
+        return []
+    fin = inv[inv["kind"].astype(str) == "final model"]
+    return sorted({"rl_legacy_" + re.sub(r"[^A-Za-z0-9_]+", "_", PurePosixPath(str(p)).stem) for p in fin["path"]})
+
+
+R0_ARM = "R0"          # study_v5.R0_ARM (f41340e): v4's R0, flown from v4's checkpoints on AS1 and DS1
+
+
+def expected_v5(cfg: dict, conds: Dict[str, list], legacy_arms: Sequence[str], needed: bool = True) -> pd.DataFrame:
     """study_v5.all_stage_jobs (f4503a7) for the config's tier, without the learning-curve flights (their number
-    is known only once the policies' snapshots exist)."""
+    is known only once the policies' snapshots exist). needed: also the flights plan_jepa_needed_v5.md section 2.2b
+    adds (study_v5.jobs_robust at f41340e): R0 and each E3 arm on AS1 then DS1, stage E3_robust, one flight per
+    condition, training seed = case mod 5. The needed notebook's other blocks are frozen-design flights."""
     R = []
     A = conds["A256"]
     R += _v5_arm_rows("A256", "A256", "fnpeg", A, cfg) + _v5_arm_rows("A256", "A256", "predguid", A, cfg)
@@ -206,6 +222,10 @@ def expected_v5(cfg: dict, conds: Dict[str, list], legacy_arms: Sequence[str]) -
     for arm in legacy_arms:
         R += _v5_arm_rows("legacy", "HELD256", arm, conds["HELD256"], cfg)
         R += _v5_arm_rows("legacy", "A256", arm, A, cfg)
+    if needed:
+        for arm in [R0_ARM] + [a for a in ("r0_nojepa", "gru_direct", "mlp_direct", "gru_pi") if a in cfg["e3_arms"]]:
+            for suite in ("AS1", "DS1"):
+                R += _v5_arm_rows("E3_robust", suite, arm, conds[suite], cfg)
     return pd.DataFrame(R)
 
 

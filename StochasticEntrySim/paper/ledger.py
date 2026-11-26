@@ -68,12 +68,11 @@ LOCAL_CHECKOUT = Path(os.environ.get("SPACEJEPA_LOCAL_CHECKOUT", str(Path.home()
 LOCAL_RESULTS = Path(os.environ.get("SPACEJEPA_LOCAL_RESULTS", str(Path.home() / "Desktop" / "SpaceJEPA" / "results")))
 
 # small files mirrored from each study folder (never checkpoints, telemetry or per-flight results)
-SMALL = (r"^(00_study/[^/]+\.(json|csv|md)|00_study/logs/.*|00_study/kaggle/.*\.json|01_checks/.*|01_testset/.*\.(csv|json)"
-         r"|01_benchmark/.*|03_open_loop/.*\.csv|03_tuning/[^/]+/[^/]+\.(json|csv)|03_tuning/[^/]+/config_\d+/"
-         r"(run|hardware)\.json|03_tuning/[^/]+/config_\d+/learning_curve\.csv|02_models/[^/]+/seed_\d+/"
-         r"(model|variant)\.json|02_policies/[^/]+/seed_\d+/(run|fast_eval)\.json|04_flights/flights\.csv"
-         r"|05_analysis/(tables/.*|captions\.json|inputs\.json)|06_report/[^/]+\.pdf|full/[^/]+\.csv|data/[^/]+\.csv"
-         r"|[^/]+\.(json|txt))$")
+SMALL = (r"^(00_study/[^/]+\.(json|csv|md|txt)|00_study/logs/.*|00_study/kaggle/.*\.json|01_checks/.*\.(json|csv|done|txt)"
+         r"|01_testset/.*\.(csv|json)|01_benchmark/.*|03_open_loop/.*\.csv|03_tuning/.*\.(json|csv)"
+         r"|02_models/.*\.(json|csv)|02_policies/.*\.(json|csv)|04_flights/flights\.csv"
+         r"|05_analysis/(tables/.*|captions\.json|inputs\.json|[^/]+\.md)|06_report/[^/]+\.pdf|full/[^/]+\.csv"
+         r"|data/[^/]+\.csv|[^/]+\.(json|txt|md|csv))$")
 SMALL_EXCLUDE = ("00_study/manifest.csv",)
 
 
@@ -282,8 +281,10 @@ def inventory(scans: Dict[str, pd.DataFrame], snap: IO.Snapshot) -> Dict[str, pd
             e0b = IO.read_json(mfile("v4", "01_checks/E0b_summary.json")) or {}
             exp[v] = INV.expected_v4(cfg, cases, e0b_failed=(e0b.get("pass") is False))
         else:
-            st = IO.read_json(mfile("v5", "00_study/status.json")) or {}
-            legacy = sorted({a["arm"] for a in st.get("arms", []) if a.get("stage") == "legacy"})
+            legacy = INV.legacy_arms(IO.read_csv(mfile("v5", "00_study/legacy_rl_inventory.csv")))
+            if not legacy:                                    # older sessions listed them in status.json
+                st = IO.read_json(mfile("v5", "00_study/status.json")) or {}
+                legacy = sorted({a["arm"] for a in st.get("arms", []) if a.get("stage") == "legacy"})
             exp[v] = INV.expected_v5(cfg, INV.v5_conditions(commit, cfg, cases), legacy)
         pres[v] = INV.present_flights(scans[v], v)
     flights = pd.concat([INV.flight_inventory(exp[v], pres[v], v) for v in exp], ignore_index=True)
@@ -297,12 +298,17 @@ def inventory(scans: Dict[str, pd.DataFrame], snap: IO.Snapshot) -> Dict[str, pd
     # v5's own accounting (00_study/status.json) against this inventory
     st = IO.read_json(mfile("v5", "00_study/status.json")) or {}
     if st.get("arms"):
-        s = pd.DataFrame(st["arms"])[["stage", "suite", "arm", "load", "done", "total"]]
-        mine = summary[summary.study == "v5"][["stage", "suite", "arm", "load", "expected", "results"]]
-        chk = s.merge(mine, on=["stage", "suite", "arm", "load"], how="left")
+        # on (suite, arm, load): the stage labels are the notebook's own ("legacy", or "v2single AS1" since the
+        # needed notebook); status.json is written when a session starts, so it may count fewer done flights
+        k = ["suite", "arm", "load"]
+        s = pd.DataFrame(st["arms"]).groupby(k, as_index=False)[["done", "total"]].sum()
+        res = summary[(summary.study == "v5") & ~summary.status.isin(["not_a_result", "extra"])]
+        mine = res.groupby(k, as_index=False)[["expected", "results"]].sum()
+        chk = s.merge(mine, on=k, how="left")
         bad = chk[(chk.total != chk.expected) | (chk.done > chk.results)]
         summary.attrs["v5_status_check"] = {
             "status_time_utc": st.get("time"), "runtime": st.get("runtime"), "rows": len(chk), "disagree": len(bad),
+            "disagree_rows": bad.to_dict("records"),
             "flights_done": st.get("flights_done"), "flights_total": st.get("flights_total"),
             "trainings_done": st.get("trainings_done"), "trainings_total": st.get("trainings_total")}
     # which commit flew which v5 arm (flight records; flights.csv until the per-flight cache is complete)
@@ -378,8 +384,11 @@ def render(inv: Dict[str, pd.DataFrame], ch: pd.DataFrame, snap: IO.Snapshot, dr
     if chk:
         L += [f"v5's own accounting (`00_study/status.json`, {chk['status_time_utc']} UTC, runtime {chk['runtime']}): "
               f"{chk['flights_done']} of {chk['flights_total']} flights, {chk['trainings_done']} of "
-              f"{chk['trainings_total']} trainings; {chk['disagree']} of {chk['rows']} arm rows disagree with this "
-              "inventory.", ""]
+              f"{chk['trainings_total']} trainings; {chk['disagree']} of {chk['rows']} arm rows (suite, arm, load) "
+              "disagree with this inventory (planned total differs, or more flights done than are on Drive)"
+              + ("" if not chk.get("disagree_rows") else ": " + "; ".join(
+                  f"{r['suite']} {r['arm']} {r['load']}: status.json {r['done']} of {r['total']}, Drive "
+                  f"{_md(r.get('results'))} of {_md(r.get('expected'))}" for r in chk["disagree_rows"])) + ".", ""]
     L += ["### 1.1 Flights by stage and arm", "",
           "status: complete = every expected flight has its result and telemetry; partial; missing = none yet.", ""]
     S2 = S[S.status != "not_a_result"].assign(newest=lambda d: d.newest.map(fmt_time))
@@ -580,9 +589,17 @@ def main(argv=None) -> int:
     if drive is None:
         log("Google Drive not found (tried --drive, SPACEJEPA_DRIVE, " + ", ".join(IO.DRIVE_CANDIDATES) + ").")
         return 2
+    run(drive, inventory_only=a.inventory_only, gate_only=a.gate_only)
+    return 0
+
+
+def run(drive: Path, inventory_only: bool = False, gate_only: bool = False,
+        snap: Optional[IO.Snapshot] = None) -> dict:
+    """The ledger's steps on `drive` (what `python -m paper.ledger` runs). Returns the snapshot, the listings, the
+    inventory (with the gate and the entries when they ran) and the inventory changes, for paper/refresh.py."""
     OUT.mkdir(parents=True, exist_ok=True)
     CACHE.mkdir(parents=True, exist_ok=True)
-    snap = IO.Snapshot()
+    snap = snap or IO.Snapshot()
     log(f"[ledger] snapshot {snap.local} ({snap.utc}), drive {drive}")
     scans = scan_all(drive)
     mirror_small(drive, scans)
@@ -591,7 +608,7 @@ def main(argv=None) -> int:
     for k in ("flights", "summary", "artifacts", "early", "folders", "commits", "local"):
         inv[k].to_csv(OUT / f"inventory_{k}.csv", index=False)
     ch.to_csv(OUT / "inventory_changes.csv", index=False)
-    if not a.inventory_only:
+    if not inventory_only:
         reports = {}
         for v in ("v4", "v5"):
             pdfs = sorted((MIRROR / INV.FOLDERS[v] / "06_report").glob("*.pdf"))
@@ -606,7 +623,7 @@ def main(argv=None) -> int:
         stamp(g["mechanism"]["table"]).to_csv(OUT / "gate_v4_mechanism.csv", index=False)
         stamp(g["g1"]).to_csv(OUT / "gate_v5_G1.csv", index=False)
         inv["gate"] = g
-        if not a.gate_only:
+        if not gate_only:
             t = time.time()
             ent = ENT.run({"docs": inv["docs"], "gate": g, "mfile": mfile, "scans": scans}, CACHE, log=log)
             log(f"  [entries] {time.time() - t:.0f} s; bootstrap {ent['boot']['computed']} computed, "
@@ -624,9 +641,10 @@ def main(argv=None) -> int:
             inv["entries"] = ent
     LEDGER_MD.write_text(render(inv, ch, snap, drive), encoding="utf-8")
     log(f"[ledger] wrote {LEDGER_MD.relative_to(SIM_DIR)} and {OUT.relative_to(SIM_DIR)}/inventory_*.csv"
-        + ("" if a.inventory_only else ", gate_*.csv") + ("" if a.inventory_only or a.gate_only else ", entries*.csv"))
-    log(f"[ledger] {write_pdf()}")
-    return 0
+        + ("" if inventory_only else ", gate_*.csv") + ("" if inventory_only or gate_only else ", entries*.csv"))
+    pdf = write_pdf()
+    log(f"[ledger] {pdf}")
+    return {"snap": snap, "scans": scans, "inv": inv, "changes": ch, "pdf": pdf}
 
 
 def write_pdf() -> str:
