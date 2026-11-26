@@ -106,6 +106,8 @@ Read the method at the commit that produced the data, not today's files: `git sh
 | v5 main notebook | `f4503a7224` (frozen) plus the session commits in `RUNS.md` (eb0ad95, 20daea2, abbb3fc, 4c4b011, 417409f) | `jepa/v5_plan.md` (§15: deviations) | `ReEntryAI_JEPA_v5.ipynb`, `jepa/build_notebook_v5.py` | `jepa/analyze_v5.py` |
 | v5 "Is JEPA needed?" | `f41340e8c4` | `jepa/plan_jepa_needed_v5.md` (§0: the decision table) | `ReEntryAI_JEPA_v5_needed.ipynb`, `jepa/build_notebook_v5_needed.py` | `jepa/analyze_v5.py` at that commit (the provisional tables run it) |
 | v5 RL (notebook 2) | `c7a8a12b0e` | `jepa/plan_rl_v5.md` | `ReEntryAI_RL_v5.ipynb`, `jepa/build_notebook_v5_rl.py` | in the RL study code at that commit |
+| v5 GPU cost probe | `abbb3fc2d1` (the probe JSON's `git`) | `jepa/v5_plan.md` §4.9 | `ReEntryAI_JEPA_v5_gpu_cost.ipynb`, `jepa/build_notebook_v5_gpucost.py` | `jepa/gpucost_v5.py` |
+| v5 RL cost probe | `a1250cb5e6` (the probe JSON's `git`) | `jepa/v5_plan.md` §4.9 | `ReEntryAI_JEPA_v5_rl_cost.ipynb`, `jepa/build_notebook_v5_rlcost.py` | `jepa/rlcost_v5.py` |
 
 Each registry row's `code_commit` names the commit for that number. Paths are under `StochasticEntrySim/`.
 
@@ -115,9 +117,9 @@ From `StochasticEntrySim/`:
 
 - `python -m paper.refresh --check`: freshness only. It lists Drive and compares the newest result and log files
   with what the snapshot read.
-- `python -m paper.refresh`: a full refresh. It takes about 15 minutes on a warm cache, longer when many flights or
-  ORB-1 telemetry files have landed, so run it in the background. It produces the ledger, the registry, the five
-  documents and `numbers.tex`. It exits non-zero if the gate fails, Drive changed unexpectedly, or the provisional
+- `python -m paper.refresh`: a full refresh. It takes about 4 minutes on a warm cache. A cold cache, or many newly
+  landed flights or ORB-1 telemetry files, take longer (a full first read of the v5 flights takes about 10 minutes),
+  so run it in the background. It produces the ledger, the registry, the five documents and `numbers.tex`. It exits non-zero if the gate fails, Drive changed unexpectedly, or the provisional
   analysis failed.
 - `python -m paper.refresh --commit`: the same, then a commit of the snapshot on the current branch. It never
   pushes, and it refuses `main`, the study branches and other sessions' branches.

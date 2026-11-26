@@ -127,10 +127,12 @@ CATALOGUE = [
      B + "build_notebook_v5_rl.py (at c7a8a12b0e)", B + "plan_rl_v5.md §0, §3, §4.5 @ c7a8a12b0e", "RQ3_*",
      ["rl5."]),
     ("v5 cost", "GPU cost probe", "Seconds per training step and per flight on the L4", "v5_gpu_cost",
-     "ReEntryAI_JEPA_v5_gpu_cost.ipynb", B + "build_notebook_v5_gpucost.py", B + "v5_plan.md §4.9 @ f4503a7224", "(JSON)",
+     "ReEntryAI_JEPA_v5_gpu_cost.ipynb (at abbb3fc2d1, the probe JSON's git)",
+     B + "build_notebook_v5_gpucost.py (at abbb3fc2d1)", B + "v5_plan.md §4.9 @ abbb3fc2d1", "(JSON)",
      ["cost.gpu."]),
     ("v5 cost", "RL cost probe", "RL decisions per second and the projected training hours", "v5_rl_cost",
-     "ReEntryAI_JEPA_v5_rl_cost.ipynb", B + "build_notebook_v5_rlcost.py", B + "v5_plan.md §4.9 @ f4503a7224", "(JSON)",
+     "ReEntryAI_JEPA_v5_rl_cost.ipynb (at a1250cb5e6, the probe JSON's git)",
+     B + "build_notebook_v5_rlcost.py (at a1250cb5e6)", B + "v5_plan.md §4.9 @ a1250cb5e6", "(JSON)",
      ["cost.rl."]),
     ("legacy", "legacy RL (June 2026)", "PPO / behaviour-clone policies trained before the JEPA work", "legacy_rl",
      "colab/ReEntryAI_RL_Colab.ipynb", "(none)", "(none)", "data/*.csv", ["legacy."]),
@@ -406,7 +408,7 @@ def runs(scans: Dict[str, pd.DataFrame], mfile: Callable[[str, str], Path], snap
             hw = re.sub(r"^(gpu|rl)_cost_|_\d{8}_\d{4}\.json$", "", rel.rsplit("/", 1)[-1]).replace("_", " ")
             t0 = pd.Timestamp(m[1] + m[2], tz="UTC").timestamp() if m else float(sc.mtime.min())
             R.append({"study": key, "start_utc": utc(t0), "end_utc": utc(NUM._scan_time(sc, rel)), "hours": "",
-                      "notebook": f"ReEntryAI_JEPA_{key[3:]}.ipynb", "commit": str(d.get("git", "not recorded"))[:10],
+                      "notebook": f"ReEntryAI_JEPA_{key}.ipynb", "commit": str(d.get("git", "not recorded"))[:10],
                       "runtime": hw, "stages": "probe", "outputs": rel, "evidence": "the probe's JSON (name: hardware "
                       "and start time)", "note": ""})
     # ---- folders without session records
@@ -455,9 +457,9 @@ def runs(scans: Dict[str, pd.DataFrame], mfile: Callable[[str, str], Path], snap
 # RECONCILIATION.md: the chat-quoted numbers (paper/SOURCE_OF_TRUTH.md: they are not ground truth)
 # ============================================================================
 # (group, quoted text, [(ledger id, quoted value, decimals)], quoted CI or None, CI decimals, why a CI may differ)
-QUICK = ("the chat used a quick paired case bootstrap (2,000 resamples, cases resampled, seeds fixed); the study "
+QUICK = ("the chat used a quick paired case bootstrap (2,000 resamples, 2026-11-22); the study's own interval "
          "resamples training seeds and then cases (A256: analyze_v4's hierarchical bootstrap; DS1/AS1/ORB-1: "
-         "analyze_v5.orb_paired), 10,000 resamples, which gives wider intervals; the point estimate is the same")
+         "analyze_v5.orb_paired), with 10,000 resamples; the point estimate is the same")
 CHAT = [
     ("E2 A256", "v2single success@5km 96.72%", [("v5.T01.A256.v2single.all.success_5km", 96.72, 2)], None, 0, ""),
     ("E2 A256", "mppi_filtered success@5km 96.33%", [("v5.T01.A256.mppi_filtered.all.success_5km", 96.33, 2)], None,
@@ -673,6 +675,10 @@ def reconciliation(numbers: pd.DataFrame, snap: IO.Snapshot) -> Tuple[str, pd.Da
         note = EXPLAIN.get(why, "") if why in EXPLAIN else (why if (not ok_ci and why) else "")
         # significance consequences of a different CI
         if verdict == "explained" and ci is not None and r0 is not None:
+            w_q, w_l = ci[1] - ci[0], NUM.num(r0["ci_hi"]) - NUM.num(r0["ci_lo"])
+            if np.isfinite(w_l):
+                note += (f"; here the study's interval is {'wider' if w_l > w_q else 'narrower'} ({w_l:.{cid}f} wide, "
+                         f"the chat's {w_q:.{cid}f})")
             q_excl = ci[0] > 0 or ci[1] < 0
             l_excl = NUM.num(r0["ci_lo"]) > 0 or NUM.num(r0["ci_hi"]) < 0
             if q_excl != l_excl:
