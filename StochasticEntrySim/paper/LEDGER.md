@@ -1,6 +1,6 @@
 # SpaceJEPA results ledger
 
-Snapshot **2026-11-26 02:12:40 Eastern Standard Time** (2026-11-26T07:12:40Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo fe70c0d + uncommitted changes to paper/*.py). Every number here is computed by `paper/ledger*.py` from the files it names; the v5 GPU pass may still be writing, so a v5 number is as of the snapshot.
+Snapshot **2026-11-26 02:17:18 Eastern Standard Time** (2026-11-26T07:17:18Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo 98c3bbb). Every number here is computed by `paper/ledger*.py` from the files it names; the v5 GPU pass may still be writing, so a v5 number is as of the snapshot.
 
 Frozen commits: v3 `f0094aa6ca` (2026-10-19 19:30:12), v4 `25658086fa` (2026-10-24 18:52:40), v5 `f4503a7224` (2026-11-16 15:08:21).
 

@@ -1,9 +1,9 @@
 {
- "snapshot_utc": "2026-11-26T07:12:40Z",
- "snapshot_local": "2026-11-26 02:12:40 Eastern Standard Time",
- "snapshot_t": 1795677160.5133898,
- "horizon_t": 1795676860.5133898,
- "horizon_utc": "2026-11-26 07:07:40",
+ "snapshot_utc": "2026-11-26T07:17:18Z",
+ "snapshot_local": "2026-11-26 02:17:18 Eastern Standard Time",
+ "snapshot_t": 1795677438.968484,
+ "horizon_t": 1795677138.968484,
+ "horizon_utc": "2026-11-26 07:12:18",
  "drive": {
   "result": {
    "files": 53361,
@@ -15,9 +15,9 @@
   },
   "log": {
    "files": 50,
-   "newest_read_utc": "2026-11-26 07:12:00",
+   "newest_read_utc": "2026-11-26 07:16:12",
    "newer": 0,
-   "newest_utc": "2026-11-26 07:12:00",
+   "newest_utc": "2026-11-26 07:16:12",
    "newer_by_folder": {},
    "newer_examples": []
   }
@@ -76,7 +76,7 @@
   }
  },
  "provisional": {
-  "snapshot_utc": "2026-11-26T07:12:40Z",
+  "snapshot_utc": "2026-11-26T07:17:18Z",
   "pinned_commit": "f41340e8c4d2bbee9f155e5d56e6412bc3a1d951",
   "pinned_from": "00_study/RUN_SUMMARY.txt (notebook ReEntryAI_JEPA_v5_needed.ipynb, git f41340e8c4)",
   "worker_ok": true,
@@ -91,13 +91,13 @@
   "mismatch": 1
  },
  "changes": {
-  "changed": 3,
+  "changed": 2,
   "status": 0,
   "flips": 0,
   "added": 0,
   "removed": 0
  },
  "runs": 42,
- "code_head": "fe70c0d + uncommitted changes to paper/*.py",
- "seconds": 233.2
+ "code_head": "d66a96f",
+ "seconds": 228.6
 }

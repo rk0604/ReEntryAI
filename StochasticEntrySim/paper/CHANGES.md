@@ -2,6 +2,20 @@
 
 Newest first. Written by `python -m paper.refresh` on every refresh.
 
+## 2026-11-26 02:17:18 Eastern Standard Time (2026-11-26T07:17:18Z)
+
+Newest Drive file read: 2026-11-26 06:58:33 UTC. Registry: 26,221 numbers (provisional 13,453, official 12,703, pending 65).
+
+Since the previous snapshot: 2 values changed, 0 status transitions, 0 verdicts flipped, 0 numbers added, 0 removed.
+
+### Values that changed (2; the first 2, criteria first)
+
+| id | old | new | status |
+|---|---|---|---|
+| v5.train.gru_direct.seed4.active_h | 0.23 | 0.31 | pending |
+| v5.train.gru_direct.seed4.last_val | 0.5436 | 1.0490 | pending |
+
+
 ## 2026-11-26 02:12:40 Eastern Standard Time (2026-11-26T07:12:40Z)
 
 Newest Drive file read: 2026-11-26 06:58:33 UTC. Registry: 26,221 numbers (provisional 13,453, official 12,703, pending 65).
