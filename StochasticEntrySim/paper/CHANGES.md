@@ -2,6 +2,32 @@
 
 Newest first. Written by `python -m paper.refresh` on every refresh.
 
+## 2026-11-26 09:11:40 Eastern Standard Time (2026-11-26T14:11:40Z)
+
+Newest Drive file read: 2026-11-26 12:32:51 UTC. Registry: 26,726 numbers (provisional 13,962, official 12,709, pending 55).
+
+Since the previous snapshot: 2 values changed, 1 status transitions, 0 verdicts flipped, 6 numbers added, 2 removed.
+
+### Status transitions
+
+provisional → pending: 1
+
+### Values that changed (2; the first 2, criteria first)
+
+| id | old | new | status |
+|---|---|---|---|
+| v5.T10b.mlp_direct.seed0.state | stopped (nonfinite_train) | finished | provisional |
+| v5.T10b.mlp_direct.seed1.state | stopped (nonfinite_train) | partial | pending |
+
+### Numbers added
+
+`v5.T10b*` 6
+
+### Numbers removed
+
+`v5.T10b*` 2
+
+
 ## 2026-11-26 09:01:50 Eastern Standard Time (2026-11-26T14:01:50Z)
 
 Newest Drive file read: 2026-11-26 12:32:51 UTC. Registry: 26,722 numbers (provisional 13,959, official 12,709, pending 54).

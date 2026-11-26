@@ -1,10 +1,1 @@
 study,stage,suite,arm,load,field,before,after,previous_snapshot_utc
-v5,E3,A256,gru_direct,4.5g,results,0,1280,2026-11-26T07:17:18Z
-v5,E3,A256,gru_direct,4.5g,telemetry,0,1280,2026-11-26T07:17:18Z
-v5,E3,A256,gru_direct,4.5g,status,missing,complete,2026-11-26T07:17:18Z
-v5,E3_robust,AS1,gru_direct,4.5g,results,0,128,2026-11-26T07:17:18Z
-v5,E3_robust,AS1,gru_direct,4.5g,telemetry,0,128,2026-11-26T07:17:18Z
-v5,E3_robust,AS1,gru_direct,4.5g,status,missing,complete,2026-11-26T07:17:18Z
-v5,E3_robust,DS1,gru_direct,4.5g,results,0,256,2026-11-26T07:17:18Z
-v5,E3_robust,DS1,gru_direct,4.5g,telemetry,0,256,2026-11-26T07:17:18Z
-v5,E3_robust,DS1,gru_direct,4.5g,status,missing,complete,2026-11-26T07:17:18Z

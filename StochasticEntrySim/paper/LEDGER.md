@@ -1,6 +1,6 @@
 # SpaceJEPA results ledger
 
-Snapshot **2026-11-26 09:01:50 Eastern Standard Time** (2026-11-26T14:01:50Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo f2d0daa). Every number here is computed by `paper/ledger*.py` from the files it names; the v5 GPU pass may still be writing, so a v5 number is as of the snapshot.
+Snapshot **2026-11-26 09:11:40 Eastern Standard Time** (2026-11-26T14:11:40Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo e4638f3). Every number here is computed by `paper/ledger*.py` from the files it names; the v5 GPU pass may still be writing, so a v5 number is as of the snapshot.
 
 Frozen commits: v3 `f0094aa6ca` (2026-10-19 19:30:12), v4 `25658086fa` (2026-10-24 18:52:40), v5 `f4503a7224` (2026-11-16 15:08:21).
 
@@ -277,20 +277,6 @@ Each CSV/JSON in the project's local results folder against the Drive file of th
 | SpaceJEPA/results/v2run | ReEntryAI_jepa_v2 | 6 | 6 | 0 | 0 | 11 (.pdf, .png) |
 | SpaceJEPA/results/v3 run | ReEntryAI_jepa_v3 | 0 | 0 | 0 | 0 | 1 (.pdf) |
 | SpaceJEPA/results/V4 run | ReEntryAI_jepa_v4 | 14 | 14 | 0 | 0 | 16 (.pdf, .png, .zip) |
-
-### 1.7 Changes since the previous run
-
-| study | stage | suite | arm | load | field | before | after | previous_snapshot_utc |
-|---|---|---|---|---|---|---|---|---|
-| v5 | E3 | A256 | gru_direct | 4.5g | results | 0 | 1280 | 2026-11-26T07:17:18Z |
-| v5 | E3 | A256 | gru_direct | 4.5g | telemetry | 0 | 1280 | 2026-11-26T07:17:18Z |
-| v5 | E3 | A256 | gru_direct | 4.5g | status | missing | complete | 2026-11-26T07:17:18Z |
-| v5 | E3_robust | AS1 | gru_direct | 4.5g | results | 0 | 128 | 2026-11-26T07:17:18Z |
-| v5 | E3_robust | AS1 | gru_direct | 4.5g | telemetry | 0 | 128 | 2026-11-26T07:17:18Z |
-| v5 | E3_robust | AS1 | gru_direct | 4.5g | status | missing | complete | 2026-11-26T07:17:18Z |
-| v5 | E3_robust | DS1 | gru_direct | 4.5g | results | 0 | 256 | 2026-11-26T07:17:18Z |
-| v5 | E3_robust | DS1 | gru_direct | 4.5g | telemetry | 0 | 256 | 2026-11-26T07:17:18Z |
-| v5 | E3_robust | DS1 | gru_direct | 4.5g | status | missing | complete | 2026-11-26T07:17:18Z |
 
 ## 2. Reproduction gate
 

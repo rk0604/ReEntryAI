@@ -1,9 +1,9 @@
 {
- "snapshot_utc": "2026-11-26T14:01:50Z",
- "snapshot_local": "2026-11-26 09:01:50 Eastern Standard Time",
- "snapshot_t": 1795701710.3109012,
- "horizon_t": 1795701410.3109012,
- "horizon_utc": "2026-11-26 13:56:50",
+ "snapshot_utc": "2026-11-26T14:11:40Z",
+ "snapshot_local": "2026-11-26 09:11:40 Eastern Standard Time",
+ "snapshot_t": 1795702300.566346,
+ "horizon_t": 1795702000.566346,
+ "horizon_utc": "2026-11-26 14:06:40",
  "drive": {
   "result": {
    "files": 55029,
@@ -15,9 +15,9 @@
   },
   "log": {
    "files": 51,
-   "newest_read_utc": "2026-11-26 14:01:37",
+   "newest_read_utc": "2026-11-26 14:09:04",
    "newer": 0,
-   "newest_utc": "2026-11-26 14:01:37",
+   "newest_utc": "2026-11-26 14:09:04",
    "newer_by_folder": {},
    "newer_examples": []
   }
@@ -39,12 +39,12 @@
   "untouched": true
  },
  "numbers": {
-  "total": 26722,
-  "provisional": 13959,
+  "total": 26726,
+  "provisional": 13962,
   "official": 12709,
-  "pending": 54
+  "pending": 55
  },
- "tex_macros": 8658,
+ "tex_macros": 8662,
  "currency": {
   "v3": {
    "current": true,
@@ -76,7 +76,7 @@
   }
  },
  "provisional": {
-  "snapshot_utc": "2026-11-26T14:01:50Z",
+  "snapshot_utc": "2026-11-26T14:11:40Z",
   "pinned_commit": "f41340e8c4d2bbee9f155e5d56e6412bc3a1d951",
   "pinned_from": "00_study/RUN_SUMMARY.txt (notebook ReEntryAI_JEPA_v5_needed.ipynb, git f41340e8c4)",
   "worker_ok": true,
@@ -91,13 +91,13 @@
   "mismatch": 1
  },
  "changes": {
-  "changed": 17,
-  "status": 17,
-  "flips": 1,
-  "added": 501,
-  "removed": 0
+  "changed": 2,
+  "status": 1,
+  "flips": 0,
+  "added": 6,
+  "removed": 2
  },
  "runs": 42,
- "code_head": "f2d0daa",
- "seconds": 345.7
+ "code_head": "e4638f3",
+ "seconds": 143.5
 }
