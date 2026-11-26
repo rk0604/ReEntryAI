@@ -557,21 +557,54 @@ def v5_table_rows(name: str, df: pd.DataFrame) -> Iterable[dict]:
                    "verdict": "pass" if str(r["pass"]) == "True" else "fail", "source_filter": f"gate == '{r['gate']}'",
                    "note": str(r.get("summary", ""))[:300]}
     elif short == "T10b":
+        # One row per training run. A seed retrained at the fallback learning rate (plan_jepa_needed_v5.md §3) has
+        # several runs: the seed-level IDs then describe the seed's current run (the one its flights use, else the
+        # newest run not stopped), and each run also gets IDs of its own under lr_x<multiplier>.
+        runs_by_seed: Dict[Tuple[str, int], List[dict]] = {}
         for r in df.to_dict("records"):
-            k = f"v5.T10b.{r['arm']}.seed{int(num(r['seed']))}"
-            st = str(r["state"])
-            yield {"id": k + ".state", "label": f"{r['arm']} seed {int(num(r['seed']))}: training state",
+            runs_by_seed.setdefault((str(r["arm"]), int(num(r["seed"]))), []).append(r)
+
+        def run_note(r: dict) -> str:
+            return "; ".join(x for x in (f"lr x{fmt(r.get('lr_mult'), 'x')}" if np.isfinite(num(r.get("lr_mult")))
+                                         else "", str(r.get("reason")) if str(r.get("reason")) != "nan" else "",
+                                         "flies" if str(r.get("flies")) == "True" else "") if x)
+
+        def run_word(r: dict) -> str:
+            d = num(r.get("diverged_step"))
+            return (f"x{num(r['lr_mult']):g} {r['state']}" + (f" at step {int(d)}" if np.isfinite(d) else "")
+                    + (" (flies)" if str(r.get("flies")) == "True" else ""))
+
+        for (arm, sd), runs in runs_by_seed.items():
+            k, filt, multi = f"v5.T10b.{arm}.seed{sd}", f"arm == '{arm}' & seed == {sd}", len(runs) > 1
+            cur = (next((r for r in runs if str(r.get("flies")) == "True"), None)
+                   or next((r for r in reversed(runs) if not str(r["state"]).startswith("stopped")), None) or runs[-1])
+            st = str(cur["state"])
+            yield {"id": k + ".state", "label": f"{arm} seed {sd}: training state" + (" (current run)" if multi else ""),
                    "quantity": "training state", "unit": TEXT, "value": st, "verdict": st,
-                   "experiment": "E3 training", "source_filter": f"arm == '{r['arm']}' & seed == {r['seed']}",
-                   "note": "; ".join(x for x in (f"lr x{fmt(r.get('lr_mult'), 'x')}" if np.isfinite(num(r.get("lr_mult")))
-                                                  else "", str(r.get("reason")) if str(r.get("reason")) != "nan" else "",
-                                                  "flies" if str(r.get("flies")) == "True" else "") if x),
+                   "experiment": "E3 training", "source_filter": filt,
+                   "note": ("runs: " + "; ".join(run_word(r) for r in runs)) if multi else run_note(cur),
                    "pending": st in ("train", "partial")}
-            if np.isfinite(num(r.get("diverged_step"))):
-                yield {"id": k + ".diverged_step", "label": f"{r['arm']} seed {int(num(r['seed']))}: step of divergence",
+            first = next((r for r in runs if np.isfinite(num(r.get("diverged_step")))), None)
+            if first is not None:
+                yield {"id": k + ".diverged_step",
+                       "label": f"{arm} seed {sd}: step of divergence"
+                                + (f" (first run that diverged, lr x{num(first['lr_mult']):g})" if multi else ""),
                        "quantity": "training step at which the loss became non-finite", "unit": "steps",
-                       "value": num(r["diverged_step"]), "experiment": "E3 training",
-                       "source_filter": f"arm == '{r['arm']}' & seed == {r['seed']}"}
+                       "value": num(first["diverged_step"]), "experiment": "E3 training", "source_filter": filt}
+            if not multi:
+                continue
+            for r in runs:
+                m = f"x{num(r['lr_mult']):g}"
+                rs, rf = str(r["state"]), f"{filt} & lr_mult == {num(r['lr_mult']):g}"
+                yield {"id": f"{k}.lr_{m}.state", "label": f"{arm} seed {sd}, run at lr {m}: training state",
+                       "quantity": "training state", "unit": TEXT, "value": rs, "verdict": rs,
+                       "experiment": "E3 training", "source_filter": rf, "note": run_note(r),
+                       "pending": rs in ("train", "partial")}
+                if np.isfinite(num(r.get("diverged_step"))):
+                    yield {"id": f"{k}.lr_{m}.diverged_step",
+                           "label": f"{arm} seed {sd}, run at lr {m}: step of divergence",
+                           "quantity": "training step at which the loss became non-finite", "unit": "steps",
+                           "value": num(r["diverged_step"]), "experiment": "E3 training", "source_filter": rf}
     elif short in ("T07", "T07b", "T09"):
         yield from generic_rows(df, "v5", short)
     else:
