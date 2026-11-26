@@ -1,0 +1,13 @@
+id,comparison,subset,metric,n,v2single_%,other_%,diff_pp,ci_lo_pp,ci_hi_pp,p_boot,t_lo_pp,t_hi_pp,t_p
+Q3a,v2single − fnpeg,pooled (pre-registered),success_5km,1000,67.1,97.7,-30.6,-33.7,-27.6,0.0001,-32.32274,-28.87726,0.0
+Q3a,v2single − fnpeg,load-feasible cases (4.5 g at constant bank),success_5km,677,98.37518,100.0,-1.62482,-3.07918,-0.4451,0.0058,-3.09466,-0.12798,0.03932
+Q3a,v2single − fnpeg,within 5 km and peak g <= 4.6,success_5km_load,1000,67.1,66.6,0.5,0.0,1.5,0.283,-0.57531,1.57531,0.26626
+Q3a,v2single − fnpeg,target 0 only,success_5km,334,1.49701,93.11377,-91.61677,-95.52239,-87.31118,0.0001,-96.31164,-86.89957,0.0
+Q3a,v2single − fnpeg,target 1 only,success_5km,333,100.0,100.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0
+Q3a,v2single − fnpeg,target 2 only,success_5km,333,100.0,100.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0
+Q3b,v2single − predguid,pooled (pre-registered),success_5km,1000,67.1,76.5,-9.4,-11.6,-7.3,0.0001,-11.33357,-7.46643,0.00017
+Q3b,v2single − predguid,load-feasible cases (4.5 g at constant bank),success_5km,677,98.37518,99.85229,-1.4771,-2.79412,-0.4405,0.0034,-2.74825,-0.18453,0.03366
+Q3b,v2single − predguid,within 5 km and peak g <= 4.6,success_5km_load,1000,67.1,72.9,-5.8,-7.6,-4.0,0.0001,-7.41893,-4.18107,0.00057
+Q3b,v2single − predguid,target 0 only,success_5km,334,1.49701,29.64072,-28.14371,-34.23423,-22.08955,0.0001,-33.93097,-22.3603,0.00017
+Q3b,v2single − predguid,target 1 only,success_5km,333,100.0,100.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0
+Q3b,v2single − predguid,target 2 only,success_5km,333,100.0,100.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0

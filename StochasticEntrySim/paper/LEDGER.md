@@ -1,6 +1,6 @@
 # SpaceJEPA results ledger
 
-Snapshot **2026-11-26 00:58:01 Eastern Standard Time** (2026-11-26T05:58:01Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo fd17ff6 + uncommitted changes to paper/*.py). Every number here is computed by `paper/ledger*.py` from the files it names; the v5 GPU pass may still be writing, so a v5 number is as of the snapshot.
+Snapshot **2026-11-26 02:02:56 Eastern Standard Time** (2026-11-26T07:02:56Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo a6fa2da). Every number here is computed by `paper/ledger*.py` from the files it names; the v5 GPU pass may still be writing, so a v5 number is as of the snapshot.
 
 Frozen commits: v3 `f0094aa6ca` (2026-10-19 19:30:12), v4 `25658086fa` (2026-10-24 18:52:40), v5 `f4503a7224` (2026-11-16 15:08:21).
 
@@ -12,11 +12,11 @@ Flights per study (result flights; gate and tuning flights counted separately):
 |---|---|---|---|---|
 | v3 | 5120 | 5120 | 5120 | yes |
 | v4 | 27720 | 27720 | 27720 | yes |
-| v5 | 21128 | 15624 | 15624 | no |
+| v5 | 25608 | 15624 | 15624 | no |
 
 Not results (gates, tuning, learning curves): v5 gates 55, v5 tuning 3984 flights.
 
-v5's own accounting (`00_study/status.json`, 2026-11-26 02:01:14 UTC, runtime NVIDIA L4): 6480 of 12368 flights, 5 of 20 trainings; 22 of 22 arm rows disagree with this inventory.
+v5's own accounting (`00_study/status.json`, 2026-11-26 02:01:14 UTC, runtime NVIDIA L4): 6480 of 12368 flights, 5 of 20 trainings; 0 of 22 arm rows (suite, arm, load) disagree with this inventory (planned total differs, or more flights done than are on Drive).
 
 ### 1.1 Flights by stage and arm
 
@@ -96,20 +96,26 @@ status: complete = every expected flight has its result and telemetry; partial; 
 | v5 | AS1 | AS1 | dagger_fnpeg | own | 0,1,2,3,4 | 128 | 0 | 0 | missing |  |
 | v5 | AS1 | AS1 | bcppo_fnpeg | own | 0,1,2,3,4 | 128 | 0 | 0 | missing |  |
 | v5 | AS1 | AS1 | ppo_hist | own | 0,1,2,3,4 | 128 | 0 | 0 | missing |  |
-| v5 | unplanned | A256 | rl_legacy_bc_orion_entry_v1 | own | - | 0 | 256 | 256 | extra | 2026-11-16 23:16 |
-| v5 | unplanned | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | - | 0 | 256 | 256 | extra | 2026-11-17 00:20 |
-| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_final | own | - | 0 | 256 | 256 | extra | 2026-11-16 11:25 |
-| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v3_final | own | - | 0 | 256 | 256 | extra | 2026-11-16 12:27 |
-| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | - | 0 | 256 | 256 | extra | 2026-11-16 13:54 |
-| v5 | unplanned | AS1 | R0 | 4.5g | 0,1,2,3,4 | 0 | 128 | 128 | extra | 2026-11-22 02:53 |
-| v5 | unplanned | AS1 | r0_nojepa | 4.5g | 0,1,2,3,4 | 0 | 128 | 128 | extra | 2026-11-25 22:15 |
-| v5 | unplanned | DS1 | R0 | 4.5g | 0,1,2,3,4 | 0 | 256 | 256 | extra | 2026-11-22 03:22 |
-| v5 | unplanned | DS1 | r0_nojepa | 4.5g | 0,1,2,3,4 | 0 | 256 | 256 | extra | 2026-11-25 22:45 |
-| v5 | unplanned | HELD256 | rl_legacy_bc_orion_entry_v1 | own | - | 0 | 256 | 256 | extra | 2026-11-16 14:27 |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | - | 0 | 256 | 256 | extra | 2026-11-16 23:49 |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_final | own | - | 0 | 256 | 256 | extra | 2026-11-16 10:49 |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | - | 0 | 256 | 256 | extra | 2026-11-16 11:58 |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | - | 0 | 256 | 256 | extra | 2026-11-16 13:11 |
+| v5 | legacy | HELD256 | rl_legacy_bc_orion_entry_v1 | own | - | 256 | 256 | 256 | complete | 2026-11-16 14:27 |
+| v5 | legacy | A256 | rl_legacy_bc_orion_entry_v1 | own | - | 256 | 256 | 256 | complete | 2026-11-16 23:16 |
+| v5 | legacy | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | - | 256 | 256 | 256 | complete | 2026-11-16 23:49 |
+| v5 | legacy | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | - | 256 | 256 | 256 | complete | 2026-11-17 00:20 |
+| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_final | own | - | 256 | 256 | 256 | complete | 2026-11-16 10:49 |
+| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_final | own | - | 256 | 256 | 256 | complete | 2026-11-16 11:25 |
+| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | - | 256 | 256 | 256 | complete | 2026-11-16 11:58 |
+| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v3_final | own | - | 256 | 256 | 256 | complete | 2026-11-16 12:27 |
+| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | - | 256 | 256 | 256 | complete | 2026-11-16 13:11 |
+| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | - | 256 | 256 | 256 | complete | 2026-11-16 13:54 |
+| v5 | E3_robust | AS1 | R0 | 4.5g | 0,1,2,3,4 | 128 | 128 | 128 | complete | 2026-11-22 02:53 |
+| v5 | E3_robust | DS1 | R0 | 4.5g | 0,1,2,3,4 | 256 | 256 | 256 | complete | 2026-11-22 03:22 |
+| v5 | E3_robust | AS1 | r0_nojepa | 4.5g | 0,1,2,3,4 | 128 | 128 | 128 | complete | 2026-11-25 22:15 |
+| v5 | E3_robust | DS1 | r0_nojepa | 4.5g | 0,1,2,3,4 | 256 | 256 | 256 | complete | 2026-11-25 22:45 |
+| v5 | E3_robust | AS1 | gru_direct | 4.5g | 0,1,2,3,4 | 128 | 0 | 0 | missing |  |
+| v5 | E3_robust | DS1 | gru_direct | 4.5g | 0,1,2,3,4 | 256 | 0 | 0 | missing |  |
+| v5 | E3_robust | AS1 | mlp_direct | 4.5g | 0,1,2,3,4 | 128 | 0 | 0 | missing |  |
+| v5 | E3_robust | DS1 | mlp_direct | 4.5g | 0,1,2,3,4 | 256 | 0 | 0 | missing |  |
+| v5 | E3_robust | AS1 | gru_pi | 4.5g | 0,1,2,3,4 | 128 | 0 | 0 | missing |  |
+| v5 | E3_robust | DS1 | gru_pi | 4.5g | 0,1,2,3,4 | 256 | 0 | 0 | missing |  |
 
 ### 1.2 Models, policies, tuning, gates, analysis outputs
 
@@ -147,7 +153,7 @@ status: complete = every expected flight has its result and telemetry; partial; 
 | v4 | figure | 05_analysis/figures/* |  | 9 | present | 2026-11-16 00:28 | 9 files |
 | v4 | report | 06_report/* |  | 1 | present | 2026-11-16 00:28 | SpaceJEPA_v4_report |
 | v5 | model (E3) | 02_models/mlp_direct/seed_k/ckpt.pt | 5 | 0 | missing |  |  |
-| v5 | model (E3) | 02_models/gru_direct/seed_k/ckpt.pt | 5 | 2 | partial | 2026-11-26 00:14 |  |
+| v5 | model (E3) | 02_models/gru_direct/seed_k/ckpt.pt | 5 | 4 | partial | 2026-11-26 01:58 |  |
 | v5 | model (E3) | 02_models/gru_pi/seed_k/ckpt.pt | 5 | 0 | missing |  |  |
 | v5 | model (E3) | 02_models/r0_nojepa/seed_k/ckpt.pt | 5 | 5 | complete | 2026-11-23 20:01 |  |
 | v5 | policy (E4) | 02_policies/dagger_fnpeg/seed_k/policy.pt | 5 | 0 | missing |  |  |
@@ -257,6 +263,10 @@ No frozen job list: the grid is the one the study's own file or notebook spans.
 | ReEntryAI | tb | 6 | 0.37 | 2026-06-19 23:28 |
 | ReEntryAI_v5_gpu_cost | (top level) | 2 | 0.01 | 2026-11-17 18:56 |
 | ReEntryAI_v5_rl_cost | (top level) | 2 | 0.0 | 2026-11-17 16:10 |
+| ReEntryAI_rl_v5 | 00_study | 9 | 0.01 | 2026-11-21 08:26 |
+| ReEntryAI_rl_v5 | 01_checks | 32 | 130.93 | 2026-11-21 08:26 |
+| ReEntryAI_rl_v5 | 05_analysis | 11 | 0.0 | 2026-11-21 08:26 |
+| ReEntryAI_orb1_diag | (not found) | 0 | 0.0 |  |
 
 ### 1.6 Local copies (cross-check only)
 
@@ -272,145 +282,142 @@ Each CSV/JSON in the project's local results folder against the Drive file of th
 
 | study | stage | suite | arm | load | field | before | after | previous_snapshot_utc |
 |---|---|---|---|---|---|---|---|---|
-| v5 | A256 | A256 | mppi_filtered | 4.5g | results | 0.0 | 1280.0 | 2026-11-18T22:14:22Z |
-| v5 | A256 | A256 | mppi_filtered | 4.5g | telemetry | 0.0 | 1280.0 | 2026-11-18T22:14:22Z |
-| v5 | A256 | A256 | mppi_filtered | 4.5g | status | missing | complete | 2026-11-18T22:14:22Z |
-| v5 | A256 | A256 | v2single | fnpeg_matched | results | 0.0 | 1280.0 | 2026-11-18T22:14:22Z |
-| v5 | A256 | A256 | v2single | fnpeg_matched | telemetry | 0.0 | 1280.0 | 2026-11-18T22:14:22Z |
-| v5 | A256 | A256 | v2single | fnpeg_matched | status | missing | complete | 2026-11-18T22:14:22Z |
-| v5 | AS1 | AS1 | mppi_filtered | 4.5g | results | 0.0 | 128.0 | 2026-11-18T22:14:22Z |
-| v5 | AS1 | AS1 | mppi_filtered | 4.5g | telemetry | 0.0 | 128.0 | 2026-11-18T22:14:22Z |
-| v5 | AS1 | AS1 | mppi_filtered | 4.5g | status | missing | complete | 2026-11-18T22:14:22Z |
-| v5 | AS1 | AS1 | v2single | 4.5g | results | 0.0 | 128.0 | 2026-11-18T22:14:22Z |
-| v5 | AS1 | AS1 | v2single | 4.5g | telemetry | 0.0 | 128.0 | 2026-11-18T22:14:22Z |
-| v5 | AS1 | AS1 | v2single | 4.5g | status | missing | complete | 2026-11-18T22:14:22Z |
-| v5 | DS1 | DS1 | mppi_filtered | 4.5g | results | 0.0 | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | DS1 | DS1 | mppi_filtered | 4.5g | telemetry | 0.0 | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | DS1 | DS1 | mppi_filtered | 4.5g | status | missing | complete | 2026-11-18T22:14:22Z |
-| v5 | DS1 | DS1 | v2single | 4.5g | results | 0.0 | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | DS1 | DS1 | v2single | 4.5g | telemetry | 0.0 | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | DS1 | DS1 | v2single | 4.5g | status | missing | complete | 2026-11-18T22:14:22Z |
-| v5 | E3 | A256 | r0_nojepa | 4.5g | results | 0.0 | 1280.0 | 2026-11-18T22:14:22Z |
-| v5 | E3 | A256 | r0_nojepa | 4.5g | telemetry | 0.0 | 1280.0 | 2026-11-18T22:14:22Z |
-| v5 | E3 | A256 | r0_nojepa | 4.5g | status | missing | complete | 2026-11-18T22:14:22Z |
-| v5 | ORB1_block1 | ORB1 | mppi_filtered | 4.5g | results | 0.0 | 1000.0 | 2026-11-18T22:14:22Z |
-| v5 | ORB1_block1 | ORB1 | mppi_filtered | 4.5g | telemetry | 0.0 | 1000.0 | 2026-11-18T22:14:22Z |
-| v5 | ORB1_block1 | ORB1 | mppi_filtered | 4.5g | status | missing | complete | 2026-11-18T22:14:22Z |
-| v5 | ORB1_block1 | ORB1 | v2single | 4.5g | results | 0.0 | 1000.0 | 2026-11-18T22:14:22Z |
-| v5 | ORB1_block1 | ORB1 | v2single | 4.5g | telemetry | 0.0 | 1000.0 | 2026-11-18T22:14:22Z |
-| v5 | ORB1_block1 | ORB1 | v2single | 4.5g | status | missing | complete | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_bc_orion_entry_v1 | own | expected | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_bc_orion_entry_v1 | own | results | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_bc_orion_entry_v1 | own | telemetry | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_bc_orion_entry_v1 | own | status | complete |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | expected | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | results | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | telemetry | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | status | complete |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_final | own | expected | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_final | own | results | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_final | own | telemetry | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_final | own | status | complete |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v3_final | own | expected | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v3_final | own | results | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v3_final | own | telemetry | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v3_final | own | status | complete |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | expected | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | results | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | telemetry | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | status | complete |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_bc_orion_entry_v1 | own | expected | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_bc_orion_entry_v1 | own | results | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_bc_orion_entry_v1 | own | telemetry | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_bc_orion_entry_v1 | own | status | complete |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | expected | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | results | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | telemetry | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | status | complete |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_final | own | expected | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_final | own | results | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_final | own | telemetry | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_final | own | status | complete |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | expected | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | results | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | telemetry | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | status | complete |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | expected | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | results | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | telemetry | 256.0 |  | 2026-11-18T22:14:22Z |
-| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | status | complete |  | 2026-11-18T22:14:22Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c06 | own | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c06 | own | results |  | 48.0 | 2026-11-18T22:14:22Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c06 | own | telemetry |  | 48.0 | 2026-11-18T22:14:22Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c06 | own | status |  | not_a_result | 2026-11-18T22:14:22Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c07 | own | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c07 | own | results |  | 48.0 | 2026-11-18T22:14:22Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c07 | own | telemetry |  | 48.0 | 2026-11-18T22:14:22Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c07 | own | status |  | not_a_result | 2026-11-18T22:14:22Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c08 | own | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c08 | own | results |  | 48.0 | 2026-11-18T22:14:22Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c08 | own | telemetry |  | 48.0 | 2026-11-18T22:14:22Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c08 | own | status |  | not_a_result | 2026-11-18T22:14:22Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c09 | own | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c09 | own | results |  | 48.0 | 2026-11-18T22:14:22Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c09 | own | telemetry |  | 48.0 | 2026-11-18T22:14:22Z |
-| v5 | tuning | DEV48 | tune_dagger_fnpeg_c09 | own | status |  | not_a_result | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_bc_orion_entry_v1 | own | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_bc_orion_entry_v1 | own | results |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_bc_orion_entry_v1 | own | telemetry |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_bc_orion_entry_v1 | own | status |  | extra | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | results |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | telemetry |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | status |  | extra | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_final | own | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_final | own | results |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_final | own | telemetry |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_final | own | status |  | extra | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v3_final | own | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v3_final | own | results |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v3_final | own | telemetry |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v3_final | own | status |  | extra | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | results |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | telemetry |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | status |  | extra | 2026-11-18T22:14:22Z |
-| v5 | unplanned | AS1 | R0 | 4.5g | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | AS1 | R0 | 4.5g | results |  | 128.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | AS1 | R0 | 4.5g | telemetry |  | 128.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | AS1 | R0 | 4.5g | status |  | extra | 2026-11-18T22:14:22Z |
-| v5 | unplanned | AS1 | r0_nojepa | 4.5g | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | AS1 | r0_nojepa | 4.5g | results |  | 128.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | AS1 | r0_nojepa | 4.5g | telemetry |  | 128.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | AS1 | r0_nojepa | 4.5g | status |  | extra | 2026-11-18T22:14:22Z |
-| v5 | unplanned | DS1 | R0 | 4.5g | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | DS1 | R0 | 4.5g | results |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | DS1 | R0 | 4.5g | telemetry |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | DS1 | R0 | 4.5g | status |  | extra | 2026-11-18T22:14:22Z |
-| v5 | unplanned | DS1 | r0_nojepa | 4.5g | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | DS1 | r0_nojepa | 4.5g | results |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | DS1 | r0_nojepa | 4.5g | telemetry |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | DS1 | r0_nojepa | 4.5g | status |  | extra | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_bc_orion_entry_v1 | own | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_bc_orion_entry_v1 | own | results |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_bc_orion_entry_v1 | own | telemetry |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_bc_orion_entry_v1 | own | status |  | extra | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | results |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | telemetry |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | status |  | extra | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_final | own | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_final | own | results |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_final | own | telemetry |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_final | own | status |  | extra | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | results |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | telemetry |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | status |  | extra | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | expected |  | 0.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | results |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | telemetry |  | 256.0 | 2026-11-18T22:14:22Z |
-| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | status |  | extra | 2026-11-18T22:14:22Z |
+| v5 | E3_robust | AS1 | R0 | 4.5g | expected |  | 128.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | R0 | 4.5g | results |  | 128.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | R0 | 4.5g | telemetry |  | 128.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | R0 | 4.5g | status |  | complete | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | gru_direct | 4.5g | expected |  | 128.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | gru_direct | 4.5g | results |  | 0.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | gru_direct | 4.5g | telemetry |  | 0.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | gru_direct | 4.5g | status |  | missing | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | gru_pi | 4.5g | expected |  | 128.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | gru_pi | 4.5g | results |  | 0.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | gru_pi | 4.5g | telemetry |  | 0.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | gru_pi | 4.5g | status |  | missing | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | mlp_direct | 4.5g | expected |  | 128.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | mlp_direct | 4.5g | results |  | 0.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | mlp_direct | 4.5g | telemetry |  | 0.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | mlp_direct | 4.5g | status |  | missing | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | r0_nojepa | 4.5g | expected |  | 128.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | r0_nojepa | 4.5g | results |  | 128.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | r0_nojepa | 4.5g | telemetry |  | 128.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | AS1 | r0_nojepa | 4.5g | status |  | complete | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | R0 | 4.5g | expected |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | R0 | 4.5g | results |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | R0 | 4.5g | telemetry |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | R0 | 4.5g | status |  | complete | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | gru_direct | 4.5g | expected |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | gru_direct | 4.5g | results |  | 0.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | gru_direct | 4.5g | telemetry |  | 0.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | gru_direct | 4.5g | status |  | missing | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | gru_pi | 4.5g | expected |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | gru_pi | 4.5g | results |  | 0.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | gru_pi | 4.5g | telemetry |  | 0.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | gru_pi | 4.5g | status |  | missing | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | mlp_direct | 4.5g | expected |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | mlp_direct | 4.5g | results |  | 0.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | mlp_direct | 4.5g | telemetry |  | 0.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | mlp_direct | 4.5g | status |  | missing | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | r0_nojepa | 4.5g | expected |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | r0_nojepa | 4.5g | results |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | r0_nojepa | 4.5g | telemetry |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | E3_robust | DS1 | r0_nojepa | 4.5g | status |  | complete | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_bc_orion_entry_v1 | own | expected |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_bc_orion_entry_v1 | own | results |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_bc_orion_entry_v1 | own | telemetry |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_bc_orion_entry_v1 | own | status |  | complete | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | expected |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | results |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | telemetry |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | status |  | complete | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_final | own | expected |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_final | own | results |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_final | own | telemetry |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_final | own | status |  | complete | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v3_final | own | expected |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v3_final | own | results |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v3_final | own | telemetry |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v3_final | own | status |  | complete | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | expected |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | results |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | telemetry |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | status |  | complete | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_bc_orion_entry_v1 | own | expected |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_bc_orion_entry_v1 | own | results |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_bc_orion_entry_v1 | own | telemetry |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_bc_orion_entry_v1 | own | status |  | complete | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | expected |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | results |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | telemetry |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | status |  | complete | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_final | own | expected |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_final | own | results |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_final | own | telemetry |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_final | own | status |  | complete | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | expected |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | results |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | telemetry |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | status |  | complete | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | expected |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | results |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | telemetry |  | 256.0 | 2026-11-26T05:58:01Z |
+| v5 | legacy | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | status |  | complete | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_bc_orion_entry_v1 | own | expected | 0.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_bc_orion_entry_v1 | own | results | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_bc_orion_entry_v1 | own | telemetry | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_bc_orion_entry_v1 | own | status | extra |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | expected | 0.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | results | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | telemetry | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_ppo_ft_from_bc_v1_final | own | status | extra |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_final | own | expected | 0.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_final | own | results | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_final | own | telemetry | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_final | own | status | extra |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v3_final | own | expected | 0.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v3_final | own | results | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v3_final | own | telemetry | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v3_final | own | status | extra |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | expected | 0.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | results | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | telemetry | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | A256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | status | extra |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | AS1 | R0 | 4.5g | expected | 0.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | AS1 | R0 | 4.5g | results | 128.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | AS1 | R0 | 4.5g | telemetry | 128.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | AS1 | R0 | 4.5g | status | extra |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | AS1 | r0_nojepa | 4.5g | expected | 0.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | AS1 | r0_nojepa | 4.5g | results | 128.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | AS1 | r0_nojepa | 4.5g | telemetry | 128.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | AS1 | r0_nojepa | 4.5g | status | extra |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | DS1 | R0 | 4.5g | expected | 0.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | DS1 | R0 | 4.5g | results | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | DS1 | R0 | 4.5g | telemetry | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | DS1 | R0 | 4.5g | status | extra |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | DS1 | r0_nojepa | 4.5g | expected | 0.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | DS1 | r0_nojepa | 4.5g | results | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | DS1 | r0_nojepa | 4.5g | telemetry | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | DS1 | r0_nojepa | 4.5g | status | extra |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_bc_orion_entry_v1 | own | expected | 0.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_bc_orion_entry_v1 | own | results | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_bc_orion_entry_v1 | own | telemetry | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_bc_orion_entry_v1 | own | status | extra |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | expected | 0.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | results | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | telemetry | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_ppo_ft_from_bc_v1_final | own | status | extra |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_final | own | expected | 0.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_final | own | results | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_final | own | telemetry | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_final | own | status | extra |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | expected | 0.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | results | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | telemetry | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v3_final | own | status | extra |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | expected | 0.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | results | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | telemetry | 256.0 |  | 2026-11-26T05:58:01Z |
+| v5 | unplanned | HELD256 | rl_legacy_ppo_orion_entry_v4_diag_final | own | status | extra |  | 2026-11-26T05:58:01Z |
 
 ## 2. Reproduction gate
 
@@ -1246,7 +1253,7 @@ Verdict **open** (status: not run). Experiment: E3 (RQ2).
 
 - Question: Does R0 beat mlp_direct? (paired log miss mlp_direct − R0)
 - Design: each E3 world model − R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; mean paired ln(miss); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; J-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±0.15; J-mech: Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)
-- Data on Drive: 7 of 20 E3 models trained; no E3 flight yet
+- Data on Drive: 9 of 20 E3 models trained; no E3 flight yet
 - Result: not run
 - Checked against Drive: T05 J-mlp_direct: 16 of 16 cells equal
 - Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T06
@@ -1258,7 +1265,7 @@ Verdict **open** (status: not run). Experiment: E3 (RQ2).
 
 - Question: Does R0 beat gru_direct? (paired log miss gru_direct − R0)
 - Design: each E3 world model − R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; mean paired ln(miss); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; J-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±0.15; J-mech: Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)
-- Data on Drive: 7 of 20 E3 models trained; no E3 flight yet
+- Data on Drive: 9 of 20 E3 models trained; no E3 flight yet
 - Result: not run
 - Checked against Drive: T05 J-gru_direct: 16 of 16 cells equal
 - Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T06
@@ -1270,7 +1277,7 @@ Verdict **open** (status: not run). Experiment: E3 (RQ2).
 
 - Question: Does R0 beat gru_pi? (paired log miss gru_pi − R0)
 - Design: each E3 world model − R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; mean paired ln(miss); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; J-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±0.15; J-mech: Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)
-- Data on Drive: 7 of 20 E3 models trained; no E3 flight yet
+- Data on Drive: 9 of 20 E3 models trained; no E3 flight yet
 - Result: not run
 - Checked against Drive: T05 J-gru_pi: 16 of 16 cells equal
 - Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T06
@@ -1282,7 +1289,7 @@ Verdict **open** (status: not run). Experiment: E3 (RQ2).
 
 - Question: Does R0 beat r0_nojepa? (paired log miss r0_nojepa − R0)
 - Design: each E3 world model − R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; mean paired ln(miss); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; J-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±0.15; J-mech: Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)
-- Data on Drive: 7 of 20 E3 models trained; no E3 flight yet
+- Data on Drive: 9 of 20 E3 models trained; no E3 flight yet
 - Result: not run
 - Checked against Drive: T05 J-r0_nojepa: 16 of 16 cells equal
 - Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T06
@@ -1294,7 +1301,7 @@ Verdict **open** (status: not run). Experiment: E3 (RQ2).
 
 - Question: Is r0_nojepa equivalent to R0?
 - Design: each E3 world model − R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; mean paired ln(miss); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; J-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±0.15; J-mech: Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)
-- Data on Drive: 7 of 20 E3 models trained; no E3 flight yet
+- Data on Drive: 9 of 20 E3 models trained; no E3 flight yet
 - Result: not run
 - Checked against Drive: T05 J-equiv: 16 of 16 cells equal
 - Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T06

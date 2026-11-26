@@ -1,0 +1,73 @@
+{
+ "snapshot_utc": "2026-11-26T07:02:56Z",
+ "snapshot_local": "2026-11-26 02:02:56 Eastern Standard Time",
+ "pinned_commit": "f41340e8c4d2bbee9f155e5d56e6412bc3a1d951",
+ "pinned_from": "00_study/RUN_SUMMARY.txt (notebook ReEntryAI_JEPA_v5_needed.ipynb, git f41340e8c4)",
+ "records": {
+  "files": 19663,
+  "read_now": 0,
+  "seeded_from_ledger_cache": 0,
+  "records": 19663,
+  "deferred": 0,
+  "seconds": 0.9,
+  "newest_result_mtime": 1795664721.962
+ },
+ "scratch": {
+  "inputs": 194,
+  "copied": 2,
+  "stubs": 23,
+  "new_stubs": 1,
+  "removed": 1
+ },
+ "worker": {
+  "ok": true,
+  "seconds": 22.74279022216797,
+  "n_flights": 52503,
+  "n_v5_flights": 19663,
+  "refused_writes": 0,
+  "boot": {
+   "computed": 0,
+   "reused": 120
+  },
+  "needed_answer": "A learned model is needed there; then Q-C decides whether the JEPA objective is; The JEPA objective is needed (pending: decoder_not_needed)",
+  "config_differs_from_frozen": {},
+  "config_runtime_keys_differ": [
+   "units_per_hour"
+  ],
+  "config_amendments": [
+   "v4_min_frac"
+  ],
+  "replace_retries": 1,
+  "extras": {
+   "rows": 64,
+   "seconds": 1.4
+  },
+  "error": null,
+  "traceback": null
+ },
+ "tables": [
+  "T01_metrics_by_arm.csv",
+  "T02_metrics_feasible_only.csv",
+  "T03_gates.csv",
+  "T04_rq1_paired_differences.csv",
+  "T05_criteria.csv",
+  "T06_rq2_vs_r0.csv",
+  "T06b_open_loop.csv",
+  "T07_rq3_rl.csv",
+  "T07b_rl_runs.csv",
+  "T08_rq4_orb1.csv",
+  "T08b_rq4_q3_sensitivity.csv",
+  "T09_rq5_compute.csv",
+  "T10_tuning.csv",
+  "T10b_e3_learning_rates.csv",
+  "T11_legacy_rl.csv",
+  "T12_success_vs_threshold.csv",
+  "T13_ds1_density_shear.csv",
+  "T13b_ds1_vs_a256.csv",
+  "T14_as1_aero_sensitivity.csv",
+  "T14b_as1_vs_a256.csv",
+  "T15_is_jepa_needed.csv",
+  "T16_e3_robustness.csv"
+ ],
+ "seconds": 83.8
+}

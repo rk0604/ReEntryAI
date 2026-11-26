@@ -1,0 +1,111 @@
+id,a,b,a_key,b_key,metric,atmosphere,diff,ci_lo,ci_hi,ci90_lo,ci90_hi,p_boot,n_boot_ok,n_pairs,n_expected,complete,ci_lo_clustered,ci_hi_clustered,p_boot_clustered,seeds_holding,n_seeds,per_seed,t_diff,t_lo,t_hi,t_lo90,t_hi90,t_p,t_n
+G1,v2 single member,FNPEG (Lu 2014),v2single,fnpeg,success5,all,-0.15625,-1.32813,0.9375,-1.17188,0.78125,0.8698,10000,1280,1280,True,-1.71875,1.17188,1.0,3.0,5.0,"[-0.3906, -0.3906, -0.3906, 0.3906, 0.0]",-0.15625,-0.59007,0.27757,-0.48935,0.17685,0.3739,5.0
+G1,v2 single member,FNPEG (Lu 2014),v2single,fnpeg,success5,nominal,-0.9375,-3.75,0.0,-2.8125,0.0,0.739,10000,320,320,True,,,,,,,,,,,,,
+G1,v2 single member,FNPEG (Lu 2014),v2single,fnpeg,success5,mismatch,0.0,0.0,0.0,0.0,0.0,1.0,10000,320,320,True,,,,,,,,,,,,,
+G1,v2 single member,FNPEG (Lu 2014),v2single,fnpeg,success5,mismatch_high,-1.25,-4.6875,0.0,-3.75,0.0,0.728,10000,320,320,True,,,,,,,,,,,,,
+G1,v2 single member,FNPEG (Lu 2014),v2single,fnpeg,success5,out_of_range,1.5625,0.0,4.6875,0.0,4.6875,0.7198,10000,320,320,True,,,,,,,,,,,,,
+G1,v2 single member,FNPEG (Lu 2014),v2single,fnpeg,log_miss,all,1.1598,1.03291,1.28707,1.05369,1.26427,0.0001,10000,1280,1280,True,1.02958,1.29621,0.0001,5.0,5.0,"[1.162, 1.1356, 1.3224, 1.1497, 1.0294]",1.1598,1.02939,1.29022,1.05966,1.25994,2e-05,5.0
+G1,v2 single member,FNPEG (Lu 2014),v2single,fnpeg,log_miss,nominal,1.32879,1.0979,1.55109,1.13858,1.51727,0.0001,10000,320,320,True,,,,,,,,,,,,,
+G1,v2 single member,FNPEG (Lu 2014),v2single,fnpeg,log_miss,mismatch,0.88431,0.68635,1.08227,0.71758,1.0482,0.0001,10000,320,320,True,,,,,,,,,,,,,
+G1,v2 single member,FNPEG (Lu 2014),v2single,fnpeg,log_miss,mismatch_high,1.20522,0.95395,1.46779,0.99654,1.4244,0.0001,10000,320,320,True,,,,,,,,,,,,,
+G1,v2 single member,FNPEG (Lu 2014),v2single,fnpeg,log_miss,out_of_range,1.22088,1.0301,1.40737,1.06285,1.37745,0.0001,10000,320,320,True,,,,,,,,,,,,,
+G2,v2 single member,PredGuid (Bairstow 2006),v2single,predguid,success5,all,20.9375,16.95313,24.8457,17.57812,24.21875,0.0001,10000,1280,1280,True,16.71875,25.15625,0.0001,5.0,5.0,"[20.7031, 20.7031, 20.7031, 21.4844, 21.0938]",20.9375,20.50368,21.37132,20.6044,21.2706,0.0,5.0
+G2,v2 single member,PredGuid (Bairstow 2006),v2single,predguid,success5,nominal,-0.9375,-3.75,0.0,-2.8125,0.0,0.7374,10000,320,320,True,,,,,,,,,,,,,
+G2,v2 single member,PredGuid (Bairstow 2006),v2single,predguid,success5,mismatch,7.8125,1.5625,14.10156,3.125,14.0625,0.011,10000,320,320,True,,,,,,,,,,,,,
+G2,v2 single member,PredGuid (Bairstow 2006),v2single,predguid,success5,mismatch_high,9.6875,1.5625,18.75,3.125,17.1875,0.019,10000,320,320,True,,,,,,,,,,,,,
+G2,v2 single member,PredGuid (Bairstow 2006),v2single,predguid,success5,out_of_range,67.1875,56.25,78.125,57.8125,76.5625,0.0001,10000,320,320,True,,,,,,,,,,,,,
+G2,v2 single member,PredGuid (Bairstow 2006),v2single,predguid,log_miss,all,-0.63244,-0.79204,-0.47131,-0.76711,-0.4969,0.0001,10000,1280,1280,True,-0.79564,-0.45762,0.0001,5.0,5.0,"[-0.6303, -0.6567, -0.4699, -0.6425, -0.7629]",-0.63244,-0.76285,-0.50203,-0.73258,-0.5323,0.00018,5.0
+G2,v2 single member,PredGuid (Bairstow 2006),v2single,predguid,log_miss,nominal,-0.08268,-0.32807,0.16577,-0.2848,0.12316,0.4986,10000,320,320,True,,,,,,,,,,,,,
+G2,v2 single member,PredGuid (Bairstow 2006),v2single,predguid,log_miss,mismatch,-0.36806,-0.64901,-0.10478,-0.6,-0.14431,0.005,10000,320,320,True,,,,,,,,,,,,,
+G2,v2 single member,PredGuid (Bairstow 2006),v2single,predguid,log_miss,mismatch_high,-0.05871,-0.34788,0.23924,-0.30342,0.19078,0.6598,10000,320,320,True,,,,,,,,,,,,,
+G2,v2 single member,PredGuid (Bairstow 2006),v2single,predguid,log_miss,out_of_range,-2.02031,-2.37573,-1.66954,-2.31755,-1.7269,0.0001,10000,320,320,True,,,,,,,,,,,,,
+G4,v2 single member @fnpeg_matched,FNPEG (Lu 2014),v2single@fnpeg_matched,fnpeg,success5,all,-0.3125,-1.32813,0.625,-1.09375,0.46875,0.5806,10000,1280,1280,True,-1.64062,0.70313,0.7624,2.0,5.0,"[0.0, -0.3906, -1.1719, 0.0, 0.0]",-0.3125,-0.9449,0.3199,-0.79807,0.17307,0.24198,5.0
+G4,v2 single member @fnpeg_matched,FNPEG (Lu 2014),v2single@fnpeg_matched,fnpeg,success5,nominal,-0.3125,-1.875,0.0,-1.25,0.0,1.0,10000,320,320,True,,,,,,,,,,,,,
+G4,v2 single member @fnpeg_matched,FNPEG (Lu 2014),v2single@fnpeg_matched,fnpeg,success5,mismatch,-0.3125,-1.875,0.0,-1.25,0.0,1.0,10000,320,320,True,,,,,,,,,,,,,
+G4,v2 single member @fnpeg_matched,FNPEG (Lu 2014),v2single@fnpeg_matched,fnpeg,success5,mismatch_high,-1.25,-4.6875,0.0,-3.75,0.0,0.7384,10000,320,320,True,,,,,,,,,,,,,
+G4,v2 single member @fnpeg_matched,FNPEG (Lu 2014),v2single@fnpeg_matched,fnpeg,success5,out_of_range,0.625,-1.25,3.4375,-0.9375,2.8125,0.915,10000,320,320,True,,,,,,,,,,,,,
+G4,v2 single member @fnpeg_matched,FNPEG (Lu 2014),v2single@fnpeg_matched,fnpeg,log_miss,all,1.20783,1.10115,1.31232,1.11935,1.29744,0.0001,10000,1280,1280,True,1.09826,1.31958,0.0001,5.0,5.0,"[1.2533, 1.1603, 1.2854, 1.19, 1.1501]",1.20783,1.13439,1.28128,1.15144,1.26423,0.0,5.0
+G4,v2 single member @fnpeg_matched,FNPEG (Lu 2014),v2single@fnpeg_matched,fnpeg,log_miss,nominal,1.38558,1.16629,1.5944,1.20106,1.55887,0.0001,10000,320,320,True,,,,,,,,,,,,,
+G4,v2 single member @fnpeg_matched,FNPEG (Lu 2014),v2single@fnpeg_matched,fnpeg,log_miss,mismatch,0.85478,0.67246,1.02556,0.70502,0.99882,0.0001,10000,320,320,True,,,,,,,,,,,,,
+G4,v2 single member @fnpeg_matched,FNPEG (Lu 2014),v2single@fnpeg_matched,fnpeg,log_miss,mismatch_high,1.38975,1.15583,1.62187,1.19444,1.58129,0.0001,10000,320,320,True,,,,,,,,,,,,,
+G4,v2 single member @fnpeg_matched,FNPEG (Lu 2014),v2single@fnpeg_matched,fnpeg,log_miss,out_of_range,1.20122,1.01739,1.37753,1.04781,1.35038,0.0001,10000,320,320,True,,,,,,,,,,,,,
+G5,v2 single member,MPPI + filtered physics,v2single,mppi_filtered,success5,all,0.39062,0.0,1.17188,0.0,1.01562,0.2954,10000,1280,1280,True,0.0,1.40625,0.7236,4.0,5.0,"[0.3906, 0.7812, 0.0, 0.3906, 0.3906]",0.39062,0.04766,0.73359,0.12729,0.65396,0.03411,5.0
+G5,v2 single member,MPPI + filtered physics,v2single,mppi_filtered,success5,nominal,0.0,0.0,0.0,0.0,0.0,1.0,10000,320,320,True,,,,,,,,,,,,,
+G5,v2 single member,MPPI + filtered physics,v2single,mppi_filtered,success5,mismatch,0.625,0.0,2.8125,0.0,1.875,0.8364,10000,320,320,True,,,,,,,,,,,,,
+G5,v2 single member,MPPI + filtered physics,v2single,mppi_filtered,success5,mismatch_high,0.0,0.0,0.0,0.0,0.0,1.0,10000,320,320,True,,,,,,,,,,,,,
+G5,v2 single member,MPPI + filtered physics,v2single,mppi_filtered,success5,out_of_range,0.9375,0.0,3.75,0.0,2.8125,0.7472,10000,320,320,True,,,,,,,,,,,,,
+G5,v2 single member,MPPI + filtered physics,v2single,mppi_filtered,log_miss,all,-0.15597,-0.26019,-0.04607,-0.24457,-0.06618,0.0084,10000,1280,1280,True,-0.26311,-0.04319,0.007,4.0,5.0,"[-0.142, -0.2271, 0.0233, -0.1466, -0.2875]",-0.15597,-0.30129,-0.01064,-0.26755,-0.04438,0.04075,5.0
+G5,v2 single member,MPPI + filtered physics,v2single,mppi_filtered,log_miss,nominal,-0.20858,-0.38529,-0.05468,-0.35495,-0.07807,0.0088,10000,320,320,True,,,,,,,,,,,,,
+G5,v2 single member,MPPI + filtered physics,v2single,mppi_filtered,log_miss,mismatch,-0.11936,-0.29874,0.05389,-0.2678,0.02542,0.1716,10000,320,320,True,,,,,,,,,,,,,
+G5,v2 single member,MPPI + filtered physics,v2single,mppi_filtered,log_miss,mismatch_high,-0.27925,-0.41632,-0.14383,-0.39218,-0.16697,0.0001,10000,320,320,True,,,,,,,,,,,,,
+G5,v2 single member,MPPI + filtered physics,v2single,mppi_filtered,log_miss,out_of_range,-0.01667,-0.14977,0.11569,-0.13075,0.09308,0.8046,10000,320,320,True,,,,,,,,,,,,,
+G6a,FNPEG (Lu 2014),classical (v3),fnpeg,classical,success5,all,54.29688,49.21875,59.375,50.0,58.59375,0.0001,10000,256,256,True,46.875,61.32812,0.0001,1.0,1.0,[54.2969],54.29688,,,,,,1.0
+G6a,FNPEG (Lu 2014),classical (v3),fnpeg,classical,success5,nominal,46.875,34.375,59.375,37.5,57.8125,0.0001,10000,64,64,True,,,,,,,,,,,,,
+G6a,FNPEG (Lu 2014),classical (v3),fnpeg,classical,success5,mismatch,76.5625,65.625,85.9375,67.1875,84.375,0.0001,10000,64,64,True,,,,,,,,,,,,,
+G6a,FNPEG (Lu 2014),classical (v3),fnpeg,classical,success5,mismatch_high,9.375,3.125,17.1875,3.125,15.625,0.0026,10000,64,64,True,,,,,,,,,,,,,
+G6a,FNPEG (Lu 2014),classical (v3),fnpeg,classical,success5,out_of_range,84.375,75.0,92.1875,76.5625,92.1875,0.0001,10000,64,64,True,,,,,,,,,,,,,
+G6a,FNPEG (Lu 2014),classical (v3),fnpeg,classical,log_miss,all,-2.46569,-2.60069,-2.33103,-2.57807,-2.35253,0.0001,10000,256,256,True,-2.66992,-2.25823,0.0001,1.0,1.0,[-2.4657],-2.46569,,,,,,1.0
+G6a,FNPEG (Lu 2014),classical (v3),fnpeg,classical,log_miss,nominal,-2.46391,-2.78392,-2.14882,-2.73268,-2.19961,0.0001,10000,64,64,True,,,,,,,,,,,,,
+G6a,FNPEG (Lu 2014),classical (v3),fnpeg,classical,log_miss,mismatch,-2.67231,-2.8757,-2.46089,-2.8426,-2.49683,0.0001,10000,64,64,True,,,,,,,,,,,,,
+G6a,FNPEG (Lu 2014),classical (v3),fnpeg,classical,log_miss,mismatch_high,-1.34603,-1.60044,-1.10076,-1.56044,-1.14313,0.0001,10000,64,64,True,,,,,,,,,,,,,
+G6a,FNPEG (Lu 2014),classical (v3),fnpeg,classical,log_miss,out_of_range,-3.38052,-3.65656,-3.07426,-3.61569,-3.12902,0.0001,10000,64,64,True,,,,,,,,,,,,,
+G6b,PredGuid (Bairstow 2006),classical (v3),predguid,classical,success5,all,33.20312,28.125,38.67188,28.51562,37.89062,0.0001,10000,256,256,True,27.34375,38.67188,0.0001,1.0,1.0,[33.2031],33.20312,,,,,,1.0
+G6b,PredGuid (Bairstow 2006),classical (v3),predguid,classical,success5,nominal,46.875,34.375,59.375,37.5,57.8125,0.0001,10000,64,64,True,,,,,,,,,,,,,
+G6b,PredGuid (Bairstow 2006),classical (v3),predguid,classical,success5,mismatch,68.75,56.25,79.6875,59.375,78.125,0.0001,10000,64,64,True,,,,,,,,,,,,,
+G6b,PredGuid (Bairstow 2006),classical (v3),predguid,classical,success5,mismatch_high,-1.5625,-9.375,6.25,-7.8125,4.6875,0.8488,10000,64,64,True,,,,,,,,,,,,,
+G6b,PredGuid (Bairstow 2006),classical (v3),predguid,classical,success5,out_of_range,18.75,9.375,29.6875,10.9375,28.125,0.0002,10000,64,64,True,,,,,,,,,,,,,
+G6b,PredGuid (Bairstow 2006),classical (v3),predguid,classical,log_miss,all,-0.67345,-0.80906,-0.53585,-0.78735,-0.55912,0.0001,10000,256,256,True,-0.82694,-0.52187,0.0001,1.0,1.0,[-0.6735],-0.67345,,,,,,1.0
+G6b,PredGuid (Bairstow 2006),classical (v3),predguid,classical,log_miss,nominal,-1.05244,-1.363,-0.75638,-1.31154,-0.79811,0.0001,10000,64,64,True,,,,,,,,,,,,,
+G6b,PredGuid (Bairstow 2006),classical (v3),predguid,classical,log_miss,mismatch,-1.41993,-1.68381,-1.1369,-1.64024,-1.18766,0.0001,10000,64,64,True,,,,,,,,,,,,,
+G6b,PredGuid (Bairstow 2006),classical (v3),predguid,classical,log_miss,mismatch_high,-0.0821,-0.34926,0.18282,-0.30741,0.14177,0.5492,10000,64,64,True,,,,,,,,,,,,,
+G6b,PredGuid (Bairstow 2006),classical (v3),predguid,classical,log_miss,out_of_range,-0.13933,-0.40059,0.10575,-0.35599,0.06727,0.2842,10000,64,64,True,,,,,,,,,,,,,
+G7a,FNPEG |σ| ≤ 180°,FNPEG (Lu 2014),fnpeg_180,fnpeg,success5,all,0.0,0.0,0.0,0.0,0.0,1.0,10000,256,256,True,0.0,0.0,1.0,0.0,1.0,[0.0],0.0,,,,,,1.0
+G7a,FNPEG |σ| ≤ 180°,FNPEG (Lu 2014),fnpeg_180,fnpeg,success5,nominal,0.0,0.0,0.0,0.0,0.0,1.0,10000,64,64,True,,,,,,,,,,,,,
+G7a,FNPEG |σ| ≤ 180°,FNPEG (Lu 2014),fnpeg_180,fnpeg,success5,mismatch,0.0,0.0,0.0,0.0,0.0,1.0,10000,64,64,True,,,,,,,,,,,,,
+G7a,FNPEG |σ| ≤ 180°,FNPEG (Lu 2014),fnpeg_180,fnpeg,success5,mismatch_high,0.0,0.0,0.0,0.0,0.0,1.0,10000,64,64,True,,,,,,,,,,,,,
+G7a,FNPEG |σ| ≤ 180°,FNPEG (Lu 2014),fnpeg_180,fnpeg,success5,out_of_range,0.0,0.0,0.0,0.0,0.0,1.0,10000,64,64,True,,,,,,,,,,,,,
+G7a,FNPEG |σ| ≤ 180°,FNPEG (Lu 2014),fnpeg_180,fnpeg,log_miss,all,0.00636,-0.05815,0.07357,-0.04864,0.06305,0.8632,10000,256,256,True,-0.0549,0.0709,0.8498,1.0,1.0,[0.0064],0.00636,,,,,,1.0
+G7a,FNPEG |σ| ≤ 180°,FNPEG (Lu 2014),fnpeg_180,fnpeg,log_miss,nominal,-0.03333,-0.18947,0.12025,-0.16089,0.09574,0.696,10000,64,64,True,,,,,,,,,,,,,
+G7a,FNPEG |σ| ≤ 180°,FNPEG (Lu 2014),fnpeg_180,fnpeg,log_miss,mismatch,-0.01548,-0.06959,0.03358,-0.0606,0.02588,0.5464,10000,64,64,True,,,,,,,,,,,,,
+G7a,FNPEG |σ| ≤ 180°,FNPEG (Lu 2014),fnpeg_180,fnpeg,log_miss,mismatch_high,0.05627,-0.13267,0.25375,-0.10402,0.22018,0.566,10000,64,64,True,,,,,,,,,,,,,
+G7a,FNPEG |σ| ≤ 180°,FNPEG (Lu 2014),fnpeg_180,fnpeg,log_miss,out_of_range,0.01797,-0.05807,0.0936,-0.04568,0.0818,0.6444,10000,64,64,True,,,,,,,,,,,,,
+G7b,PredGuid |σ| ≤ 180°,PredGuid (Bairstow 2006),predguid_180,predguid,success5,all,0.0,-1.5625,1.5625,-1.17188,1.17188,1.0,10000,256,256,True,-1.5625,1.5625,1.0,0.0,1.0,[0.0],0.0,,,,,,1.0
+G7b,PredGuid |σ| ≤ 180°,PredGuid (Bairstow 2006),predguid_180,predguid,success5,nominal,0.0,0.0,0.0,0.0,0.0,1.0,10000,64,64,True,,,,,,,,,,,,,
+G7b,PredGuid |σ| ≤ 180°,PredGuid (Bairstow 2006),predguid_180,predguid,success5,mismatch,0.0,0.0,0.0,0.0,0.0,1.0,10000,64,64,True,,,,,,,,,,,,,
+G7b,PredGuid |σ| ≤ 180°,PredGuid (Bairstow 2006),predguid_180,predguid,success5,mismatch_high,0.0,-6.25,6.25,-4.6875,4.6875,1.0,10000,64,64,True,,,,,,,,,,,,,
+G7b,PredGuid |σ| ≤ 180°,PredGuid (Bairstow 2006),predguid_180,predguid,success5,out_of_range,0.0,0.0,0.0,0.0,0.0,1.0,10000,64,64,True,,,,,,,,,,,,,
+G7b,PredGuid |σ| ≤ 180°,PredGuid (Bairstow 2006),predguid_180,predguid,log_miss,all,0.05028,-0.01831,0.11732,-0.00658,0.10647,0.1424,10000,256,256,True,-0.01331,0.11074,0.1228,1.0,1.0,[0.0503],0.05028,,,,,,1.0
+G7b,PredGuid |σ| ≤ 180°,PredGuid (Bairstow 2006),predguid_180,predguid,log_miss,nominal,0.04822,-0.16144,0.24179,-0.12521,0.21246,0.6234,10000,64,64,True,,,,,,,,,,,,,
+G7b,PredGuid |σ| ≤ 180°,PredGuid (Bairstow 2006),predguid_180,predguid,log_miss,mismatch,0.03428,-0.06096,0.12958,-0.04434,0.11415,0.4616,10000,64,64,True,,,,,,,,,,,,,
+G7b,PredGuid |σ| ≤ 180°,PredGuid (Bairstow 2006),predguid_180,predguid,log_miss,mismatch_high,0.11951,-0.03007,0.27156,-0.00605,0.24667,0.1202,10000,64,64,True,,,,,,,,,,,,,
+G7b,PredGuid |σ| ≤ 180°,PredGuid (Bairstow 2006),predguid_180,predguid,log_miss,out_of_range,-0.00089,-0.01495,0.01258,-0.01246,0.01054,0.906,10000,64,64,True,,,,,,,,,,,,,
+G7c,"FNPEG, true parameters",FNPEG (Lu 2014),fnpeg_oracle,fnpeg,success5,all,0.0,0.0,0.0,0.0,0.0,1.0,10000,256,256,True,0.0,0.0,1.0,0.0,1.0,[0.0],0.0,,,,,,1.0
+G7c,"FNPEG, true parameters",FNPEG (Lu 2014),fnpeg_oracle,fnpeg,success5,nominal,0.0,0.0,0.0,0.0,0.0,1.0,10000,64,64,True,,,,,,,,,,,,,
+G7c,"FNPEG, true parameters",FNPEG (Lu 2014),fnpeg_oracle,fnpeg,success5,mismatch,0.0,0.0,0.0,0.0,0.0,1.0,10000,64,64,True,,,,,,,,,,,,,
+G7c,"FNPEG, true parameters",FNPEG (Lu 2014),fnpeg_oracle,fnpeg,success5,mismatch_high,0.0,0.0,0.0,0.0,0.0,1.0,10000,64,64,True,,,,,,,,,,,,,
+G7c,"FNPEG, true parameters",FNPEG (Lu 2014),fnpeg_oracle,fnpeg,success5,out_of_range,0.0,0.0,0.0,0.0,0.0,1.0,10000,64,64,True,,,,,,,,,,,,,
+G7c,"FNPEG, true parameters",FNPEG (Lu 2014),fnpeg_oracle,fnpeg,log_miss,all,-0.05887,-0.13492,0.01397,-0.12279,0.00301,0.1204,10000,256,256,True,-0.14227,0.02012,0.1462,1.0,1.0,[-0.0589],-0.05887,,,,,,1.0
+G7c,"FNPEG, true parameters",FNPEG (Lu 2014),fnpeg_oracle,fnpeg,log_miss,nominal,-0.01662,-0.14783,0.11314,-0.12611,0.09341,0.8244,10000,64,64,True,,,,,,,,,,,,,
+G7c,"FNPEG, true parameters",FNPEG (Lu 2014),fnpeg_oracle,fnpeg,log_miss,mismatch,-0.09266,-0.24476,0.03545,-0.21755,0.01783,0.178,10000,64,64,True,,,,,,,,,,,,,
+G7c,"FNPEG, true parameters",FNPEG (Lu 2014),fnpeg_oracle,fnpeg,log_miss,mismatch_high,-0.19891,-0.4064,-0.0007,-0.37272,-0.03327,0.0488,10000,64,64,True,,,,,,,,,,,,,
+G7c,"FNPEG, true parameters",FNPEG (Lu 2014),fnpeg_oracle,fnpeg,log_miss,out_of_range,0.0727,-0.02886,0.17361,-0.01181,0.15692,0.155,10000,64,64,True,,,,,,,,,,,,,
+G7d,"FNPEG, no load relief",FNPEG (Lu 2014),fnpeg_norelief,fnpeg,success5,all,0.0,0.0,0.0,0.0,0.0,1.0,10000,256,256,True,0.0,0.0,1.0,0.0,1.0,[0.0],0.0,,,,,,1.0
+G7d,"FNPEG, no load relief",FNPEG (Lu 2014),fnpeg_norelief,fnpeg,success5,nominal,0.0,0.0,0.0,0.0,0.0,1.0,10000,64,64,True,,,,,,,,,,,,,
+G7d,"FNPEG, no load relief",FNPEG (Lu 2014),fnpeg_norelief,fnpeg,success5,mismatch,0.0,0.0,0.0,0.0,0.0,1.0,10000,64,64,True,,,,,,,,,,,,,
+G7d,"FNPEG, no load relief",FNPEG (Lu 2014),fnpeg_norelief,fnpeg,success5,mismatch_high,0.0,0.0,0.0,0.0,0.0,1.0,10000,64,64,True,,,,,,,,,,,,,
+G7d,"FNPEG, no load relief",FNPEG (Lu 2014),fnpeg_norelief,fnpeg,success5,out_of_range,0.0,0.0,0.0,0.0,0.0,1.0,10000,64,64,True,,,,,,,,,,,,,
+G7d,"FNPEG, no load relief",FNPEG (Lu 2014),fnpeg_norelief,fnpeg,log_miss,all,0.02697,-0.03664,0.09103,-0.02739,0.08104,0.4076,10000,256,256,True,-0.02858,0.08309,0.3446,1.0,1.0,[0.027],0.02697,,,,,,1.0
+G7d,"FNPEG, no load relief",FNPEG (Lu 2014),fnpeg_norelief,fnpeg,log_miss,nominal,0.05138,-0.11617,0.21199,-0.08877,0.18833,0.531,10000,64,64,True,,,,,,,,,,,,,
+G7d,"FNPEG, no load relief",FNPEG (Lu 2014),fnpeg_norelief,fnpeg,log_miss,mismatch,-0.00687,-0.07233,0.05499,-0.06128,0.04521,0.8474,10000,64,64,True,,,,,,,,,,,,,
+G7d,"FNPEG, no load relief",FNPEG (Lu 2014),fnpeg_norelief,fnpeg,log_miss,mismatch_high,0.04939,-0.12781,0.22299,-0.0987,0.1933,0.5746,10000,64,64,True,,,,,,,,,,,,,
+G7d,"FNPEG, no load relief",FNPEG (Lu 2014),fnpeg_norelief,fnpeg,log_miss,out_of_range,0.01399,-0.05707,0.08573,-0.0456,0.07423,0.6952,10000,64,64,True,,,,,,,,,,,,,
+G7e,v2 single member,"FNPEG, no load relief",v2single,fnpeg_norelief,success5,all,-0.15625,-1.32813,0.9375,-1.09375,0.78125,0.8822,10000,1280,1280,True,-1.64062,1.17188,1.0,3.0,5.0,"[-0.3906, -0.3906, -0.3906, 0.3906, 0.0]",-0.15625,-0.59007,0.27757,-0.48935,0.17685,0.3739,5.0
+G7e,v2 single member,"FNPEG, no load relief",v2single,fnpeg_norelief,success5,nominal,-0.9375,-3.75,0.0,-2.8125,0.0,0.759,10000,320,320,True,,,,,,,,,,,,,
+G7e,v2 single member,"FNPEG, no load relief",v2single,fnpeg_norelief,success5,mismatch,0.0,0.0,0.0,0.0,0.0,1.0,10000,320,320,True,,,,,,,,,,,,,
+G7e,v2 single member,"FNPEG, no load relief",v2single,fnpeg_norelief,success5,mismatch_high,-1.25,-4.6875,0.0,-3.75,0.0,0.7422,10000,320,320,True,,,,,,,,,,,,,
+G7e,v2 single member,"FNPEG, no load relief",v2single,fnpeg_norelief,success5,out_of_range,1.5625,0.0,4.6875,0.0,4.6875,0.7472,10000,320,320,True,,,,,,,,,,,,,
+G7e,v2 single member,"FNPEG, no load relief",v2single,fnpeg_norelief,log_miss,all,1.13283,1.00636,1.26166,1.02625,1.24086,0.0001,10000,1280,1280,True,1.00256,1.26822,0.0001,5.0,5.0,"[1.135, 1.1086, 1.2954, 1.1227, 1.0024]",1.13283,1.00242,1.26324,1.03269,1.23297,2e-05,5.0
+G7e,v2 single member,"FNPEG, no load relief",v2single,fnpeg_norelief,log_miss,nominal,1.27741,1.04548,1.50154,1.08594,1.46498,0.0001,10000,320,320,True,,,,,,,,,,,,,
+G7e,v2 single member,"FNPEG, no load relief",v2single,fnpeg_norelief,log_miss,mismatch,0.89118,0.68399,1.10444,0.71918,1.06912,0.0001,10000,320,320,True,,,,,,,,,,,,,
+G7e,v2 single member,"FNPEG, no load relief",v2single,fnpeg_norelief,log_miss,mismatch_high,1.15583,0.91371,1.40716,0.95449,1.36537,0.0001,10000,320,320,True,,,,,,,,,,,,,
+G7e,v2 single member,"FNPEG, no load relief",v2single,fnpeg_norelief,log_miss,out_of_range,1.2069,1.01773,1.38899,1.04946,1.36201,0.0001,10000,320,320,True,,,,,,,,,,,,,

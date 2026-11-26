@@ -1,0 +1,90 @@
+{
+ "T01_metrics_by_arm": {
+  "caption": "Every section-5 metric per arm \u00d7 suite \u00d7 atmosphere (A256, DS1 and AS1, DEV48 excluded) or target range (ORB-1), plus the arm's pooled row (group all): success at 2/5/10/25 km, success@5km within the load limit (peak g \u2264 4.6), mean log miss, median and p95 miss, peak g, heat, RCS, reversals, planning ms, authority saturation, the ORB-1 requirement LCB and g-duration compliance with its Clopper\u2013Pearson interval; seed min/max of success@5km for seeded arms. v3 and v4 arms included.",
+  "data": "04_flights/flights.csv (+ the v3 and v4 folders' flights, read only)"
+ },
+ "T02_metrics_feasible_only": {
+  "caption": "T01 on conditions whose target is reachable within the load limit under the true parameters (A256: the conservative 4.5 g footprint; ORB-1: constant-bank feasibility at 4.5 g).",
+  "data": "04_flights/flights.csv (+ the v3 and v4 folders' flights, read only) + configs/benchmark_v5"
+ },
+ "T03_gates": {
+  "caption": "Gates S0 (benchmark), V1\u2013V4 (FNPEG and PredGuid verification) and E0 (runner equivalence): pass flag and the measured numbers (01_checks/<gate>.json).",
+  "data": "01_checks/"
+ },
+ "T04_rq1_paired_differences": {
+  "caption": "RQ1 at 4.5 g: paired differences A \u2212 B, pooled and per atmosphere, with 95% and 90% hierarchical-bootstrap intervals (10000 resamples: seeds, then cases within each atmosphere), bootstrap p, and the seeds where the pooled effect holds. success5 in percentage points; log_miss = mean paired difference of ln(miss). G1/G2/G4/G5 are the Holm family; G6 the competence check; G7 exploratory (G7d, G7e: FNPEG without its load relief). n_pairs / n_expected = conditions flown by both arms / in the design (a criterion is decided only when they are equal). ci_*_clustered: the same bootstrap with each entry case resampled together with its four atmospheres (sensitivity analysis).",
+  "data": "04_flights/flights.csv (+ the v3 and v4 folders' flights, read only)"
+ },
+ "T06_rq2_vs_r0": {
+  "caption": "RQ2: each non-JEPA model vs R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256: mean paired log-miss difference (model \u2212 R0; > 0 means R0 misses less) and success@5km, with bootstrap intervals; parameter counts; open-loop median footprint error on the test split by time to go (mean over seeds).",
+  "data": "04_flights/flights.csv (+ the v3 and v4 folders' flights, read only) + 03_open_loop/ (v5 and v4)"
+ },
+ "T06b_open_loop": {
+  "caption": "Open-loop footprint error (median and p90, km) per model, seed, split and time to go: the E3 models (v5) and R0 / v1 (v4).",
+  "data": "03_open_loop/"
+ },
+ "T07_rq3_rl": {
+  "caption": "RQ3: v2single \u2212 each RL arm (success@5km, A256, 4.5 g; RL training seeds [0, 1, 2, 3, 4] paired with v2 seeds [0, 1, 2, 3, 4]), and the imitation gap dagger_fnpeg \u2212 fnpeg.",
+  "data": "04_flights/flights.csv (+ the v3 and v4 folders' flights, read only)"
+ },
+ "T07b_rl_runs": {
+  "caption": "RL runs: full-simulator success@5km and median miss on A256, the fast environment's success on the same A256 cases and on its training distribution, the fast-vs-full gap (pp), and the training budget used (decisions, DAgger iterations, episodes, seconds).",
+  "data": "02_policies/<arm>/seed_<k>/{run.json, fast_eval.json} + flights"
+ },
+ "T08_rq4_orb1": {
+  "caption": "RQ4, ORB-1: per arm and target range (and pooled): blocks flown (sequential stopping rule), success at 2/5/10 km, success@5km within the load limit (peak g \u2264 4.6), the one-sided 90% Clopper\u2013Pearson lower bound on P(miss \u2264 10 km) against 0.99865, g-duration compliance (NASA-STD-3000 deconditioned crew) with its interval.",
+  "data": "04_flights/flights.csv (+ the v3 and v4 folders' flights, read only)"
+ },
+ "T08b_rq4_q3_sensitivity": {
+  "caption": "RQ4, Q3 on ORB-1 block 1 and its sensitivity analyses (v5_plan.md section 15, 2026-11-11): the pre-registered pooled comparison; the cases whose target is reachable within 4.5 g at a constant bank (all of targets 1 and 2, few of target 0); success counted only when the flight also kept peak g \u2264 4.6; and each target alone. Paired by case; training seeds, then cases within each seed, resampled (t_*: the seed-level t-test on the 5 per-seed differences); estimates with 95% intervals, no pass/fail. Target 0 is mostly unreachable under 4.5 g, so a controller that enforces the limit gives up range there and one with a soft limit can exceed it.",
+  "data": "04_flights/flights.csv (+ the v3 and v4 folders' flights, read only)"
+ },
+ "T13_ds1_density_shear": {
+  "caption": "DS1 (v5_plan.md section 3.4, added 2026-11-15): A256's 64 entry cases under four density profiles that change with altitude (two \u00b115% shears crossing over between 40 and 70 km, and two GRAM-like random profiles, the second with L/D \u00d7 0.92). Paired differences v2single \u2212 X in success@5km: each case's atmospheres averaged; training seeds, then cases within each seed, resampled (a seeded arm flies seed case mod 5); t_*: the seed-level t-test on the 5 per-seed differences. D1 and D2 are their own Holm family; the rest are estimates.",
+  "data": "04_flights/flights.csv (+ the v3 and v4 folders' flights, read only) + configs/benchmark_v5/DS1.json"
+ },
+ "T13b_ds1_vs_a256": {
+  "caption": "Each arm on DS1 against the same arm on A256's same 64 cases (constant errors): success@5km and median miss, and the change in percentage points (descriptive; the error sets differ, so this is the cost of altitude-varying density together with the different error mix, not a paired effect).",
+  "data": "04_flights/flights.csv (+ the v3 and v4 folders' flights, read only)"
+ },
+ "T14_as1_aero_sensitivity": {
+  "caption": "AS1 (v5_plan.md section 3.4b, added 2026-11-15): A256's 64 entry cases in nominal air, the true vehicle on the published Orion trim aerodynamics (bibb_ld: lower L/D; bibb_ld_cd: lower L/D and CD) while every controller's model keeps the simulator's schedule. Paired differences v2single \u2212 X in success@5km: each case's two vehicles averaged; training seeds, then cases within each seed, resampled (t_*: the seed-level t-test). A1 and A2 are their own Holm family; the rest are estimates; '-reach' rows use only the conditions whose target is inside the true vehicle's 4.5 g constant-bank footprint (per_atmosphere_pp is per vehicle).",
+  "data": "04_flights/flights.csv (+ the v3 and v4 folders' flights, read only) + configs/benchmark_v5/AS1.json"
+ },
+ "T14b_as1_vs_a256": {
+  "caption": "Each arm on AS1 against the same arm on A256's nominal atmosphere, same 64 cases: success@5km and median miss, and the change in percentage points (descriptive: what the simulator's extra lift is worth to each arm; AS1 includes targets the weaker vehicle cannot reach).",
+  "data": "04_flights/flights.csv (+ the v3 and v4 folders' flights, read only)"
+ },
+ "T05_criteria": {
+  "caption": "Pre-registered criteria (v5_plan.md section 8): measured value, interval, bootstrap p, Holm-adjusted p within each family (RQ1: G1, G2, G4, G5; RQ2: the four J-each; RQ3: the Tier 1 R-each; RQ4: Q3a, Q3b; DS1: D1, D2; AS1: A1, A2), seeds holding, met (blank = not decided), valid (G4 needs G3). status: met / not met (decided on complete data), pending (flights still missing: n_pairs of n_expected; the measured text is PROVISIONAL), estimate (no pass/fail), not run. ci_*_clustered: the interval with each entry case resampled together with its four atmospheres; clustered_excludes_0 tells whether the verdict survives it.",
+  "data": "05_analysis/tables/T04, T06, T07, T08"
+ },
+ "T15_is_jepa_needed": {
+  "caption": "Is JEPA needed? (plan_jepa_needed_v5.md section 0, fixed before any of its flights): each outcome row of the plan with met / not met / pending, read from the criteria it names (T05), then each of those criteria with its status. 'Not needed' needs G1, D1, A1 and G5 decided and none met; 'a learned model is needed' needs D1, A1 or G5 met; the decoder row reads 'R0 not significantly better than the arm' as \u2248 (no equivalence test exists for those arms).",
+  "data": "05_analysis/tables/T05"
+ },
+ "T16_e3_robustness": {
+  "caption": "E3 on AS1 and DS1 (exploratory estimates, v5_plan.md section 15 of 2026-11-19): R0 \u2212 each E3 arm, paired by condition (case mod 5 is the training seed of both, same CRN seed), a case's conditions averaged, cases as units; 95% two-stage bootstrap (seeds, then cases within a seed) and the seed-level t-test beside it. log_miss: negative = R0's misses smaller; success5 (pp): positive = R0 better. No pass/fail criterion and no Holm family: these cannot change an RQ2 verdict.",
+  "data": "04_flights/flights.csv (+ the v3 and v4 folders' flights, read only)"
+ },
+ "T09_rq5_compute": {
+  "caption": "RQ5: compute per guidance decision, median and p99 ms, single CPU thread and GPU, one A256 flight per arm (nominal air), and parameter counts. classical: the whole 1 s step as flown (guidance, its diagnostic interval heat screen, and the simulator); classical_noscreen: the same flight with the screen off (the screen cannot change a command; jepa/interval_layer_audit.md).",
+  "data": "01_checks/compute_per_decision.csv"
+ },
+ "T10_tuning": {
+  "caption": "DEV48 tuning (section 4.5): every configuration tried per method with its sampled settings and DEV48 scores (success@5km, mean log miss, mean peak g); chosen = the frozen choice. PredGuid's Q7F, Q19, KA and K_RHO_FILTER_GAIN never change a DEV48 flight (its entries skip HUNTEST and up-control; v5_plan.md section 14, audit C3), so its tuning is a search over LATBIAS, KLAT, overcontrol and gmax_g. FNPEG final speed Vf = 147.7 m/s (median at 7.6 km over 48 classical DEV48 flights).",
+  "data": "03_tuning/"
+ },
+ "T10b_e3_learning_rates": {
+  "caption": "E3 learning rates (plan_jepa_needed_v5.md section 3, v5_plan.md section 15 of 2026-11-19): per arm and seed every training run (multiplier, folder, finished or stopped with the step and reason), flies = the run whose model the seed's flights use, the preregistered choice and the pilots' final validation open-loop loss at T=96. A run whose training loss went non-finite is kept and the seed retrained at the next-best pilot multiplier.",
+  "data": "02_models/"
+ },
+ "T11_legacy_rl": {
+  "caption": "Legacy RL (section 4.6): every file found under MyDrive/ReEntryAI/ (path, run, steps, size, date) and each final model re-evaluated with its own settings on heldout_testset.csv (first 256 cases) and on A256 (out of its training distribution).",
+  "data": "00_study/legacy_rl_inventory.csv + flights"
+ },
+ "T12_success_vs_threshold": {
+  "caption": "Success (outcome drogue and miss below the threshold) vs threshold, 0.5\u201325 km, per arm and suite (pooled over seeds and atmospheres or targets).",
+  "data": "04_flights/flights.csv (+ the v3 and v4 folders' flights, read only)"
+ }
+}

@@ -1,0 +1,7 @@
+gate,pass,done,summary
+S0,True,True,"{""checksums"": true, ""targets_inside"": true, ""feasible_frac"": 1.0, ""feasible_4p5g_frac"": 0.675, ""longest_nominal_s"": 749.0, ""horizon_s"": 940.0, ""feature_ranges_inside"": true, ""pass"": true, ""time"": ""2026-11-16 15:09:23""}"
+V1,True,True,"{""pass"": true, ""n"": 12, ""n_miss_lt_2km"": 12, ""cycles"": 5554, ""frac_cycles_iter_le_6"": 1.0, ""time"": ""2026-11-17 05:40:40""}"
+V2,True,True,"{""pass"": true, ""n_cases"": 9, ""n_held"": 0, ""n_infeasible_saturated"": 9, ""peak_ok"": false, ""time"": ""2026-11-17 05:40:40""}"
+V3,True,True,"{""pass"": true, ""n"": 16, ""time"": ""2026-11-17 05:40:40""}"
+V4,True,True,"{""pass"": true, ""n"": 12, ""n_miss_lt_3p5km"": 10, ""n_needed"": 10, ""criterion_text"": ""miss < 3.5 km in >= 10 of 12"", ""pass_before_amendment"": false, ""time_before_amendment"": ""2026-11-17 05:40:40"", ""rescored"": ""same flights, criterion amended 2026-11-17 (study_v5.AMENDMENTS, v5_plan.md section 15)"", ""time"": ""2026-11-17 20:43:46""}"
+E0,True,True,"{""pass"": true, ""n"": 9, ""time"": ""2026-11-17 05:55:35""}"
