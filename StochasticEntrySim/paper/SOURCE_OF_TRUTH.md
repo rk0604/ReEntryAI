@@ -82,7 +82,8 @@ different one (and which), or did not have the cell.
    training number.
 2. Look the number up: `python -m paper.query <id or text>` (or filter `paper/ledger/numbers.csv`). Quote `display`
    and `display_ci` with the unit, then give the ID, status, `source_file`, `source_filter`, `computation` and
-   `code_commit`.
+   `code_commit`. Read the `label` for a difference's direction. The tables differ: J-each (T05/T06) is arm − R0, but
+   T16 is R0 − arm.
 3. If it is provisional, say so and that it may change. Say why too: the official analysis has not run on the
    current flights, or it is a ledger computation.
 4. If it is pending, say what is missing: the arm, the flights or the folder.
