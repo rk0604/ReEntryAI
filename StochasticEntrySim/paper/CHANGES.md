@@ -2,6 +2,67 @@
 
 Newest first. Written by `python -m paper.refresh` on every refresh.
 
+## 2026-11-26 09:01:50 Eastern Standard Time (2026-11-26T14:01:50Z)
+
+Newest Drive file read: 2026-11-26 12:32:51 UTC. Registry: 26,722 numbers (provisional 13,959, official 12,709, pending 54).
+
+Since the previous snapshot: 17 values changed, 17 status transitions, 1 verdicts flipped, 501 numbers added, 0 removed.
+
+### Verdicts that flipped
+
+| id | old | new | status | value |
+|---|---|---|---|---|
+| v5.J-gru_direct | not run | not met | provisional | -0.101 [-0.300, +0.102] |
+
+### Status transitions
+
+pending → provisional: 17
+
+| id | old | new |
+|---|---|---|
+| v5.J-gru_direct | pending | provisional |
+
+### Values that changed (17; the first 17, criteria first)
+
+| id | old | new | status |
+|---|---|---|---|
+| v5.J-gru_direct | not run | -0.101 [-0.300, +0.102] | provisional |
+| v5.T10b.gru_direct.seed4.state | partial | finished | provisional |
+| v5.T15.J-gru_direct | pending | not met | provisional |
+| v5.T16.AS1.gru_direct.log_miss | nan | +0.193 [-0.156, +0.497] | provisional |
+| v5.T16.AS1.gru_direct.log_miss.R0 | nan | 1.682 | provisional |
+| v5.T16.AS1.gru_direct.log_miss.arm | nan | 1.489 | provisional |
+| v5.T16.AS1.gru_direct.success5 | nan | -17.97 [-28.12, -7.93] | provisional |
+| v5.T16.AS1.gru_direct.success5.R0 | nan | 42.19 | provisional |
+| v5.T16.AS1.gru_direct.success5.arm | nan | 60.16 | provisional |
+| v5.T16.DS1.gru_direct.log_miss | nan | -0.370 [-0.615, -0.167] | provisional |
+| v5.T16.DS1.gru_direct.log_miss.R0 | nan | -0.014 | provisional |
+| v5.T16.DS1.gru_direct.log_miss.arm | nan | 0.356 | provisional |
+| v5.T16.DS1.gru_direct.success5 | nan | -1.17 [-3.97, +0.40] | provisional |
+| v5.T16.DS1.gru_direct.success5.R0 | nan | 96.48 | provisional |
+| v5.T16.DS1.gru_direct.success5.arm | nan | 97.66 | provisional |
+| v5.train.gru_direct.seed4.active_h | 0.31 | 0.84 | provisional |
+| v5.train.gru_direct.seed4.last_val | 1.0490 | 0.1321 | provisional |
+
+### Numbers added
+
+`v5.T01*` 273; `v5.T02*` 168; `v5.T06*` 36; `v5.T13b*` 7; `v5.T14b*` 7; `v5.train*` 6; `v5.J-gru_direct*` 2; `v5.T10b*` 2
+
+
+### Flights and artifacts since 2026-11-26T07:17:18Z (inventory, 9 changes; the first 80)
+
+| study | stage | suite | arm | load | field | before | after |
+|---|---|---|---|---|---|---|---|
+| v5 | E3 | A256 | gru_direct | 4.5g | results | 0 | 1280 |
+| v5 | E3 | A256 | gru_direct | 4.5g | telemetry | 0 | 1280 |
+| v5 | E3 | A256 | gru_direct | 4.5g | status | missing | complete |
+| v5 | E3_robust | AS1 | gru_direct | 4.5g | results | 0 | 128 |
+| v5 | E3_robust | AS1 | gru_direct | 4.5g | telemetry | 0 | 128 |
+| v5 | E3_robust | AS1 | gru_direct | 4.5g | status | missing | complete |
+| v5 | E3_robust | DS1 | gru_direct | 4.5g | results | 0 | 256 |
+| v5 | E3_robust | DS1 | gru_direct | 4.5g | telemetry | 0 | 256 |
+| v5 | E3_robust | DS1 | gru_direct | 4.5g | status | missing | complete |
+
 ## 2026-11-26 02:17:18 Eastern Standard Time (2026-11-26T07:17:18Z)
 
 Newest Drive file read: 2026-11-26 06:58:33 UTC. Registry: 26,221 numbers (provisional 13,453, official 12,703, pending 65).

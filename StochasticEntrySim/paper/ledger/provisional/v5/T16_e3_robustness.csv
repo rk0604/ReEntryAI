@@ -1,16 +1,16 @@
 suite,arm,comparison,metric,n_expected,n_pairs,complete,status,R0,arm_value,diff,ci_lo,ci_hi,p_boot,n_cases,t_diff,t_lo,t_hi,t_lo90,t_hi90,t_p,t_n
 AS1,mlp_direct,R0 − mlp_direct,log_miss,128,0,False,not run,,,,,,,,,,,,,,
 AS1,mlp_direct,R0 − mlp_direct,success5,128,0,False,not run,,,,,,,,,,,,,,
-AS1,gru_direct,R0 − gru_direct,log_miss,128,0,False,not run,,,,,,,,,,,,,,
-AS1,gru_direct,R0 − gru_direct,success5,128,0,False,not run,,,,,,,,,,,,,,
+AS1,gru_direct,R0 − gru_direct,log_miss,128,128,True,estimate,1.68215,1.48904,0.19311,-0.15581,0.49673,0.2544,64.0,0.19495,-0.18014,0.57005,-0.09306,0.48296,0.22249,5.0
+AS1,gru_direct,R0 − gru_direct,success5,128,128,True,estimate,42.1875,60.15625,-17.96875,-28.125,-7.93341,0.0016,64.0,-17.88462,-22.92172,-12.84751,-21.75227,-14.01696,0.00059,5.0
 AS1,gru_pi,R0 − gru_pi,log_miss,128,0,False,not run,,,,,,,,,,,,,,
 AS1,gru_pi,R0 − gru_pi,success5,128,0,False,not run,,,,,,,,,,,,,,
 AS1,r0_nojepa,R0 − r0_nojepa,log_miss,128,128,True,estimate,1.68215,1.37939,0.30275,0.01491,0.58707,0.0402,64.0,0.30719,0.06531,0.54908,0.12147,0.49292,0.02432,5.0
 AS1,r0_nojepa,R0 − r0_nojepa,success5,128,128,True,estimate,42.1875,64.0625,-21.875,-32.03125,-11.71875,0.0001,64.0,-21.92308,-26.57779,-17.26837,-25.49712,-18.34904,0.0002,5.0
 DS1,mlp_direct,R0 − mlp_direct,log_miss,256,0,False,not run,,,,,,,,,,,,,,
 DS1,mlp_direct,R0 − mlp_direct,success5,256,0,False,not run,,,,,,,,,,,,,,
-DS1,gru_direct,R0 − gru_direct,log_miss,256,0,False,not run,,,,,,,,,,,,,,
-DS1,gru_direct,R0 − gru_direct,success5,256,0,False,not run,,,,,,,,,,,,,,
+DS1,gru_direct,R0 − gru_direct,log_miss,256,256,True,estimate,-0.01398,0.35575,-0.36974,-0.61549,-0.16692,0.0001,64.0,-0.36807,-0.66191,-0.07422,-0.59369,-0.14244,0.0254,5.0
+DS1,gru_direct,R0 − gru_direct,success5,256,256,True,estimate,96.48438,97.65625,-1.17188,-3.96825,0.40323,0.5176,64.0,-1.1859,-3.34559,0.9738,-2.84418,0.47239,0.20205,5.0
 DS1,gru_pi,R0 − gru_pi,log_miss,256,0,False,not run,,,,,,,,,,,,,,
 DS1,gru_pi,R0 − gru_pi,success5,256,0,False,not run,,,,,,,,,,,,,,
 DS1,r0_nojepa,R0 − r0_nojepa,log_miss,256,256,True,estimate,-0.01398,0.07665,-0.09063,-0.28914,0.09671,0.3574,64.0,-0.09229,-0.35347,0.16889,-0.29283,0.10825,0.3821,5.0

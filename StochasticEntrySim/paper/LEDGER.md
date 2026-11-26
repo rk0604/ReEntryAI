@@ -1,6 +1,6 @@
 # SpaceJEPA results ledger
 
-Snapshot **2026-11-26 02:17:18 Eastern Standard Time** (2026-11-26T07:17:18Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo 98c3bbb). Every number here is computed by `paper/ledger*.py` from the files it names; the v5 GPU pass may still be writing, so a v5 number is as of the snapshot.
+Snapshot **2026-11-26 09:01:50 Eastern Standard Time** (2026-11-26T14:01:50Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo f2d0daa). Every number here is computed by `paper/ledger*.py` from the files it names; the v5 GPU pass may still be writing, so a v5 number is as of the snapshot.
 
 Frozen commits: v3 `f0094aa6ca` (2026-10-19 19:30:12), v4 `25658086fa` (2026-10-24 18:52:40), v5 `f4503a7224` (2026-11-16 15:08:21).
 
@@ -12,7 +12,7 @@ Flights per study (result flights; gate and tuning flights counted separately):
 |---|---|---|---|---|
 | v3 | 5120 | 5120 | 5120 | yes |
 | v4 | 27720 | 27720 | 27720 | yes |
-| v5 | 25608 | 15624 | 15624 | no |
+| v5 | 25608 | 17288 | 17288 | no |
 
 Not results (gates, tuning, learning curves): v5 gates 55, v5 tuning 3984 flights.
 
@@ -70,7 +70,7 @@ status: complete = every expected flight has its result and telemetry; partial; 
 | v5 | ORB1_block1 | ORB1 | mppi_filtered | 4.5g | 0,1,2,3,4 | 1000 | 1000 | 1000 | complete | 2026-11-22 02:38 |
 | v5 | ORB1_block1 | ORB1 | v2single | 4.5g | 0,1,2,3,4 | 1000 | 1000 | 1000 | complete | 2026-11-22 01:03 |
 | v5 | E3 | A256 | mlp_direct | 4.5g | 0,1,2,3,4 | 1280 | 0 | 0 | missing |  |
-| v5 | E3 | A256 | gru_direct | 4.5g | 0,1,2,3,4 | 1280 | 0 | 0 | missing |  |
+| v5 | E3 | A256 | gru_direct | 4.5g | 0,1,2,3,4 | 1280 | 1280 | 1280 | complete | 2026-11-26 03:50 |
 | v5 | E3 | A256 | gru_pi | 4.5g | 0,1,2,3,4 | 1280 | 0 | 0 | missing |  |
 | v5 | E3 | A256 | r0_nojepa | 4.5g | 0,1,2,3,4 | 1280 | 1280 | 1280 | complete | 2026-11-25 22:00 |
 | v5 | E4 | A256 | dagger_fnpeg | own | 0,1,2,3,4 | 1280 | 0 | 0 | missing |  |
@@ -110,8 +110,8 @@ status: complete = every expected flight has its result and telemetry; partial; 
 | v5 | E3_robust | DS1 | R0 | 4.5g | 0,1,2,3,4 | 256 | 256 | 256 | complete | 2026-11-22 03:22 |
 | v5 | E3_robust | AS1 | r0_nojepa | 4.5g | 0,1,2,3,4 | 128 | 128 | 128 | complete | 2026-11-25 22:15 |
 | v5 | E3_robust | DS1 | r0_nojepa | 4.5g | 0,1,2,3,4 | 256 | 256 | 256 | complete | 2026-11-25 22:45 |
-| v5 | E3_robust | AS1 | gru_direct | 4.5g | 0,1,2,3,4 | 128 | 0 | 0 | missing |  |
-| v5 | E3_robust | DS1 | gru_direct | 4.5g | 0,1,2,3,4 | 256 | 0 | 0 | missing |  |
+| v5 | E3_robust | AS1 | gru_direct | 4.5g | 0,1,2,3,4 | 128 | 128 | 128 | complete | 2026-11-26 03:56 |
+| v5 | E3_robust | DS1 | gru_direct | 4.5g | 0,1,2,3,4 | 256 | 256 | 256 | complete | 2026-11-26 04:09 |
 | v5 | E3_robust | AS1 | mlp_direct | 4.5g | 0,1,2,3,4 | 128 | 0 | 0 | missing |  |
 | v5 | E3_robust | DS1 | mlp_direct | 4.5g | 0,1,2,3,4 | 256 | 0 | 0 | missing |  |
 | v5 | E3_robust | AS1 | gru_pi | 4.5g | 0,1,2,3,4 | 128 | 0 | 0 | missing |  |
@@ -153,7 +153,7 @@ status: complete = every expected flight has its result and telemetry; partial; 
 | v4 | figure | 05_analysis/figures/* |  | 9 | present | 2026-11-16 00:28 | 9 files |
 | v4 | report | 06_report/* |  | 1 | present | 2026-11-16 00:28 | SpaceJEPA_v4_report |
 | v5 | model (E3) | 02_models/mlp_direct/seed_k/ckpt.pt | 5 | 0 | missing |  |  |
-| v5 | model (E3) | 02_models/gru_direct/seed_k/ckpt.pt | 5 | 4 | partial | 2026-11-26 01:58 |  |
+| v5 | model (E3) | 02_models/gru_direct/seed_k/ckpt.pt | 5 | 5 | complete | 2026-11-26 02:49 |  |
 | v5 | model (E3) | 02_models/gru_pi/seed_k/ckpt.pt | 5 | 0 | missing |  |  |
 | v5 | model (E3) | 02_models/r0_nojepa/seed_k/ckpt.pt | 5 | 5 | complete | 2026-11-23 20:01 |  |
 | v5 | policy (E4) | 02_policies/dagger_fnpeg/seed_k/policy.pt | 5 | 0 | missing |  |  |
@@ -181,7 +181,7 @@ status: complete = every expected flight has its result and telemetry; partial; 
 | v5 | report | 06_report/* |  | 1 | present | 2026-11-18 12:18 | SpaceJEPA_v5_report |
 | v3 | flight table | 04_flights/flights.csv (rows vs result files) | 5120 | 5120 | complete | 2026-11-26 00:55 | 0 result files not in it (0 of them gate/tuning flights); 0 rows without a result file; 0 duplicate ids |
 | v4 | flight table | 04_flights/flights.csv (rows vs result files) | 27720 | 27720 | complete | 2026-11-26 00:55 | 0 result files not in it (0 of them gate/tuning flights); 0 rows without a result file; 0 duplicate ids |
-| v5 | flight table | 04_flights/flights.csv (rows vs result files) | 19663 | 11807 | stale | 2026-11-26 00:55 | 7856 result files not in it (480 of them gate/tuning flights, e.g. A256/mppi_filtered/4.5g/seed0/mppi0/mismatch_case00); 0 rows without a result file; 0 duplicate ids |
+| v5 | flight table | 04_flights/flights.csv (rows vs result files) | 21327 | 11807 | stale | 2026-11-26 00:55 | 9520 result files not in it (480 of them gate/tuning flights, e.g. A256/gru_direct/4.5g/seed0/mppi0/mismatch_case00); 0 rows without a result file; 0 duplicate ids |
 
 ### 1.3 Which code flew the v5 flights
 
@@ -277,6 +277,20 @@ Each CSV/JSON in the project's local results folder against the Drive file of th
 | SpaceJEPA/results/v2run | ReEntryAI_jepa_v2 | 6 | 6 | 0 | 0 | 11 (.pdf, .png) |
 | SpaceJEPA/results/v3 run | ReEntryAI_jepa_v3 | 0 | 0 | 0 | 0 | 1 (.pdf) |
 | SpaceJEPA/results/V4 run | ReEntryAI_jepa_v4 | 14 | 14 | 0 | 0 | 16 (.pdf, .png, .zip) |
+
+### 1.7 Changes since the previous run
+
+| study | stage | suite | arm | load | field | before | after | previous_snapshot_utc |
+|---|---|---|---|---|---|---|---|---|
+| v5 | E3 | A256 | gru_direct | 4.5g | results | 0 | 1280 | 2026-11-26T07:17:18Z |
+| v5 | E3 | A256 | gru_direct | 4.5g | telemetry | 0 | 1280 | 2026-11-26T07:17:18Z |
+| v5 | E3 | A256 | gru_direct | 4.5g | status | missing | complete | 2026-11-26T07:17:18Z |
+| v5 | E3_robust | AS1 | gru_direct | 4.5g | results | 0 | 128 | 2026-11-26T07:17:18Z |
+| v5 | E3_robust | AS1 | gru_direct | 4.5g | telemetry | 0 | 128 | 2026-11-26T07:17:18Z |
+| v5 | E3_robust | AS1 | gru_direct | 4.5g | status | missing | complete | 2026-11-26T07:17:18Z |
+| v5 | E3_robust | DS1 | gru_direct | 4.5g | results | 0 | 256 | 2026-11-26T07:17:18Z |
+| v5 | E3_robust | DS1 | gru_direct | 4.5g | telemetry | 0 | 256 | 2026-11-26T07:17:18Z |
+| v5 | E3_robust | DS1 | gru_direct | 4.5g | status | missing | complete | 2026-11-26T07:17:18Z |
 
 ## 2. Reproduction gate
 
@@ -1112,7 +1126,7 @@ Verdict **open** (status: not run). Experiment: E3 (RQ2).
 
 - Question: Does R0 beat mlp_direct? (paired log miss mlp_direct − R0)
 - Design: each E3 world model − R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; mean paired ln(miss); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; J-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±0.15; J-mech: Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)
-- Data on Drive: 9 of 20 E3 models trained; no E3 flight yet
+- Data on Drive: 10 of 20 E3 models trained; no E3 flight yet
 - Result: not run
 - Checked against Drive: T05 J-mlp_direct: 16 of 16 cells equal
 - Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T06
@@ -1124,7 +1138,7 @@ Verdict **open** (status: not run). Experiment: E3 (RQ2).
 
 - Question: Does R0 beat gru_direct? (paired log miss gru_direct − R0)
 - Design: each E3 world model − R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; mean paired ln(miss); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; J-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±0.15; J-mech: Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)
-- Data on Drive: 9 of 20 E3 models trained; no E3 flight yet
+- Data on Drive: 10 of 20 E3 models trained; no E3 flight yet
 - Result: not run
 - Checked against Drive: T05 J-gru_direct: 16 of 16 cells equal
 - Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T06
@@ -1136,7 +1150,7 @@ Verdict **open** (status: not run). Experiment: E3 (RQ2).
 
 - Question: Does R0 beat gru_pi? (paired log miss gru_pi − R0)
 - Design: each E3 world model − R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; mean paired ln(miss); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; J-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±0.15; J-mech: Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)
-- Data on Drive: 9 of 20 E3 models trained; no E3 flight yet
+- Data on Drive: 10 of 20 E3 models trained; no E3 flight yet
 - Result: not run
 - Checked against Drive: T05 J-gru_pi: 16 of 16 cells equal
 - Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T06
@@ -1148,7 +1162,7 @@ Verdict **open** (status: not run). Experiment: E3 (RQ2).
 
 - Question: Does R0 beat r0_nojepa? (paired log miss r0_nojepa − R0)
 - Design: each E3 world model − R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; mean paired ln(miss); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; J-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±0.15; J-mech: Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)
-- Data on Drive: 9 of 20 E3 models trained; no E3 flight yet
+- Data on Drive: 10 of 20 E3 models trained; no E3 flight yet
 - Result: not run
 - Checked against Drive: T05 J-r0_nojepa: 16 of 16 cells equal
 - Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T06
@@ -1160,7 +1174,7 @@ Verdict **open** (status: not run). Experiment: E3 (RQ2).
 
 - Question: Is r0_nojepa equivalent to R0?
 - Design: each E3 world model − R0 (v4's one-member v2 recipe) under the same MPPI at 4.5 g on A256, 64 cases × 4 atmospheres; MPPI arms seeds [0, 1, 2, 3, 4]; mean paired ln(miss); paired hierarchical bootstrap (seeds, then cases within each atmosphere; 10,000 resamples; stream crc32('v5|&lt;id>|&lt;a>|&lt;b>|&lt;metric>|&lt;seeds>|&lt;atmosphere>')), plus the interval with each case's four atmospheres resampled together; J-each met: > 0 with the 95% interval above 0, same sign in ≥ 4 of 5 seeds (per-seed McNemar tests), Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±0.15; J-mech: Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)
-- Data on Drive: 9 of 20 E3 models trained; no E3 flight yet
+- Data on Drive: 10 of 20 E3 models trained; no E3 flight yet
 - Result: not run
 - Checked against Drive: T05 J-equiv: 16 of 16 cells equal
 - Source: v3, v4 and v5 04_flights/flights.csv (= the result JSONs); analyze_v5 at f4503a7 (Comparer, criteria); Drive tables T04, T05 (4c4b011's provisional analysis), T06

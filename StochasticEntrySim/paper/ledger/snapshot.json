@@ -1,23 +1,23 @@
 {
- "snapshot_utc": "2026-11-26T07:17:18Z",
- "snapshot_local": "2026-11-26 02:17:18 Eastern Standard Time",
- "snapshot_t": 1795677438.968484,
- "horizon_t": 1795677138.968484,
- "horizon_utc": "2026-11-26 07:12:18",
+ "snapshot_utc": "2026-11-26T14:01:50Z",
+ "snapshot_local": "2026-11-26 09:01:50 Eastern Standard Time",
+ "snapshot_t": 1795701710.3109012,
+ "horizon_t": 1795701410.3109012,
+ "horizon_utc": "2026-11-26 13:56:50",
  "drive": {
   "result": {
-   "files": 53361,
-   "newest_read_utc": "2026-11-26 06:58:33",
+   "files": 55029,
+   "newest_read_utc": "2026-11-26 12:32:51",
    "newer": 0,
-   "newest_utc": "2026-11-26 06:58:33",
+   "newest_utc": "2026-11-26 12:32:51",
    "newer_by_folder": {},
    "newer_examples": []
   },
   "log": {
-   "files": 50,
-   "newest_read_utc": "2026-11-26 07:16:12",
+   "files": 51,
+   "newest_read_utc": "2026-11-26 14:01:37",
    "newer": 0,
-   "newest_utc": "2026-11-26 07:16:12",
+   "newest_utc": "2026-11-26 14:01:37",
    "newer_by_folder": {},
    "newer_examples": []
   }
@@ -30,8 +30,8 @@
   "passed": true
  },
  "drive_check": {
-  "files_before": 106852,
-  "files_after": 106852,
+  "files_before": 110191,
+  "files_after": 110191,
   "changed": 3,
   "by_colab": 3,
   "unexpected": 0,
@@ -39,12 +39,12 @@
   "untouched": true
  },
  "numbers": {
-  "total": 26221,
-  "provisional": 13453,
-  "official": 12703,
-  "pending": 65
+  "total": 26722,
+  "provisional": 13959,
+  "official": 12709,
+  "pending": 54
  },
- "tex_macros": 8493,
+ "tex_macros": 8658,
  "currency": {
   "v3": {
    "current": true,
@@ -64,7 +64,7 @@
    "current": false,
    "tables_utc": "2026-11-18 17:18:07",
    "commit": "4c4b011432",
-   "basis": "Drive analysis 2026-11-18 17:18:07 UTC read 44647 flights; the same code reads 52503 today; newest flight result 2026-11-26 03:45:21 UTC",
+   "basis": "Drive analysis 2026-11-18 17:18:07 UTC read 44647 flights; the same code reads 54167 today; newest flight result 2026-11-26 09:09:26 UTC",
    "commit_note": "session commit inferred from the newest flight written before the analysis"
   },
   "rl_v5": {
@@ -76,12 +76,12 @@
   }
  },
  "provisional": {
-  "snapshot_utc": "2026-11-26T07:17:18Z",
+  "snapshot_utc": "2026-11-26T14:01:50Z",
   "pinned_commit": "f41340e8c4d2bbee9f155e5d56e6412bc3a1d951",
   "pinned_from": "00_study/RUN_SUMMARY.txt (notebook ReEntryAI_JEPA_v5_needed.ipynb, git f41340e8c4)",
   "worker_ok": true,
   "worker_error": null,
-  "n_flights": 52503,
+  "n_flights": 54167,
   "refused_writes": 0,
   "needed_answer": "A learned model is needed there; then Q-C decides whether the JEPA objective is; The JEPA objective is needed (pending: decoder_not_needed)"
  },
@@ -91,13 +91,13 @@
   "mismatch": 1
  },
  "changes": {
-  "changed": 2,
-  "status": 0,
-  "flips": 0,
-  "added": 0,
+  "changed": 17,
+  "status": 17,
+  "flips": 1,
+  "added": 501,
   "removed": 0
  },
  "runs": 42,
- "code_head": "d66a96f",
- "seconds": 228.6
+ "code_head": "f2d0daa",
+ "seconds": 345.7
 }
