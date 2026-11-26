@@ -740,7 +740,9 @@ def changes(new: pd.DataFrame, old: Optional[pd.DataFrame], old_entries: Optiona
             for r in old_entries.to_dict("records"):
                 pre = "legacy" if r["study"] == "legacy RL" else r["study"]
                 nid = f"{pre}.{r['id']}"
-                if nid in by.index and str(by.at[nid, "verdict"]) != str(r["status"]):
+                # the registry's verdict is T05's status for v3-v5 criteria and the entry's own verdict for the
+                # v1/v2/legacy entries; either vocabulary of the old entry counts as unchanged
+                if nid in by.index and str(by.at[nid, "verdict"]) not in (str(r["status"]), str(r["verdict"])):
                     flips.append({"id": nid, "old": r["status"], "new": f"{by.at[nid, 'verdict']} "
                                   f"({by.at[nid, 'status']})", "value": _shown(by.loc[nid])})
         sec += md_table(flips, ["id", "old", "new", "value"], ["criterion", "previous ledger", "now (status)",

@@ -70,24 +70,32 @@ def log(msg: str) -> None:
 # Freshness
 # ============================================================================
 def kind(rel: str) -> Optional[str]:
-    """What a Drive file is to the ledger: 'result' (flights, models' records, tables, checks, reports; anything a
-    number can come from), 'log' (00_study: status, logs, run summaries) or None (telemetry, checkpoints, figures,
-    caches: never a number on their own)."""
-    if rel.startswith(IGNORE) or rel.endswith((".pt", ".zip", ".png", ".pdf.tmp")):
+    """What a Drive file is to the ledger: 'flight' (a flight result JSON), 'result' (models' records, tables, checks,
+    reports: anything else a number can come from), 'log' (00_study: status, logs, run summaries) or None
+    (telemetry, checkpoints, figures, caches: never a number on their own)."""
+    if rel.startswith(IGNORE) or rel.endswith((".pt", ".zip", ".png", ".tmp")) or (
+            rel.startswith("02_models/") and rel.endswith(".pdf")):
         return None
-    return "log" if rel.startswith("00_study/") else "result"
+    if rel.startswith("00_study/"):
+        return "log"
+    return "flight" if rel.startswith(INV.RES) else "result"
 
 
-def drive_state(snap_df: pd.DataFrame, horizon: float) -> dict:
-    """Per kind: files, the newest mtime at or before the horizon, and the files newer than it."""
+def drive_state(snap_df: pd.DataFrame, horizon: float, t0: float) -> dict:
+    """Per kind ('result' = flights + other results, 'log'): files, the newest one the snapshot read, and the files
+    newer than what it read. A flight result younger than the settle window at the snapshot (mtime > horizon) waits
+    for the next one; every other file is read as it is at the snapshot (mtime > t0 is newer)."""
     k = snap_df.rel.map(kind)
     out = {}
-    for name in ("result", "log"):
-        d = snap_df[k == name]
-        old, new = d[d.mtime <= horizon], d[d.mtime > horizon]
+    for name, kinds in (("result", ("flight", "result")), ("log", ("log",))):
+        d = snap_df[k.isin(kinds)]
+        cut = np.where(k[d.index] == "flight", horizon, t0) if len(d) else np.array([])
+        new_m = d.mtime.to_numpy(float) > cut if len(d) else np.array([], bool)
+        old, new = d[~new_m], d[new_m]
         out[name] = {"files": int(len(d)), "newest_read_utc": IO_utc(old.mtime.max()) if len(old) else "",
                      "newer": int(len(new)), "newest_utc": IO_utc(d.mtime.max()) if len(d) else "",
-                     "newer_by_folder": new.groupby("folder").size().to_dict()}
+                     "newer_by_folder": new.groupby("folder").size().to_dict(),
+                     "newer_examples": new.sort_values("mtime").rel.tail(5).tolist()}
     return out
 
 
@@ -104,13 +112,14 @@ def check(drive: Path) -> int:
         return 1
     t = time.time()
     now = GU.snapshot(drive, list(INV.FOLDERS.values()))
-    st = drive_state(now, float(s["horizon_t"]))
+    st = drive_state(now, float(s["horizon_t"]), float(s["snapshot_t"]))
     res, lg = st["result"], st["log"]
     log(f"[check] snapshot {s['snapshot_local']} ({s['snapshot_utc']}); it read Drive files up to "
         f"{s['horizon_utc']} UTC (files younger than {int(IO.SETTLE_S)} s at the snapshot wait for the next one)")
     log(f"[check] now ({IO_utc(time.time())} UTC, {len(now):,} files listed in {time.time() - t:.0f} s): "
         f"{res['newer']:,} result files newer than the snapshot" + (f" (newest {res['newest_utc']} UTC; "
-        + ", ".join(f"{k} {v:,}" for k, v in res["newer_by_folder"].items()) + ")" if res["newer"] else "")
+        + ", ".join(f"{k} {v:,}" for k, v in res["newer_by_folder"].items()) + "; e.g. "
+        + ", ".join(res["newer_examples"][-3:]) + ")" if res["newer"] else "")
         + f"; {lg['newer']:,} status/log files newer" + (f" (newest {lg['newest_utc']} UTC)" if lg["newer"] else ""))
     if res["newer"]:
         log("[check] STALE: refresh before quoting numbers (python -m paper.refresh)")
@@ -171,7 +180,7 @@ def refresh(drive: Path, skip_provisional: bool = False, force: bool = False, co
     numbers, info = NUM.build(scans, snap, LED.mfile, entries, log=log)   # 4.
     NUM.write(numbers)
     numbers = pd.read_csv(NUM.OUT, low_memory=False)          # as written (what the documents and git see)
-    st_now = drive_state(before, horizon)
+    st_now = drive_state(before, horizon, snap.t0)
     newest = st_now["result"]["newest_read_utc"]
     DOCS_OUT["experiments"].write_text(DOCS.experiments(numbers, inv["summary"], scans, snap), encoding="utf-8")  # 5.
     runs_md, runs_df = DOCS.runs(scans, LED.mfile, snap, log=log)
