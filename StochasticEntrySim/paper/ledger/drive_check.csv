@@ -1,3 +1,4 @@
 folder,rel,change,size_before,size_after,mtime_before,mtime_after,who
-ReEntryAI_jepa_v5,02_models/gru_direct/seed_4/train_state.pt,added,,29487422,,1795676603.702,running Colab session
-ReEntryAI_jepa_v5,00_study/logs/E3_gru_direct.log,changed,34740.0,35899,1795676548.539,1795676776.49,running Colab session
+ReEntryAI_jepa_v5,00_study/logs/E3_gru_direct.log,changed,37444,38215,1795677120.073,1795677372.681,running Colab session
+ReEntryAI_jepa_v5,02_models/gru_direct/seed_4/train_state.prev.pt,changed,29487422,29488446,1795676903.741,1795677267.398,running Colab session
+ReEntryAI_jepa_v5,02_models/gru_direct/seed_4/train_state.pt,changed,29487934,29488510,1795676913.01,1795677267.548,running Colab session

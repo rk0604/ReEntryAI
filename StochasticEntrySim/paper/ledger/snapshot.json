@@ -1,27 +1,25 @@
 {
- "snapshot_utc": "2026-11-26T07:02:56Z",
- "snapshot_local": "2026-11-26 02:02:56 Eastern Standard Time",
- "snapshot_t": 1795676576.3314016,
- "horizon_t": 1795676276.3314016,
- "horizon_utc": "2026-11-26 06:57:56",
+ "snapshot_utc": "2026-11-26T07:12:40Z",
+ "snapshot_local": "2026-11-26 02:12:40 Eastern Standard Time",
+ "snapshot_t": 1795677160.5133898,
+ "horizon_t": 1795676860.5133898,
+ "horizon_utc": "2026-11-26 07:07:40",
  "drive": {
   "result": {
-   "files": 53379,
-   "newest_read_utc": "2026-11-26 06:04:21",
-   "newer": 3,
+   "files": 53361,
+   "newest_read_utc": "2026-11-26 06:58:33",
+   "newer": 0,
    "newest_utc": "2026-11-26 06:58:33",
-   "newer_by_folder": {
-    "ReEntryAI_jepa_v5": 3
-   }
+   "newer_by_folder": {},
+   "newer_examples": []
   },
   "log": {
    "files": 50,
-   "newest_read_utc": "2026-11-26 03:45:49",
-   "newer": 1,
-   "newest_utc": "2026-11-26 07:02:28",
-   "newer_by_folder": {
-    "ReEntryAI_jepa_v5": 1
-   }
+   "newest_read_utc": "2026-11-26 07:12:00",
+   "newer": 0,
+   "newest_utc": "2026-11-26 07:12:00",
+   "newer_by_folder": {},
+   "newer_examples": []
   }
  },
  "gate": {
@@ -32,10 +30,10 @@
   "passed": true
  },
  "drive_check": {
-  "files_before": 106850,
-  "files_after": 106851,
-  "changed": 2,
-  "by_colab": 2,
+  "files_before": 106852,
+  "files_after": 106852,
+  "changed": 3,
+  "by_colab": 3,
   "unexpected": 0,
   "refused_writes": 0,
   "untouched": true
@@ -78,7 +76,7 @@
   }
  },
  "provisional": {
-  "snapshot_utc": "2026-11-26T07:02:56Z",
+  "snapshot_utc": "2026-11-26T07:12:40Z",
   "pinned_commit": "f41340e8c4d2bbee9f155e5d56e6412bc3a1d951",
   "pinned_from": "00_study/RUN_SUMMARY.txt (notebook ReEntryAI_JEPA_v5_needed.ipynb, git f41340e8c4)",
   "worker_ok": true,
@@ -93,10 +91,13 @@
   "mismatch": 1
  },
  "changes": {
-  "first": true,
-  "verdict_flips": 18
+  "changed": 3,
+  "status": 0,
+  "flips": 0,
+  "added": 0,
+  "removed": 0
  },
  "runs": 42,
- "code_head": "a6fa2da",
- "seconds": 233.8
+ "code_head": "fe70c0d + uncommitted changes to paper/*.py",
+ "seconds": 233.2
 }
