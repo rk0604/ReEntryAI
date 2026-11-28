@@ -1,4 +1,4 @@
-# v6 "objective-or-recipe": final plan of 2026-11-28, awaiting the user's approval
+# v6 "objective-or-recipe": final plan, approved by the user on 2026-11-28
 
 Status: **approved by the user on 2026-11-28** (C2 off; none of the four proposed extra tests). It is built in the
 session "v6 objective-or-recipe build". The Colab run starts only when the user launches it.
@@ -227,7 +227,7 @@ cheapest first:
     stagnation heating is about 0.5 MW/m² (50 W/cm²), below EFT-1's speed and well below the lunar design
     environments (hundreds of W/cm²). The paper should state the entry speed plainly.
 
-**Recommendation:** C0 and C1 always; C2 only if L4 time allows after parts A and B.
+**Recommendation:** C0 and C1 always; C2 only if L4 time allows after parts A and B. **Decided 2026-11-28: C2 is off.**
 
 ## 4d. Part D: how far the world model must predict (the "long-horizon" test). Draft of 2026-11-28
 
@@ -338,7 +338,7 @@ Earlier drafts of sections 5–7 (phase table, costs, decisions) are replaced by
   - `jepa/study_v6.py`: config, layout and job builders; imports v5's runner and `runguard_v5` unchanged
   - `jepa/staging_v6.py`: stage-2 training on a frozen world model (part A)
   - `jepa/horizon_v6.py`: the hybrid learned-then-physics rollout (part D)
-  - `jepa/mppi_heat_v6.py`: the heat-penalty cost for C2, wrapping MPPI without editing `mppi.py`
+  - not built, since C2 is off: `jepa/mppi_heat_v6.py` (the C2 heat-penalty cost)
   - `jepa/smoke_v6.py`: the local smoke tests
   - `jepa/heat_true_air.py` gains `ReEntryAI_jepa_v6` as a source, so C1 covers v6 flights too
 - **Branch:** `space-jepa6`, cut from `space-jepa5-needed`. Pushed only after every smoke test passes, never
@@ -400,7 +400,7 @@ goes on to the next phase.
 | 6 | **g-limit sweep, secondary:** `gru_direct`, `mlp_direct`, `gru_pi`, `r0_staged` at 8 g and 3.5 g | all records present | missing records: failure record |
 | 7 | **Horizon sweep, secondary:** `gru_direct`, `r0_staged` at L = 6, 24, 48 | as phase 5 | as phase 5 |
 | 8 | **Open loop:** footprint error at the part-D lead times for R0 and `r0_staged` (the E3 models' come from the needed notebook's stage 9) | a finite CSV per model and seed | a non-finite error: invalid |
-| 9 | **C2, heat-aware planner** (only if `RUN_C2 = True`): R0, `r0_nojepa`, `mppi_filtered` on A256 at 4.5 g | the heat limit (the median peak heat rate of `mppi_filtered`'s 4.5 g A256 flights, under the true air, from C1) is written to the frozen config before any C2 flight; **the limit binds:** 20–80% of `mppi_filtered`'s C2 flights touch it | the limit never or always binds: invalid |
+| 9 | **C2, heat-aware planner: off (decided 2026-11-28), not built.** As designed: R0, `r0_nojepa`, `mppi_filtered` on A256 at 4.5 g | the heat limit (the median peak heat rate of `mppi_filtered`'s 4.5 g A256 flights, under the true air, from C1) is written to the frozen config before any C2 flight; **the limit binds:** 20–80% of `mppi_filtered`'s C2 flights touch it | the limit never or always binds: invalid |
 | end | **Release** | `RUN_SUMMARY.txt` lists every phase as done, invalid or failed; `release_runtime("all GPU phases finished")` | n/a |
 
 **In the local analysis notebook (no GPU):**
@@ -456,7 +456,7 @@ user's Colab, measured 2026-11-28).
 4. **Decided 2026-11-28:** part D (the horizon test) is in, with the hybrid design of section 4d.
 5. **Done 2026-11-28:** C1 (true-air heating, 10,240 flights). JEPA and no-JEPA models differ by under 0.5% in heat
    load and under 3% in peak heat rate.
-6. **Decided 2026-11-28: C2 is off.** `RUN_C2 = False`, and phase 9 is built but skipped. The unit budget stays
+6. **Decided 2026-11-28: C2 is off.** Phase 9 and `jepa/mppi_heat_v6.py` are not built, and the notebook has no `RUN_C2` switch. The unit budget stays
    the user's setting (`MAX_SESSION_UNITS = None`).
 7. **Decided 2026-11-28: none of the four proposals are in v6** (navigation noise, the AS1 dose-response,
    no-JEPA models on ORB-1, the TOST equivalence test).
