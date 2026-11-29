@@ -130,7 +130,8 @@ def _load(q: np.ndarray, t: np.ndarray) -> float:
 
 KEEP = ("flight_id", "controller", "arm", "suite", "stage", "seed", "train_seed", "case", "atmosphere", "outcome",
         "miss_km", "success_5km", "peak_g", "peak_qdot_MWm2", "heat_load_MJm2", "dom_density_scale",
-        "dom_density_profile_id", "dom_aero_schedule_id", "dom_lift_scale")
+        "dom_density_profile_id", "dom_aero_schedule_id", "dom_lift_scale",
+        "load", "g_limit", "v6_horizon_L")             # v6 (plan_v6 5): the g-limit sweep and the horizon levels
 
 
 def flight_heating(rec: dict, tel) -> dict:
@@ -164,10 +165,12 @@ def index_flights(drive: Path, select: Dict[str, Dict[str, Sequence[str]]], limi
                   log: Callable = print) -> List[Tuple[str, str, Path, Path]]:
     """(study, suite, json, npz) for every selected flight.
 
-    select: {study: {suite: [arm folder, ...]}} with study "v5" (ReEntryAI_jepa_v5/04_flights/results/<suite>/<arm>)
-    or "v4" (ReEntryAI_jepa_v4/04_flights/results/<arm>, all of it A256). A missing folder is reported and skipped,
-    so arms that have not flown yet (mlp_direct, gru_pi) can stay in the list."""
+    select: {study: {suite: [arm folder, ...]}} with study "v5" (ReEntryAI_jepa_v5/04_flights/results/<suite>/<arm>),
+    "v6" (ReEntryAI_jepa_v6/04_flights/results/<suite>/<arm>, the same layout; an arm folder may name a sub-folder,
+    e.g. "R0/8g" for one g limit of the sweep) or "v4" (ReEntryAI_jepa_v4/04_flights/results/<arm>, all of it A256).
+    A missing folder is reported and skipped, so arms that have not flown yet can stay in the list."""
     roots = {"v5": Path(drive) / "ReEntryAI_jepa_v5" / "04_flights",
+             "v6": Path(drive) / "ReEntryAI_jepa_v6" / "04_flights",
              "v4": Path(drive) / "ReEntryAI_jepa_v4" / "04_flights"}
     out = []
     for study, suites in select.items():
