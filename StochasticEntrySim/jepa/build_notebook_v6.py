@@ -28,7 +28,7 @@ from build_notebooks_v3 import AUTO_DISCONNECT_CODE, DONE, DONE_MD  # noqa: E402
 
 NAME = "ReEntryAI_JEPA_v6_objective_or_recipe.ipynb"
 BRANCH = "space-jepa6"
-PINNED_COMMIT = "bdde38df15b7e8f12c91c60e005d6f6282680983"   # set to space-jepa6's code commit before the notebook is committed
+PINNED_COMMIT = "1b71a56eafab0a810e2bed8ebf010c28bf715604"   # set to space-jepa6's code commit before the notebook is committed
 BADGE = ("[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)]"
          f"(https://colab.research.google.com/github/rk0604/ReEntryAI/blob/{BRANCH}/StochasticEntrySim/{NAME})")
 
