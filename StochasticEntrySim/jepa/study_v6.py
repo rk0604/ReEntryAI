@@ -94,7 +94,7 @@ class StudyConfigV6:
     gate_n: int = 8                                      # flights per gate and arm (G1-G3)
     gate_n_boot: int = 10_000                            # E0 tolerance (v4's E0b): bootstrap of the paired log miss
     e0b_agree_min: float = 0.98                          # E0b: share of flights with the same outcome
-    noblind_tol_pp: float = 1.0                          # phase 5/7: no-cross share <= full horizon's + 1 pp
+    noblind_tol_pp: float = 1.0                          # phase 5/7: no-cross share <= max(full, L = 0) + 1 pp
     open_loop_arms: Tuple[str, ...] = ("R0", STAGED, "r0_nojepa", "gru_direct")
     open_loop_lead_s: Tuple[int, ...] = (30, 120, 240)   # part D's levels as lead times, plus "full" and stage 9's
     staged_hours_per_seed: float = 1.0                   # the session budget's estimate (MAX_SESSION_UNITS only)
@@ -921,7 +921,11 @@ def gate_g2(R: Run, log=print) -> dict:
         f"(same batch) bit for bit; b: re-flown mppi_filtered vs stored {sum(r['identical'] for r in rows_b)}/"
         f"{len(rows_b)} identical, E0b agree {rule_b['agree']:.2f}, d_log_miss CI [{rule_b['ci'][0]:.3g}, "
         f"{rule_b['ci'][1]:.3g}] -> {'pass' if ok else 'FAIL'}")
+    hr = [r["result"] for r in hyb]
+    n_rows = sum(int(r.get("v6_nocross_rows", 0)) for r in hr)
+    n_nc = sum(int(r.get("v6_nocross_samples", 0)) for r in hr)
     doc = {"pass": ok, "n": len(rows_a), "a_bit_identical": ok_a, "b_stored": rule_b,
+           "l0_nocross_share": n_nc / n_rows if n_rows else float("nan"), "l0_nocross_rows": n_rows,
            "rule": "a: hybrid L=0 == mppi_filtered bit for bit, same batch; b: re-flown mppi_filtered vs stored under "
                    f"v5's E0 rule (bit-identical, else same outcome >= {R.cfg.e0b_agree_min:g} and paired d_log_miss "
                    "95% CI covering 0)"}
@@ -1072,14 +1076,16 @@ def phase_gsweep(R: Run, arms: Sequence[str], log=print, check_acts: bool = Fals
             "note": f"the limit does not act on mppi_filtered (mean peak g {crit['mppi_filtered mean peak g by limit']})"}
 
 
-def noblind_ref_flights(R: Run, arm: str, log=print) -> float:
-    """The full-horizon no-cross share of a secondary arm: cfg.gate_n hybrid flights at L = full on the gate
-    conditions (01_checks/noblind_ref_<arm>.json), as G3 measures it for R0 and r0_nojepa."""
-    p = R.L.checks / f"noblind_ref_{arm}.json"
+def noblind_ref_flights(R: Run, arm: str, log=print, L_steps: Optional[int] = None) -> float:
+    """The no-cross share of cfg.gate_n hybrid flights on the gate conditions at L = full (a secondary arm's
+    full-horizon reference, 01_checks/noblind_ref_<arm>.json, as G3 measures it for R0 and r0_nojepa) or at L = 0
+    (physics only; G2 measures it, this is the fallback for a G2.json written without it)."""
+    K = R.cfg5.horizon() if L_steps is None else int(L_steps)
+    p = R.L.checks / (f"noblind_ref_{arm}.json" if L_steps is None else f"noblind_ref_{arm}_L{K}.json")
     if p.exists():
         return float(json.loads(p.read_text())["nocross_share"])
-    K = R.cfg5.horizon()
-    jobs = [horizon_job(R, c, arm, K, s, controller=f"ref_{arm}", stage=STAGE_GATES) for s, c in gate_conditions(R)]
+    jobs = [horizon_job(R, c, arm, K, s, controller=f"ref_{arm}_L{K}", stage=STAGE_GATES)
+            for s, c in gate_conditions(R)]
     fl = _fly_inproc(R, jobs, _hybrid_adapter(R), _hybrid_post)
     rs = [r["result"] for r in fl]
     n = sum(int(r.get("v6_nocross_rows", 0)) for r in rs)
@@ -1089,15 +1095,27 @@ def noblind_ref_flights(R: Run, arm: str, log=print) -> float:
         R.L.write_json(R.L.checks / "noblind_ref_flights" / f"{r['result']['flight_id']}.json", r["result"])
     R.L.write_json(p, {"arm": arm, "L": K, "nocross_share": share, "rows": n, "flights": len(rs),
                        "git_commit": S5._GIT.get()})
-    log(f"[no-blind reference] {arm}: no-cross share {share:.4%} at L = full ({len(rs)} flights)")
+    log(f"[no-blind reference] {arm}: no-cross share {share:.4%} at L = {'full' if L_steps is None else K} "
+        f"({len(rs)} flights)")
     return share
 
 
+def l0_nocross_ref(R: Run, log=print) -> float:
+    """The no-cross share at L = 0 (physics only, = mppi_filtered): G2's hybrid flights, else 8 reference flights."""
+    v = (_gate_have(R, "G2") or {}).get("l0_nocross_share")
+    if v is not None and np.isfinite(v):
+        return float(v)
+    return noblind_ref_flights(R, "R0", log, L_steps=0)
+
+
 def phase_horizon(R: Run, arms: Sequence[str], log=print) -> dict:
-    """Phases 5 and 7: every arm at every level; a level whose no-cross share exceeds the arm's full-horizon share
-    by more than noblind_tol_pp percentage points is invalid."""
+    """Phases 5 and 7: every arm at every level. No blind planning: a level is invalid when its no-cross share exceeds
+    the larger of its two endpoints, the arm's full-horizon share (learned only) and the L = 0 share (physics only),
+    by more than noblind_tol_pp percentage points. (User's decision, 2026-11-29: the physics tail alone leaves some
+    samples uncrossed, 1.37% at L = 0 in smoke, so the full-horizon share alone would invalidate levels that are not
+    blind.)"""
     g3 = _gate_have(R, "G3") or {}
-    refs = {}
+    refs, l0 = {}, l0_nocross_ref(R, log)
     for a in arms:
         refs[a] = (g3.get("noblind_ref") or {}).get(a)
         if refs[a] is None:
@@ -1112,18 +1130,20 @@ def phase_horizon(R: Run, arms: Sequence[str], log=print) -> dict:
     rc = records_check(R, all_jobs, f"horizon {'+'.join(arms)}", log)
     if rc["status"] != "pass":
         return rc
-    crit, invalid = {"records": rc["records"], "noblind_ref": refs}, {}
+    crit, invalid = {"records": rc["records"], "noblind_ref": refs, "noblind_ref_L0": l0,
+                     "noblind_rule": f"share <= max(full horizon, L = 0) + {R.cfg.noblind_tol_pp:g} pp"}, {}
     for (a, Ls), js in by.items():
         rs = results(R.L, js)
         n = sum(int(r.get("v6_nocross_rows", 0)) for r in rs)
         k = sum(int(r.get("v6_nocross_samples", 0)) for r in rs)
         share = k / n if n else float("nan")
-        lim = float(refs[a]) + R.cfg.noblind_tol_pp / 100.0
+        ref = max(float(refs[a]), float(l0))
+        lim = ref + R.cfg.noblind_tol_pp / 100.0
         crit[f"{a}@L{Ls} nocross share"] = share
         crit[f"{a}@L{Ls} plan_ms_mean"] = float(np.nanmean([r.get("plan_ms_mean", np.nan) for r in rs]))
         if not (share <= lim):
-            invalid[f"{a}@L{Ls}"] = f"no-cross share {share:.4%} > {lim:.4%} (full horizon {float(refs[a]):.4%} + " \
-                                    f"{R.cfg.noblind_tol_pp:g} pp)"
+            invalid[f"{a}@L{Ls}"] = (f"no-cross share {share:.4%} > {lim:.4%} (max of full horizon "
+                                     f"{float(refs[a]):.4%} and L = 0 {float(l0):.4%}, + {R.cfg.noblind_tol_pp:g} pp)")
     crit["invalid_levels"] = invalid
     if invalid:
         return {"status": "invalid", "criteria": crit, "note": "invalid: " + "; ".join(invalid)}

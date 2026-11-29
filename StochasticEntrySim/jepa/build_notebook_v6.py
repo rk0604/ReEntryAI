@@ -253,7 +253,8 @@ Before any study flight, on 8 flights each (spread over seeds, cases and atmosph
 hybrid at L = 0 equals `mppi_filtered` bit for bit when both fly in the same batch, and the re-flown `mppi_filtered`
 flights match its stored ones under the E0 rule (a re-flight in another batch can differ in the last float32 bit, and
 v5's batches are not recorded); **G3** the hybrid at L = full equals the stored
-R0 and `r0_nojepa` flights (E0 rule; it also measures each arm's full-horizon no-cross share, phase 5's reference);
+R0 and `r0_nojepa` flights (E0 rule; it also measures each arm's full-horizon no-cross share, one of phase 5's
+two references; G2 measures the other, at L = 0);
 **G4** at the hand-off the physics tail starts exactly at the learned model's predicted state and bank; **G5** an
 8 g or 3.5 g job differs from the 4.5 g job only in `g_limit` (`amax_g` for FNPEG). `01_checks/G<k>.json`, `.csv`,
 `.done`. **Any gate failing is a stop rule.**
@@ -285,8 +286,9 @@ lower at 3.5 g than at 4.5 g, else the phase is **invalid** (design failure) and
 
 R0 and `r0_nojepa` with the hybrid rollout at L = 6, 24 and 48 learned steps (then `mppi_filtered`'s physics to the
 drogue crossing), A256 at 4.5 g. Each record carries its no-cross count. **No blind planning:** a level whose share
-of samples taking the no-cross penalty exceeds the full-horizon share (G3) by more than 1 percentage point is
-**invalid**.
+of samples taking the no-cross penalty exceeds the larger of its two endpoints, the full-horizon share (learned only,
+G3) and the L = 0 share (physics only, G2), by more than 1 percentage point is **invalid**. (The physics tail alone
+leaves some samples uncrossed, so the full-horizon share alone would invalidate levels that are not blind.)
 """,
         "6": """
 ## 8. Phase 6: g-limit sweep, secondary arms
