@@ -47,7 +47,7 @@ def main(argv=None) -> int:
     ap.add_argument("text", nargs="?", help="an ID, or text the IDs contain")
     ap.add_argument("--label", help="text the labels contain")
     ap.add_argument("--re", dest="rx", help="a regular expression on the IDs")
-    ap.add_argument("--status", choices=("official", "provisional", "pending"))
+    ap.add_argument("--status", choices=("final", "official", "provisional", "pending"))
     ap.add_argument("-n", type=int, default=20, help="most rows to print (default 20)")
     a = ap.parse_args(argv)
     if not NUMBERS.exists():

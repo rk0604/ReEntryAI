@@ -12,6 +12,8 @@ Run from StochasticEntrySim/:
                                                 (refused on main and the study and other sessions' branches; never
                                                 pushes)
     python -m paper.refresh --skip-provisional  reuse paper/ledger/provisional/v5 instead of re-running v5's analysis
+    python -m paper.refresh --commit --label "snapshot 6 (v5 final)"
+                                                name the snapshot (snapshot.json and the commit's subject)
 
 A full refresh, in order:
   0. installs the Drive write guard (paper/ledger_guard.py) before anything reads Drive: from then on any write under
@@ -145,7 +147,8 @@ def branch() -> str:
     return git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
 
 
-def refresh(drive: Path, skip_provisional: bool = False, force: bool = False, commit: bool = False) -> int:
+def refresh(drive: Path, skip_provisional: bool = False, force: bool = False, commit: bool = False,
+            label: str = "") -> int:
     t_all = time.time()
     GU.install(drive)                                         # 0. before anything reads Drive
     from paper import ledger as LED                           # imported after the guard
@@ -159,7 +162,11 @@ def refresh(drive: Path, skip_provisional: bool = False, force: bool = False, co
         f"{time.time() - t:.0f} s, {len(before.attrs['errors'])} listing errors")
     snap = IO.Snapshot()
     horizon = snap.t0 - IO.SETTLE_S
-    old_numbers = pd.read_csv(NUM.OUT, low_memory=False) if NUM.OUT.exists() else DOCS.git_csv_head(DOCS.REL_NUMBERS)
+    # the previous snapshot is the last committed registry (an uncommitted trial refresh does not count), else the
+    # working copy
+    old_numbers = DOCS.git_csv_head(DOCS.REL_NUMBERS)
+    if old_numbers is None and NUM.OUT.exists():
+        old_numbers = pd.read_csv(NUM.OUT, low_memory=False)
     old_entries = DOCS.git_csv_head(DOCS.REL_ENTRIES)
     res = LED.run(drive, snap=snap)                           # 2.
     scans, inv = res["scans"], res["inv"]
@@ -198,12 +205,15 @@ def refresh(drive: Path, skip_provisional: bool = False, force: bool = False, co
         f"refresh ({s['by_colab']} by the running Colab session, {s['unexpected']} unexpected); "
         f"{s['refused_writes']} writes refused in this process")
     cur = info["currency"]
-    out = {"snapshot_utc": snap.utc, "snapshot_local": snap.local, "snapshot_t": snap.t0, "horizon_t": horizon,
+    out = {"label": label, "snapshot_utc": snap.utc, "snapshot_local": snap.local, "snapshot_t": snap.t0,
+           "horizon_t": horizon,
            "horizon_utc": IO_utc(horizon), "drive": st_now, "gate": gate,
            "drive_check": {k: s[k] for k in ("files_before", "files_after", "changed", "by_colab", "unexpected",
                                              "refused_writes")} | {"untouched": untouched},
            "numbers": {"total": int(len(numbers)), **numbers.status.value_counts().to_dict()},
-           "tex_macros": n_tex, "currency": cur,
+           "tex_macros": n_tex, "currency": cur, "v5_status": info.get("v5_status"), "v5_done": info.get("v5_done"),
+           "v5_repro": info.get("v5_repro"), "v5_open_loop_check": info.get("v5_open_loop_check"),
+           "v5_compute_check": info.get("v5_compute_check"), "v5_report_answer": info.get("v5_report_answer"),
            "provisional": {k: meta.get(k) for k in ("snapshot_utc", "pinned_commit", "pinned_from")}
            | {"worker_ok": (meta.get("worker") or {}).get("ok"),
               "worker_error": (meta.get("worker") or {}).get("error"),
@@ -229,14 +239,31 @@ def report(out: dict) -> str:
     g, d, n = out["gate"], out["drive_check"], out["numbers"]
     cur = out["currency"]
     return (f"snapshot {out['snapshot_local']}: {n['total']:,} numbers ("
-            + ", ".join(f"{k} {n[k]:,}" for k in ("official", "provisional", "pending") if k in n) + "); "
+            + ", ".join(f"{k} {n[k]:,}" for k in ("final", "official", "provisional", "pending") if k in n) + "); "
             f"gate {g['targets_reproduced']} of {g['targets']} headline numbers, {g['cells_equal']:,} of "
             f"{g['cells']:,} cells ({'passed' if g['passed'] else 'FAILED'}); Drive "
             + ("untouched" if d["untouched"] else "CHANGED UNEXPECTEDLY") + f" ({d['changed']} files changed by the "
             f"running Colab session, {d['unexpected']} unexpected, {d['refused_writes']} writes refused); v5 tables "
-            + ("current (official)" if cur["v5"]["current"] else "not current (v5 numbers provisional)")
+            + ({"final": "current and the study finished (final)", "official": "current (official)"}.get(
+                str(out.get("v5_status")), "not current (v5 numbers provisional)"))
+            + v5_checks(out)
             + f"; reconciliation " + ", ".join(f"{k} {v}" for k, v in out["reconciliation"].items())
             + f"; {out['seconds'] / 60:.1f} min")
+
+
+def v5_checks(out: dict) -> str:
+    """The v5 cross-checks of this refresh, one clause each (empty when they did not run)."""
+    s = []
+    r, o, c = out.get("v5_repro") or {}, out.get("v5_open_loop_check") or {}, out.get("v5_compute_check") or {}
+    if r.get("compared_with"):
+        s.append(f"the ledger's run ({r['compared_with']}) gives the same value and interval for {r['same']:,} rows, "
+                 f"{r['n_differ']} differ, {r['missing']} not in its tables")
+    if o.get("files"):
+        s.append(f"T06b from the {o['files']} footprint files: {o['same']:,} cells the same, {o['n_differ']} differ, "
+                 f"{o['missing']} missing")
+    if c.get("rows"):
+        s.append(f"T09 against compute_per_decision.csv: {c['same']} the same, {c['n_differ']} differ")
+    return "".join(f"; {x}" for x in s)
 
 
 def commit_snapshot(out: dict) -> int:
@@ -252,9 +279,10 @@ def commit_snapshot(out: dict) -> int:
         log("[refresh] nothing to commit (the snapshot equals the last one)")
         return 0
     n, g = out["numbers"], out["gate"]
-    msg = (f"paper: ledger snapshot {out['snapshot_local']}\n\n"
+    msg = (f"paper: ledger snapshot {out['snapshot_local']}" + (f" ({out['label']})" if out.get("label") else "")
+           + "\n\n"
            f"python -m paper.refresh --commit. {n['total']:,} numbers: "
-           + ", ".join(f"{k} {n[k]:,}" for k in ("official", "provisional", "pending") if k in n) + ". "
+           + ", ".join(f"{k} {n[k]:,}" for k in ("final", "official", "provisional", "pending") if k in n) + ". "
            f"Reproduction gate {g['targets_reproduced']} of {g['targets']}, {g['cells_equal']:,} of {g['cells']:,} "
            f"cells. Drive untouched: {out['drive_check']['changed']} files changed during the refresh, all by the "
            f"running Colab session; {out['drive_check']['refused_writes']} writes refused. Provisional v5 analysis "
@@ -276,6 +304,7 @@ def main(argv=None) -> int:
     ap.add_argument("--commit", action="store_true", help="commit the snapshot on the current branch (never pushes)")
     ap.add_argument("--skip-provisional", action="store_true", help="reuse paper/ledger/provisional/v5")
     ap.add_argument("--force", action="store_true", help="recompute the provisional analysis' bootstrap caches")
+    ap.add_argument("--label", default="", help='a name for the snapshot, e.g. "snapshot 6 (v5 final)"')
     a = ap.parse_args(argv)
     drive = IO.find_drive(a.drive)
     if drive is None:
@@ -284,7 +313,7 @@ def main(argv=None) -> int:
     if a.check:
         GU.install(drive)
         return check(drive)
-    return refresh(drive, skip_provisional=a.skip_provisional, force=a.force, commit=a.commit)
+    return refresh(drive, skip_provisional=a.skip_provisional, force=a.force, commit=a.commit, label=a.label)
 
 
 if __name__ == "__main__":

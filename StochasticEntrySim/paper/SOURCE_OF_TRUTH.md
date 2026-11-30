@@ -32,6 +32,18 @@ Follow these for every answer:
 
 ## Statuses
 
+- **final** (v5 only, from snapshot 6): an official number (below) from the finished study, whose flights are all
+  flown. v5 is finished when `00_study/status.json` has every flight and training done (`flights_done` equals
+  `flights_total`, `trainings_done` equals `trainings_total`, and every stage is done) and Drive's analysis saw every
+  flight on Drive. A row whose own table reports fewer flights than its design stays **provisional**, with the count in
+  its note: `n_pairs` below `n_expected`, `complete` False, or "N of M cases flown" (the ORB-1 requirement criteria
+  `v5.Q1-*`, 1,000 of 3,000 cases). Ledger computations stay provisional (`x.*` from the study's functions, the log
+  parses), except exact arithmetic on two final numbers (`x.A256.feasible.*`), which takes their status. A final number
+  will not change. Three cross-checks run on each refresh, and the refresh report gives their counts:
+  - the same analysis code, run by the ledger on the same flights, gives the same table rows (a differing row says so
+    in its note);
+  - T06b is rebuilt from the `03_open_loop` footprint files;
+  - T09 is compared with `01_checks/compute_per_decision.csv`.
 - **official**: a study's own output on Drive, read as written. This covers two cases:
   - a `05_analysis/tables` cell whose analysis saw today's flights. For v5, Drive's `05_analysis/inputs.json`
     flight count must equal what the same code reads today, and no flight result may be newer than that analysis. For
@@ -49,8 +61,8 @@ Follow these for every answer:
 - **pending**: the flights, models or folder it needs are not on Drive yet. Its value is empty or a state
   (`not run`, `train`); `\ledger{}` prints **[pending]**.
 
-Each provisional v5 row's `note` says whether Drive's last official table (2026-11-18) had the same value, a
-different one (and which), or did not have the cell.
+While v5's Drive tables were older than its flights (snapshots 1-5), each provisional v5 row's `note` said whether
+Drive's last official table (2026-11-18) had the same value, a different one (and which), or did not have the cell.
 
 ## ID families
 
@@ -64,9 +76,12 @@ different one (and which), or did not have the cell.
 | `v5.T13.<id>`, `v5.T14.<id>[.a/.b/.t/.per.<atm>]` | `v5.T14.A3`, `v5.T14.A3.a` | DS1 and AS1 shift estimates |
 | `v5.T16.<suite>.<arm>.<metric>[.R0/.arm]` | `v5.T16.AS1.r0_nojepa.log_miss` | E3 arms on AS1/DS1, R0 − arm |
 | `v5.T10b.<arm>.seed<k>.state` | `v5.T10b.mlp_direct.seed0.state` | E3 training states and divergence steps |
-| `v5.T15.<outcome>` | `v5.T15.jepa_needed` | the "Is JEPA needed?" decision table |
-| `v5.train.<arm>.<...>` | `v5.train.r0_nojepa.seed0.val_open_loop_T96`, `v5.train.r0_nojepa.lr_chosen` | E3 training records (official), and log parses (`active_h`, `last_val`; provisional) |
+| `v5.T15.<outcome>`, `v5.T15.<criterion>`, `v5.T15.answer` | `v5.T15.jepa_needed`, `v5.T15.answer` | the "Is JEPA needed?" decision table, each row as written (value = status, label = conclusion, quantity = question, note = evidence); `answer` is the one-line answer by the study's own rule (`analyze_v5.needed_answer`), checked against the report's "Answer so far" |
+| `v5.train.<arm>.<...>` | `v5.train.r0_nojepa.seed0.val_open_loop_T96`, `v5.train.r0_nojepa.lr_chosen`, `v5.train.mlp_direct.seed0.lr_x1.params` | E3 training records (final once v5 is finished; official before), a seed's retrain at the fallback rate (`.seed<k>.lr_x<m>.*`), R0's parameter count as each model.json records it (`.r0_params`), and log parses (`active_h`, `last_val`; provisional) |
+| `v5.train.lr_pilot_x10` | | the x10 learning-rate pilot: not run (the user's decision, 2026-11-30), reported as a limitation; the note cites the `lr_choice.json` files |
 | `v4.T10.<model>.ttg<s>`, `v5.T06b...`, `v3.T09...` | `v4.T10.R0.ttg300` | open-loop error, median km, mean of the seeds, test split; the interval is the seed range |
+| `v5.T06b.<model>.ttg<s>.p90`, `v5.T06b.<model>.seed<k>.<split>.ttg<s>[.p90/.n]` | `v5.T06b.gru_pi.seed0.test.ttg300` | v5's open-loop table cell by cell (each seed and split: median, p90, cases), checked against the footprint files |
+| `v5.T09.<arm>.<device>.<metric>` | `v5.T09.gru_direct.cuda.ms_median` | compute per guidance decision (ms, median and p99) and parameters, checked against `01_checks/compute_per_decision.csv` |
 | `rl5.<...>` | `rl5.gate.RP.liu_track` | the RL study (notebook 2, `ReEntryAI_rl_v5`) |
 | `cost.gpu.<hardware>.<...>`, `cost.rl.<hardware>.<...>` | `cost.rl.Tesla_T4.measured.bcppo_fnpeg_ppo.decisions_per_s` | the two cost probes (each JSON's fields, by path) |
 | `x.<...>` | `x.DS1.v2single-mppi_filtered.log_miss`, `x.ORB1b1.target0.v2single.median_miss_km` | ledger computations for numbers quoted in chat that no table reports (provisional) |
@@ -85,7 +100,7 @@ different one (and which), or did not have the cell.
    `code_commit`. Read the `label` for a difference's direction. The tables differ: J-each (T05/T06) is arm − R0, but
    T16 is R0 − arm.
 3. If it is provisional, say so and that it may change. Say why too: the official analysis has not run on the
-   current flights, or it is a ledger computation.
+   current flights, its flights are incomplete (the note gives the count), or it is a ledger computation.
 4. If it is pending, say what is missing: the arm, the flights or the folder.
 5. If the number is not in the registry, either add it and refresh, or compute it once and label it "ad hoc, not
    in ledger" with the computation. To add it:
@@ -123,7 +138,10 @@ From `StochasticEntrySim/`:
   so run it in the background. It produces the ledger, the registry, the five documents and `numbers.tex`. It exits non-zero if the gate fails, Drive changed unexpectedly, or the provisional
   analysis failed.
 - `python -m paper.refresh --commit`: the same, then a commit of the snapshot on the current branch. It never
-  pushes, and it refuses `main`, the study branches and other sessions' branches.
+  pushes, and it refuses `main`, the study branches and other sessions' branches. `--label "snapshot 6 (v5 final)"`
+  names the snapshot in `snapshot.json` and the commit subject.
+- Each refresh compares the registry with the last committed one and writes every difference (value, status,
+  verdict; numbers added and removed) to `paper/ledger/changes_vs_previous.csv`; `CHANGES.md` has the counts.
 
 A refresh never writes to Drive, and the code enforces this:
 

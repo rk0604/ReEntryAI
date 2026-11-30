@@ -89,7 +89,7 @@ def load_fonts() -> None:
 
 INK, MUTED, RULE = colors.HexColor("#1f2933"), colors.HexColor("#52606d"), colors.HexColor("#cbd2d9")
 ACCENT, SOFT = colors.HexColor("#1d4e89"), colors.HexColor("#eef3f9")
-STATUS_COLOR = {"official": "#0f766e", "provisional": "#c2410c", "pending": "#7c3aed"}
+STATUS_COLOR = {"final": "#15803d", "official": "#0f766e", "provisional": "#c2410c", "pending": "#7c3aed"}
 MODEL_FILL, MODEL_LINE = colors.HexColor("#e6eef8"), colors.HexColor("#2b5c9e")
 SIM_FILL, SIM_LINE = colors.HexColor("#eef1f4"), colors.HexColor("#52606d")
 PLAN_FILL, PLAN_LINE = colors.HexColor("#fbeee3"), colors.HexColor("#b4561d")
@@ -898,7 +898,7 @@ def number_sources(w: float, commit: str) -> List:
     items = sorted(REG.keys.items(), key=lambda kv: kv[1])
     ncol = 3
     per = math.ceil(len(items) / ncol)
-    letter_of = {"official": "o", "provisional": "p", "pending": "\u2013"}
+    letter_of = {"final": "f", "official": "o", "provisional": "p", "pending": "\u2013"}
     cells: List[List] = []
     for i in range(per):
         row: List = []
