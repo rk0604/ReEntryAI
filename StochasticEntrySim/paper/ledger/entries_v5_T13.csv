@@ -1,0 +1,5 @@
+id,a,b,n_pairs,n_expected,complete,a_%,b_%,diff_pp,ci_lo_pp,ci_hi_pp,p_boot,n_cases,per_atmosphere_pp,snapshot_utc
+D1,v2single,fnpeg,256,256,True,96.875,98.4375,-1.5625,-3.125,-0.390625,0.025,64,"{""gram_like"": -4.69, ""gram_like_lift"": -1.56, ""shear_dense_high"": 0.0, ""shear_dense_low"": 0.0}",2026-11-30T14:34:11Z
+D2,v2single,predguid,256,256,True,96.875,97.265625,-0.390625,-1.953125,1.171875,0.803,64,"{""gram_like"": -4.69, ""gram_like_lift"": 3.12, ""shear_dense_high"": 0.0, ""shear_dense_low"": 0.0}",2026-11-30T14:34:11Z
+D3,v2single,mppi_filtered,256,256,True,96.875,98.046875,-1.171875,-2.734375,0.0,0.0884,64,"{""gram_like"": -4.69, ""gram_like_lift"": -1.56, ""shear_dense_high"": 1.56, ""shear_dense_low"": 0.0}",2026-11-30T14:34:11Z
+D4,v2single,classical,256,256,True,96.875,42.96875,53.90625,43.359375,63.671875,0.0001,64,"{""gram_like"": 40.62, ""gram_like_lift"": 75.0, ""shear_dense_high"": 48.44, ""shear_dense_low"": 51.56}",2026-11-30T14:34:11Z

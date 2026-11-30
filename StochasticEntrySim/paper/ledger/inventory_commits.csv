@@ -1,29 +1,51 @@
 snapshot_utc,stage,suite,arm,commit,flights,is_frozen_commit,commit_info
-2026-11-26T14:11:40Z,A256,A256,fnpeg,abbb3fc,256,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
-2026-11-26T14:11:40Z,A256,A256,predguid,abbb3fc,256,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
-2026-11-26T14:11:40Z,AS1,AS1,classical,4c4b011,120,False,4c4b011 2026-11-18 Created using Colab
-2026-11-26T14:11:40Z,AS1,AS1,classical,abbb3fc,8,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
-2026-11-26T14:11:40Z,AS1,AS1,fnpeg,4c4b011,128,False,4c4b011 2026-11-18 Created using Colab
-2026-11-26T14:11:40Z,AS1,AS1,predguid,4c4b011,128,False,4c4b011 2026-11-18 Created using Colab
-2026-11-26T14:11:40Z,DS1,DS1,classical,abbb3fc,256,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
-2026-11-26T14:11:40Z,DS1,DS1,fnpeg,abbb3fc,256,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
-2026-11-26T14:11:40Z,DS1,DS1,predguid,abbb3fc,256,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
-2026-11-26T14:11:40Z,ORB1,ORB1,classical,abbb3fc,1000,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
-2026-11-26T14:11:40Z,ORB1,ORB1,fnpeg,abbb3fc,1000,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
-2026-11-26T14:11:40Z,ORB1,ORB1,predguid,abbb3fc,1000,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
-2026-11-26T14:11:40Z,explore,A256,fnpeg_180,4c4b011,256,False,4c4b011 2026-11-18 Created using Colab
-2026-11-26T14:11:40Z,explore,A256,fnpeg_norelief,4c4b011,256,False,4c4b011 2026-11-18 Created using Colab
-2026-11-26T14:11:40Z,explore,A256,fnpeg_oracle,4c4b011,256,False,4c4b011 2026-11-18 Created using Colab
-2026-11-26T14:11:40Z,explore,A256,predguid_180,4c4b011,256,False,4c4b011 2026-11-18 Created using Colab
-2026-11-26T14:11:40Z,legacy,A256,rl_legacy_bc_orion_entry_v1,eb0ad95,224,False,"eb0ad95 2026-11-16 v5: every RL run trains on Kaggle, one platform and one GPU type for all of them"
-2026-11-26T14:11:40Z,legacy,A256,rl_legacy_bc_orion_entry_v1,f4503a7,32,True,f4503a7 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
-2026-11-26T14:11:40Z,legacy,A256,rl_legacy_ppo_ft_from_bc_v1_final,eb0ad95,256,False,"eb0ad95 2026-11-16 v5: every RL run trains on Kaggle, one platform and one GPU type for all of them"
-2026-11-26T14:11:40Z,legacy,A256,rl_legacy_ppo_orion_entry_final,f4503a7,256,True,f4503a7 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
-2026-11-26T14:11:40Z,legacy,A256,rl_legacy_ppo_orion_entry_v3_final,f4503a7,256,True,f4503a7 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
-2026-11-26T14:11:40Z,legacy,A256,rl_legacy_ppo_orion_entry_v4_diag_final,f4503a7,256,True,f4503a7 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
-2026-11-26T14:11:40Z,legacy,HELD256,rl_legacy_bc_orion_entry_v1,f4503a7,256,True,f4503a7 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
-2026-11-26T14:11:40Z,legacy,HELD256,rl_legacy_ppo_ft_from_bc_v1_final,eb0ad95,256,False,"eb0ad95 2026-11-16 v5: every RL run trains on Kaggle, one platform and one GPU type for all of them"
-2026-11-26T14:11:40Z,legacy,HELD256,rl_legacy_ppo_orion_entry_final,f4503a7,256,True,f4503a7 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
-2026-11-26T14:11:40Z,legacy,HELD256,rl_legacy_ppo_orion_entry_v3_final,f4503a7,256,True,f4503a7 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
-2026-11-26T14:11:40Z,legacy,HELD256,rl_legacy_ppo_orion_entry_v4_diag_final,f4503a7,256,True,f4503a7 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
-2026-11-26T14:11:40Z,tuning,DEV48,classical,20daea2,48,False,20daea2 2026-11-17 v5: gate V4 amended to 10 of 12 (PredGuid's misses are rounding-sensitive); frozen-config amendments
+2026-11-30T14:34:11Z,A256,A256,fnpeg,abbb3fc,256,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
+2026-11-30T14:34:11Z,A256,A256,mppi_filtered,f41340e,1280,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,A256,A256,predguid,abbb3fc,256,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
+2026-11-30T14:34:11Z,A256,A256,v2single,f41340e,1280,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,AS1,AS1,classical,4c4b011,120,False,4c4b011 2026-11-18 Created using Colab
+2026-11-30T14:34:11Z,AS1,AS1,classical,abbb3fc,8,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
+2026-11-30T14:34:11Z,AS1,AS1,fnpeg,4c4b011,128,False,4c4b011 2026-11-18 Created using Colab
+2026-11-30T14:34:11Z,AS1,AS1,mppi_filtered,f41340e,128,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,AS1,AS1,predguid,4c4b011,128,False,4c4b011 2026-11-18 Created using Colab
+2026-11-30T14:34:11Z,AS1,AS1,v2single,f41340e,128,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,DS1,DS1,classical,abbb3fc,256,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
+2026-11-30T14:34:11Z,DS1,DS1,fnpeg,abbb3fc,256,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
+2026-11-30T14:34:11Z,DS1,DS1,mppi_filtered,f41340e,256,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,DS1,DS1,predguid,abbb3fc,256,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
+2026-11-30T14:34:11Z,DS1,DS1,v2single,f41340e,256,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,E3,A256,gru_direct,f41340e,1280,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,E3,A256,gru_pi,f41340e,1280,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,E3,A256,mlp_direct,f41340e,1280,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,E3,A256,r0_nojepa,f41340e,1280,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,E3_robust,AS1,R0,f41340e,128,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,E3_robust,AS1,gru_direct,f41340e,128,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,E3_robust,AS1,gru_pi,f41340e,128,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,E3_robust,AS1,mlp_direct,f41340e,128,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,E3_robust,AS1,r0_nojepa,f41340e,128,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,E3_robust,DS1,R0,f41340e,256,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,E3_robust,DS1,gru_direct,f41340e,256,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,E3_robust,DS1,gru_pi,f41340e,256,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,E3_robust,DS1,mlp_direct,f41340e,256,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,E3_robust,DS1,r0_nojepa,f41340e,256,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,ORB1,ORB1,classical,abbb3fc,1000,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
+2026-11-30T14:34:11Z,ORB1,ORB1,fnpeg,abbb3fc,1000,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
+2026-11-30T14:34:11Z,ORB1,ORB1,mppi_filtered,f41340e,1000,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,ORB1,ORB1,predguid,abbb3fc,1000,False,abbb3fc 2026-11-17 v5: GPU cost measurement notebook (ReEntryAI_JEPA_v5_gpu_cost.ipynb)
+2026-11-30T14:34:11Z,ORB1,ORB1,v2single,f41340e,1000,False,"f41340e 2026-11-21 v5 notebook 1: E3 training projection from measured pilot times, on Drive as soon as pilots finish"
+2026-11-30T14:34:11Z,explore,A256,fnpeg_180,4c4b011,256,False,4c4b011 2026-11-18 Created using Colab
+2026-11-30T14:34:11Z,explore,A256,fnpeg_norelief,4c4b011,256,False,4c4b011 2026-11-18 Created using Colab
+2026-11-30T14:34:11Z,explore,A256,fnpeg_oracle,4c4b011,256,False,4c4b011 2026-11-18 Created using Colab
+2026-11-30T14:34:11Z,explore,A256,predguid_180,4c4b011,256,False,4c4b011 2026-11-18 Created using Colab
+2026-11-30T14:34:11Z,legacy,A256,rl_legacy_bc_orion_entry_v1,eb0ad95,224,False,"eb0ad95 2026-11-16 v5: every RL run trains on Kaggle, one platform and one GPU type for all of them"
+2026-11-30T14:34:11Z,legacy,A256,rl_legacy_bc_orion_entry_v1,f4503a7,32,True,f4503a7 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
+2026-11-30T14:34:11Z,legacy,A256,rl_legacy_ppo_ft_from_bc_v1_final,eb0ad95,256,False,"eb0ad95 2026-11-16 v5: every RL run trains on Kaggle, one platform and one GPU type for all of them"
+2026-11-30T14:34:11Z,legacy,A256,rl_legacy_ppo_orion_entry_final,f4503a7,256,True,f4503a7 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
+2026-11-30T14:34:11Z,legacy,A256,rl_legacy_ppo_orion_entry_v3_final,f4503a7,256,True,f4503a7 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
+2026-11-30T14:34:11Z,legacy,A256,rl_legacy_ppo_orion_entry_v4_diag_final,f4503a7,256,True,f4503a7 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
+2026-11-30T14:34:11Z,legacy,HELD256,rl_legacy_bc_orion_entry_v1,f4503a7,256,True,f4503a7 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
+2026-11-30T14:34:11Z,legacy,HELD256,rl_legacy_ppo_ft_from_bc_v1_final,eb0ad95,256,False,"eb0ad95 2026-11-16 v5: every RL run trains on Kaggle, one platform and one GPU type for all of them"
+2026-11-30T14:34:11Z,legacy,HELD256,rl_legacy_ppo_orion_entry_final,f4503a7,256,True,f4503a7 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
+2026-11-30T14:34:11Z,legacy,HELD256,rl_legacy_ppo_orion_entry_v3_final,f4503a7,256,True,f4503a7 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
+2026-11-30T14:34:11Z,legacy,HELD256,rl_legacy_ppo_orion_entry_v4_diag_final,f4503a7,256,True,f4503a7 2026-11-16 v5 benchmark: hash the A256 pointer (v3_testset.csv) independent of line endings
+2026-11-30T14:34:11Z,tuning,DEV48,classical,20daea2,48,False,20daea2 2026-11-17 v5: gate V4 amended to 10 of 12 (PredGuid's misses are rounding-sensitive); frozen-config amendments

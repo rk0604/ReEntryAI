@@ -1,62 +1,62 @@
 snapshot_utc,study,kind,item,expected,present,status,newest,note
-2026-11-26T14:11:40Z,v3,model,02_models/v1/seed_k/ckpt.pt,5.0,5,complete,1792549139.904,
-2026-11-26T14:11:40Z,v3,model,02_models/v2/seed_k/ckpt.pt,5.0,5,complete,1792547585.973,
-2026-11-26T14:11:40Z,v3,open loop,03_open_loop/*.csv,25.0,25,complete,1792678908.159,
-2026-11-26T14:11:40Z,v3,table,05_analysis/tables/*,,12,present,1792687408.561,"T01_metrics_primary, T01b_metrics_per_seed, T02_metrics_feasible_only, T03_paired_differences, T04_per_seed_tests, T05_criteria, T06_load_matching_cost, T07_planner_noise_share, T08_rcs_usage, T09_open_loop_error_by_seed, T10_ensemble_spread_calibration, T11_per_case"
-2026-11-26T14:11:40Z,v3,figure,05_analysis/figures/*,,12,present,1792687427.916,12 files
-2026-11-26T14:11:40Z,v3,report,06_report/*,,1,present,1792691281.136,SpaceJEPA_v3_full_results
-2026-11-26T14:11:40Z,v4,model,02_models/R0/seed_k/ckpt.pt,5.0,5,complete,1793160978.381,
-2026-11-26T14:11:40Z,v4,model,02_models/A1_inputs_v1/seed_k/ckpt.pt,5.0,5,complete,1793164055.359,
-2026-11-26T14:11:40Z,v4,model,02_models/A1b_no_measured_aero/seed_k/ckpt.pt,5.0,5,complete,1793167144.571,
-2026-11-26T14:11:40Z,v4,model,02_models/A2_memory_35s/seed_k/ckpt.pt,5.0,5,complete,1793170142.453,
-2026-11-26T14:11:40Z,v4,model,02_models/A3_blind_prober/seed_k/ckpt.pt,5.0,5,complete,1793173091.624,
-2026-11-26T14:11:40Z,v4,model,02_models/A4_train_T24/seed_k/ckpt.pt,5.0,5,complete,1793174861.892,
-2026-11-26T14:11:40Z,v4,model,02_models/A5_sigreg_pooled/seed_k/ckpt.pt,5.0,5,complete,1793177845.728,
-2026-11-26T14:11:40Z,v4,model,02_models/A6_latent_32/seed_k/ckpt.pt,5.0,5,complete,1793180837.32,
-2026-11-26T14:11:40Z,v4,model,02_models/A7a_size_250k/seed_k/ckpt.pt,5.0,5,complete,1793183647.995,
-2026-11-26T14:11:40Z,v4,model,02_models/A7b_size_33k/seed_k/ckpt.pt,5.0,5,complete,1793186440.53,
-2026-11-26T14:11:40Z,v4,model,02_models/A8_actions_v1/seed_k/ckpt.pt,5.0,5,complete,1793189448.399,
-2026-11-26T14:11:40Z,v4,model,02_models/B1_v1_plus_inputs/seed_k/ckpt.pt,5.0,5,complete,1793190982.238,
-2026-11-26T14:11:40Z,v4,model,02_models/B2_v1_plus_state_prober/seed_k/ckpt.pt,5.0,5,complete,1793192960.075,
-2026-11-26T14:11:40Z,v4,model,02_models/B3_v1_plus_memory_120s/seed_k/ckpt.pt,5.0,5,complete,1793194926.135,
-2026-11-26T14:11:40Z,v4,check,01_checks/E0a.csv,1.0,1,complete,1794797667.299,
-2026-11-26T14:11:40Z,v4,check,01_checks/E0b.csv,1.0,1,complete,1794797981.425,
-2026-11-26T14:11:40Z,v4,check,01_checks/E0b_summary.json,1.0,1,complete,1794797981.426,
-2026-11-26T14:11:40Z,v4,check,01_checks/E0c.csv,1.0,1,complete,1792868978.319,
-2026-11-26T14:11:40Z,v4,check,01_checks/E0_summary.json,1.0,1,complete,1794797981.489,
-2026-11-26T14:11:40Z,v4,check,01_checks/E0_physics_port.json,1.0,1,complete,1792871548.218,
-2026-11-26T14:11:40Z,v4,check,01_checks/E0_physics_fidelity.csv,1.0,1,complete,1792871678.244,
-2026-11-26T14:11:40Z,v4,open loop,03_open_loop/footprint_<model>_seed<k>.csv,75.0,75,complete,1794772377.302,mechanism (M) input
-2026-11-26T14:11:40Z,v4,table,05_analysis/tables/*,,14,present,1794806875.753,"T01_metrics_by_arm, T02_metrics_feasible_only, T03_reproducibility_and_fidelity, T04_rq1_paired_differences, T05_criteria, T06_gap_decomposition, T07_load_curve, T08_ablations, T09_ablations_per_seed, T10_open_loop_by_variant, T10b_along_track_bias, T11_case10_diagnosis, T12_success_vs_threshold, T13_ensemble_rescore"
-2026-11-26T14:11:40Z,v4,figure,05_analysis/figures/*,,9,present,1794806883.293,9 files
-2026-11-26T14:11:40Z,v4,report,06_report/*,,1,present,1794806901.985,SpaceJEPA_v4_report
-2026-11-26T14:11:40Z,v5,model (E3),02_models/mlp_direct/seed_k/ckpt.pt,5.0,0,missing,,
-2026-11-26T14:11:40Z,v5,model (E3),02_models/gru_direct/seed_k/ckpt.pt,5.0,5,complete,1795679357.048,
-2026-11-26T14:11:40Z,v5,model (E3),02_models/gru_pi/seed_k/ckpt.pt,5.0,0,missing,,
-2026-11-26T14:11:40Z,v5,model (E3),02_models/r0_nojepa/seed_k/ckpt.pt,5.0,5,complete,1795482083.057,
-2026-11-26T14:11:40Z,v5,policy (E4),02_policies/dagger_fnpeg/seed_k/policy.pt,5.0,0,missing,,
-2026-11-26T14:11:40Z,v5,policy (E4),02_policies/bcppo_fnpeg/seed_k/policy.pt,5.0,0,missing,,
-2026-11-26T14:11:40Z,v5,policy (E4),02_policies/ppo_hist/seed_k/policy.pt,5.0,0,missing,,
-2026-11-26T14:11:40Z,v5,tuning,03_tuning/fnpeg/chosen.json,1.0,1,complete,1794979332.652,
-2026-11-26T14:11:40Z,v5,tuning,03_tuning/predguid/chosen.json,1.0,1,complete,1794979332.715,
-2026-11-26T14:11:40Z,v5,tuning (RL),03_tuning/rl_dagger_fnpeg/config_jj.json (12 configurations planned),12.0,10,partial,1795049247.135,10 configuration files on Drive
-2026-11-26T14:11:40Z,v5,tuning (RL),03_tuning/rl_dagger_fnpeg/chosen.json,1.0,0,missing,,
-2026-11-26T14:11:40Z,v5,tuning (RL),03_tuning/rl_bcppo_fnpeg/config_jj.json (12 configurations planned),12.0,0,missing,,0 configuration files on Drive
-2026-11-26T14:11:40Z,v5,tuning (RL),03_tuning/rl_bcppo_fnpeg/chosen.json,1.0,0,missing,,
-2026-11-26T14:11:40Z,v5,tuning (RL),03_tuning/rl_ppo_hist/config_jj.json (12 configurations planned),12.0,0,missing,,0 configuration files on Drive
-2026-11-26T14:11:40Z,v5,tuning (RL),03_tuning/rl_ppo_hist/chosen.json,1.0,0,missing,,
-2026-11-26T14:11:40Z,v5,gate,01_checks/S0.json + .done,2.0,2,complete,1794841763.892,
-2026-11-26T14:11:40Z,v5,gate,01_checks/V1.json + .done,2.0,2,complete,1794894040.215,
-2026-11-26T14:11:40Z,v5,gate,01_checks/V2.json + .done,2.0,2,complete,1794894040.386,
-2026-11-26T14:11:40Z,v5,gate,01_checks/V3.json + .done,2.0,2,complete,1794894040.549,
-2026-11-26T14:11:40Z,v5,gate,01_checks/V4.json + .done,2.0,2,complete,1794948234.084,
-2026-11-26T14:11:40Z,v5,gate,01_checks/E0.json + .done,2.0,2,complete,1794894935.981,
-2026-11-26T14:11:40Z,v5,check,01_checks/compute_per_decision.csv (RQ5 timing),1.0,0,missing,,
-2026-11-26T14:11:40Z,v5,study,00_study/gpu_platform.json,1.0,1,complete,1795658198.221,
-2026-11-26T14:11:40Z,v5,study,00_study/legacy_rl_inventory.csv,1.0,1,complete,1795102094.78,
-2026-11-26T14:11:40Z,v5,table,05_analysis/tables/*,,19,present,1795021588.147,"T01_metrics_by_arm, T02_metrics_feasible_only, T03_gates, T04_rq1_paired_differences, T05_criteria, T06_rq2_vs_r0, T06b_open_loop, T07_rq3_rl, T07b_rl_runs, T08_rq4_orb1, T08b_rq4_q3_sensitivity, T09_rq5_compute, T10_tuning, T11_legacy_rl, T12_success_vs_threshold, T13_ds1_density_shear, T13b_ds1_vs_a256, T14_as1_aero_sensitivity, T14b_as1_vs_a256"
-2026-11-26T14:11:40Z,v5,figure,05_analysis/figures/*,,20,present,1795022287.839,20 files
-2026-11-26T14:11:40Z,v5,report,06_report/*,,1,present,1795022327.479,SpaceJEPA_v5_report
-2026-11-26T14:11:40Z,v3,flight table,04_flights/flights.csv (rows vs result files),5120.0,5120,complete,1795672549.7003517,0 result files not in it (0 of them gate/tuning flights); 0 rows without a result file; 0 duplicate ids
-2026-11-26T14:11:40Z,v4,flight table,04_flights/flights.csv (rows vs result files),27720.0,27720,complete,1795672550.4051003,0 result files not in it (0 of them gate/tuning flights); 0 rows without a result file; 0 duplicate ids
-2026-11-26T14:11:40Z,v5,flight table,04_flights/flights.csv (rows vs result files),21327.0,11807,stale,1795672548.7185967,"9520 result files not in it (480 of them gate/tuning flights, e.g. A256/gru_direct/4.5g/seed0/mppi0/mismatch_case00); 0 rows without a result file; 0 duplicate ids"
+2026-11-30T14:34:11Z,v3,model,02_models/v1/seed_k/ckpt.pt,5.0,5,complete,1792549139.904,
+2026-11-30T14:34:11Z,v3,model,02_models/v2/seed_k/ckpt.pt,5.0,5,complete,1792547585.973,
+2026-11-30T14:34:11Z,v3,open loop,03_open_loop/*.csv,25.0,25,complete,1792678908.159,
+2026-11-30T14:34:11Z,v3,table,05_analysis/tables/*,,12,present,1792687408.561,"T01_metrics_primary, T01b_metrics_per_seed, T02_metrics_feasible_only, T03_paired_differences, T04_per_seed_tests, T05_criteria, T06_load_matching_cost, T07_planner_noise_share, T08_rcs_usage, T09_open_loop_error_by_seed, T10_ensemble_spread_calibration, T11_per_case"
+2026-11-30T14:34:11Z,v3,figure,05_analysis/figures/*,,12,present,1792687427.916,12 files
+2026-11-30T14:34:11Z,v3,report,06_report/*,,1,present,1792691281.136,SpaceJEPA_v3_full_results
+2026-11-30T14:34:11Z,v4,model,02_models/R0/seed_k/ckpt.pt,5.0,5,complete,1793160978.381,
+2026-11-30T14:34:11Z,v4,model,02_models/A1_inputs_v1/seed_k/ckpt.pt,5.0,5,complete,1793164055.359,
+2026-11-30T14:34:11Z,v4,model,02_models/A1b_no_measured_aero/seed_k/ckpt.pt,5.0,5,complete,1793167144.571,
+2026-11-30T14:34:11Z,v4,model,02_models/A2_memory_35s/seed_k/ckpt.pt,5.0,5,complete,1793170142.453,
+2026-11-30T14:34:11Z,v4,model,02_models/A3_blind_prober/seed_k/ckpt.pt,5.0,5,complete,1793173091.624,
+2026-11-30T14:34:11Z,v4,model,02_models/A4_train_T24/seed_k/ckpt.pt,5.0,5,complete,1793174861.892,
+2026-11-30T14:34:11Z,v4,model,02_models/A5_sigreg_pooled/seed_k/ckpt.pt,5.0,5,complete,1793177845.728,
+2026-11-30T14:34:11Z,v4,model,02_models/A6_latent_32/seed_k/ckpt.pt,5.0,5,complete,1793180837.32,
+2026-11-30T14:34:11Z,v4,model,02_models/A7a_size_250k/seed_k/ckpt.pt,5.0,5,complete,1793183647.995,
+2026-11-30T14:34:11Z,v4,model,02_models/A7b_size_33k/seed_k/ckpt.pt,5.0,5,complete,1793186440.53,
+2026-11-30T14:34:11Z,v4,model,02_models/A8_actions_v1/seed_k/ckpt.pt,5.0,5,complete,1793189448.399,
+2026-11-30T14:34:11Z,v4,model,02_models/B1_v1_plus_inputs/seed_k/ckpt.pt,5.0,5,complete,1793190982.238,
+2026-11-30T14:34:11Z,v4,model,02_models/B2_v1_plus_state_prober/seed_k/ckpt.pt,5.0,5,complete,1793192960.075,
+2026-11-30T14:34:11Z,v4,model,02_models/B3_v1_plus_memory_120s/seed_k/ckpt.pt,5.0,5,complete,1793194926.135,
+2026-11-30T14:34:11Z,v4,check,01_checks/E0a.csv,1.0,1,complete,1794797667.299,
+2026-11-30T14:34:11Z,v4,check,01_checks/E0b.csv,1.0,1,complete,1794797981.425,
+2026-11-30T14:34:11Z,v4,check,01_checks/E0b_summary.json,1.0,1,complete,1794797981.426,
+2026-11-30T14:34:11Z,v4,check,01_checks/E0c.csv,1.0,1,complete,1792868978.319,
+2026-11-30T14:34:11Z,v4,check,01_checks/E0_summary.json,1.0,1,complete,1794797981.489,
+2026-11-30T14:34:11Z,v4,check,01_checks/E0_physics_port.json,1.0,1,complete,1792871548.218,
+2026-11-30T14:34:11Z,v4,check,01_checks/E0_physics_fidelity.csv,1.0,1,complete,1792871678.244,
+2026-11-30T14:34:11Z,v4,open loop,03_open_loop/footprint_<model>_seed<k>.csv,75.0,75,complete,1794772377.302,mechanism (M) input
+2026-11-30T14:34:11Z,v4,table,05_analysis/tables/*,,14,present,1794806875.753,"T01_metrics_by_arm, T02_metrics_feasible_only, T03_reproducibility_and_fidelity, T04_rq1_paired_differences, T05_criteria, T06_gap_decomposition, T07_load_curve, T08_ablations, T09_ablations_per_seed, T10_open_loop_by_variant, T10b_along_track_bias, T11_case10_diagnosis, T12_success_vs_threshold, T13_ensemble_rescore"
+2026-11-30T14:34:11Z,v4,figure,05_analysis/figures/*,,9,present,1794806883.293,9 files
+2026-11-30T14:34:11Z,v4,report,06_report/*,,1,present,1794806901.985,SpaceJEPA_v4_report
+2026-11-30T14:34:11Z,v5,model (E3),02_models/mlp_direct/seed_k/ckpt.pt,5.0,0,missing,,
+2026-11-30T14:34:11Z,v5,model (E3),02_models/gru_direct/seed_k/ckpt.pt,5.0,5,complete,1795679357.048,
+2026-11-30T14:34:11Z,v5,model (E3),02_models/gru_pi/seed_k/ckpt.pt,5.0,5,complete,1796027562.172,
+2026-11-30T14:34:11Z,v5,model (E3),02_models/r0_nojepa/seed_k/ckpt.pt,5.0,5,complete,1795482083.057,
+2026-11-30T14:34:11Z,v5,policy (E4),02_policies/dagger_fnpeg/seed_k/policy.pt,5.0,0,missing,,
+2026-11-30T14:34:11Z,v5,policy (E4),02_policies/bcppo_fnpeg/seed_k/policy.pt,5.0,0,missing,,
+2026-11-30T14:34:11Z,v5,policy (E4),02_policies/ppo_hist/seed_k/policy.pt,5.0,0,missing,,
+2026-11-30T14:34:11Z,v5,tuning,03_tuning/fnpeg/chosen.json,1.0,1,complete,1794979332.652,
+2026-11-30T14:34:11Z,v5,tuning,03_tuning/predguid/chosen.json,1.0,1,complete,1794979332.715,
+2026-11-30T14:34:11Z,v5,tuning (RL),03_tuning/rl_dagger_fnpeg/config_jj.json (12 configurations planned),12.0,10,partial,1795049247.135,10 configuration files on Drive
+2026-11-30T14:34:11Z,v5,tuning (RL),03_tuning/rl_dagger_fnpeg/chosen.json,1.0,0,missing,,
+2026-11-30T14:34:11Z,v5,tuning (RL),03_tuning/rl_bcppo_fnpeg/config_jj.json (12 configurations planned),12.0,0,missing,,0 configuration files on Drive
+2026-11-30T14:34:11Z,v5,tuning (RL),03_tuning/rl_bcppo_fnpeg/chosen.json,1.0,0,missing,,
+2026-11-30T14:34:11Z,v5,tuning (RL),03_tuning/rl_ppo_hist/config_jj.json (12 configurations planned),12.0,0,missing,,0 configuration files on Drive
+2026-11-30T14:34:11Z,v5,tuning (RL),03_tuning/rl_ppo_hist/chosen.json,1.0,0,missing,,
+2026-11-30T14:34:11Z,v5,gate,01_checks/S0.json + .done,2.0,2,complete,1794841763.892,
+2026-11-30T14:34:11Z,v5,gate,01_checks/V1.json + .done,2.0,2,complete,1794894040.215,
+2026-11-30T14:34:11Z,v5,gate,01_checks/V2.json + .done,2.0,2,complete,1794894040.386,
+2026-11-30T14:34:11Z,v5,gate,01_checks/V3.json + .done,2.0,2,complete,1794894040.549,
+2026-11-30T14:34:11Z,v5,gate,01_checks/V4.json + .done,2.0,2,complete,1794948234.084,
+2026-11-30T14:34:11Z,v5,gate,01_checks/E0.json + .done,2.0,2,complete,1794894935.981,
+2026-11-30T14:34:11Z,v5,check,01_checks/compute_per_decision.csv (RQ5 timing),1.0,1,complete,1796035919.495,
+2026-11-30T14:34:11Z,v5,study,00_study/gpu_platform.json,1.0,1,complete,1795968588.712,
+2026-11-30T14:34:11Z,v5,study,00_study/legacy_rl_inventory.csv,1.0,1,complete,1795102094.78,
+2026-11-30T14:34:11Z,v5,table,05_analysis/tables/*,,22,present,1796046073.697,"T01_metrics_by_arm, T02_metrics_feasible_only, T03_gates, T04_rq1_paired_differences, T05_criteria, T06_rq2_vs_r0, T06b_open_loop, T07_rq3_rl, T07b_rl_runs, T08_rq4_orb1, T08b_rq4_q3_sensitivity, T09_rq5_compute, T10_tuning, T10b_e3_learning_rates, T11_legacy_rl, T12_success_vs_threshold, T13_ds1_density_shear, T13b_ds1_vs_a256, T14_as1_aero_sensitivity, T14b_as1_vs_a256, T15_is_jepa_needed, T16_e3_robustness"
+2026-11-30T14:34:11Z,v5,figure,05_analysis/figures/*,,20,present,1796046665.807,20 files
+2026-11-30T14:34:11Z,v5,report,06_report/*,,1,present,1796046721.642,SpaceJEPA_v5_report
+2026-11-30T14:34:11Z,v3,flight table,04_flights/flights.csv (rows vs result files),5120.0,5120,complete,1795672549.7003517,0 result files not in it (0 of them gate/tuning flights); 0 rows without a result file; 0 duplicate ids
+2026-11-30T14:34:11Z,v4,flight table,04_flights/flights.csv (rows vs result files),27720.0,27720,complete,1795672550.4051003,0 result files not in it (0 of them gate/tuning flights); 0 rows without a result file; 0 duplicate ids
+2026-11-30T14:34:11Z,v5,flight table,04_flights/flights.csv (rows vs result files),24655.0,24655,complete,1796045985.015,0 result files not in it (0 of them gate/tuning flights); 0 rows without a result file; 0 duplicate ids

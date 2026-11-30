@@ -1,35 +1,35 @@
 {
- "snapshot_utc": "2026-11-26T14:11:40Z",
- "snapshot_local": "2026-11-26 09:11:40 Eastern Standard Time",
+ "snapshot_utc": "2026-11-30T14:34:11Z",
+ "snapshot_local": "2026-11-30 09:34:11 Eastern Standard Time",
  "pinned_commit": "f41340e8c4d2bbee9f155e5d56e6412bc3a1d951",
  "pinned_from": "00_study/RUN_SUMMARY.txt (notebook ReEntryAI_JEPA_v5_needed.ipynb, git f41340e8c4)",
  "records": {
-  "files": 21327,
-  "read_now": 0,
+  "files": 24655,
+  "read_now": 3328,
   "seeded_from_ledger_cache": 0,
-  "records": 21327,
+  "records": 24655,
   "deferred": 0,
-  "seconds": 0.7,
-  "newest_result_mtime": 1795684166.869
+  "seconds": 323.2,
+  "newest_result_mtime": 1796033629.591
  },
  "scratch": {
-  "inputs": 198,
-  "copied": 0,
-  "stubs": 26,
-  "new_stubs": 0,
-  "removed": 0
+  "inputs": 244,
+  "copied": 46,
+  "stubs": 37,
+  "new_stubs": 12,
+  "removed": 1
  },
  "worker": {
   "ok": true,
-  "seconds": 12.038630485534668,
-  "n_flights": 54167,
-  "n_v5_flights": 21327,
+  "seconds": 49.07251191139221,
+  "n_flights": 57495,
+  "n_v5_flights": 24655,
   "refused_writes": 0,
   "boot": {
-   "computed": 0,
+   "computed": 20,
    "reused": 130
   },
-  "needed_answer": "A learned model is needed there; then Q-C decides whether the JEPA objective is; The JEPA objective is needed (pending: decoder_not_needed)",
+  "needed_answer": "A learned model is needed there; then Q-C decides whether the JEPA objective is; The JEPA objective is needed",
   "config_differs_from_frozen": {},
   "config_runtime_keys_differ": [
    "units_per_hour"
@@ -40,7 +40,7 @@
   "replace_retries": 0,
   "extras": {
    "rows": 64,
-   "seconds": 0.8
+   "seconds": 1.0
   },
   "error": null,
   "traceback": null
@@ -69,5 +69,5 @@
   "T15_is_jepa_needed.csv",
   "T16_e3_robustness.csv"
  ],
- "seconds": 69.4
+ "seconds": 425.3
 }

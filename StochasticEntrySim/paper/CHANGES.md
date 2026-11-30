@@ -2,6 +2,149 @@
 
 Newest first. Written by `python -m paper.refresh` on every refresh.
 
+## 2026-11-30 09:34:11 Eastern Standard Time (2026-11-30T14:34:11Z)
+
+Newest Drive file read: 2026-11-30 13:52:01 UTC. Registry: 30,536 numbers (final 17,798, official 12,618, provisional 113, pending 7).
+
+Since the previous snapshot: 51 values changed, 14,001 status transitions, 3 verdicts flipped, 3,810 numbers added, 0 removed. Every one, with old and new value, status and verdict: `paper/ledger/changes_vs_previous.csv` (17,811 rows).
+
+### Verdicts that flipped
+
+| id | old | new | status | value |
+|---|---|---|---|---|
+| v5.J-mlp_direct | not run | not met | final | -0.467 [-0.558, -0.375] |
+| v5.J-gru_pi | not run | met | final | +0.155 [+0.104, +0.205] |
+| v5.J-mech | not run | estimate | final | +0.37 [-0.09, +0.37] |
+
+### Status transitions
+
+provisional → final: 13,862; official → final: 91; pending → final: 48
+
+| id | old | new |
+|---|---|---|
+| v5.G1 | provisional | final |
+| v5.G2 | provisional | final |
+| v5.G4 | provisional | final |
+| v5.G5 | provisional | final |
+| v5.G3 | provisional | final |
+| v5.G6 | provisional | final |
+| v5.G7a | provisional | final |
+| v5.G7b | provisional | final |
+| v5.G7c | provisional | final |
+| v5.G7d | provisional | final |
+| v5.G7e | provisional | final |
+| v5.J-mlp_direct | pending | final |
+| v5.J-gru_direct | provisional | final |
+| v5.J-gru_pi | pending | final |
+| v5.J-r0_nojepa | provisional | final |
+| v5.J-equiv | provisional | final |
+| v5.J-mech | pending | final |
+| v5.Q2-classical | provisional | final |
+| v5.Q2-fnpeg | provisional | final |
+| v5.Q2-mppi_filtered | provisional | final |
+| v5.Q2-predguid | provisional | final |
+| v5.Q2-v2single | provisional | final |
+| v5.Q3a | provisional | final |
+| v5.Q3b | provisional | final |
+| v5.Q3a-sens | provisional | final |
+| v5.Q3b-sens | provisional | final |
+| v5.D1 | provisional | final |
+| v5.D2 | provisional | final |
+| v5.D3 | provisional | final |
+| v5.D4 | provisional | final |
+| v5.D-shift | provisional | final |
+| v5.A1 | provisional | final |
+| v5.A1-reach | provisional | final |
+| v5.A2 | provisional | final |
+| v5.A2-reach | provisional | final |
+| v5.A3 | provisional | final |
+| v5.A4 | provisional | final |
+| v5.A-shift | provisional | final |
+
+### Values that changed (51; the first 51, criteria first)
+
+| id | old | new | status |
+|---|---|---|---|
+| v5.J-gru_pi | not run | +0.155 [+0.104, +0.205] | final |
+| v5.J-mech | not run | +0.37 [-0.09, +0.37] | final |
+| v5.J-mlp_direct | not run | -0.467 [-0.558, -0.375] | final |
+| v5.T06.J-gru_direct.ol_err.ttg100.a | nan | 0.78 | final |
+| v5.T06.J-gru_direct.ol_err.ttg200.a | nan | 1.30 | final |
+| v5.T06.J-gru_direct.ol_err.ttg300.a | nan | 2.28 | final |
+| v5.T06.J-gru_direct.ol_err.ttg400.a | nan | 4.00 | final |
+| v5.T06.J-gru_direct.ol_err.ttg50.a | nan | 0.54 | final |
+| v5.T06.J-r0_nojepa.ol_err.ttg100.a | nan | 0.68 | final |
+| v5.T06.J-r0_nojepa.ol_err.ttg200.a | nan | 2.18 | final |
+| v5.T06.J-r0_nojepa.ol_err.ttg300.a | nan | 2.30 | final |
+| v5.T06.J-r0_nojepa.ol_err.ttg400.a | nan | 1.97 | final |
+| v5.T06.J-r0_nojepa.ol_err.ttg50.a | nan | 0.14 | final |
+| v5.T10b.gru_pi.seed0.state | train | finished | final |
+| v5.T10b.gru_pi.seed1.state | train | finished | final |
+| v5.T10b.gru_pi.seed2.state | train | finished | final |
+| v5.T10b.gru_pi.seed3.state | train | finished | final |
+| v5.T10b.gru_pi.seed4.state | train | finished | final |
+| v5.T10b.mlp_direct.seed1.lr_x1.state | partial | finished | final |
+| v5.T10b.mlp_direct.seed1.state | partial | finished | final |
+| v5.T10b.mlp_direct.seed2.state | stopped (nonfinite_train) | finished | final |
+| v5.T10b.mlp_direct.seed3.state | stopped (nonfinite_train) | finished | final |
+| v5.T10b.mlp_direct.seed4.state | stopped (nonfinite_train) | finished | final |
+| v5.T15.J-gru_pi | pending | met | final |
+| v5.T15.J-mech | pending | estimate | final |
+| v5.T15.J-mlp_direct | pending | not met | final |
+| v5.T15.decoder_not_needed | pending | not met | final |
+| v5.T16.AS1.gru_pi.log_miss | nan | +0.108 [-0.155, +0.351] | final |
+| v5.T16.AS1.gru_pi.log_miss.R0 | nan | 1.682 | final |
+| v5.T16.AS1.gru_pi.log_miss.arm | nan | 1.574 | final |
+| v5.T16.AS1.gru_pi.success5 | nan | -6.25 [-15.62, +1.56] | final |
+| v5.T16.AS1.gru_pi.success5.R0 | nan | 42.19 | final |
+| v5.T16.AS1.gru_pi.success5.arm | nan | 48.44 | final |
+| v5.T16.AS1.mlp_direct.log_miss | nan | -1.085 [-1.406, -0.763] | final |
+| v5.T16.AS1.mlp_direct.log_miss.R0 | nan | 1.682 | final |
+| v5.T16.AS1.mlp_direct.log_miss.arm | nan | 2.768 | final |
+| v5.T16.AS1.mlp_direct.success5 | nan | +30.47 [+18.46, +42.31] | final |
+| v5.T16.AS1.mlp_direct.success5.R0 | nan | 42.19 | final |
+| v5.T16.AS1.mlp_direct.success5.arm | nan | 11.72 | final |
+| v5.T16.DS1.gru_pi.log_miss | nan | -0.169 [-0.390, +0.028] | final |
+| v5.T16.DS1.gru_pi.log_miss.R0 | nan | -0.014 | final |
+| v5.T16.DS1.gru_pi.log_miss.arm | nan | 0.155 | final |
+| v5.T16.DS1.gru_pi.success5 | nan | +1.56 [-1.17, +3.91] | final |
+| v5.T16.DS1.gru_pi.success5.R0 | nan | 96.48 | final |
+| v5.T16.DS1.gru_pi.success5.arm | nan | 94.92 | final |
+| v5.T16.DS1.mlp_direct.log_miss | nan | -0.371 [-0.535, -0.225] | final |
+| v5.T16.DS1.mlp_direct.log_miss.R0 | nan | -0.014 | final |
+| v5.T16.DS1.mlp_direct.log_miss.arm | nan | 0.357 | final |
+| v5.T16.DS1.mlp_direct.success5 | nan | +2.34 [-0.40, +5.08] | final |
+| v5.T16.DS1.mlp_direct.success5.R0 | nan | 96.48 | final |
+| v5.T16.DS1.mlp_direct.success5.arm | nan | 94.14 | final |
+
+### Numbers added
+
+`v5.T06b*` 2,665; `v5.T01*` 546; `v5.T02*` 336; `v5.train*` 101; `v5.T06*` 72; `v5.T09*` 48; `v5.T13b*` 14; `v5.T14b*` 14; `v5.T10b*` 9; `v5.J-gru_pi*` 2; `v5.J-mlp_direct*` 2; `v5.T15*` 1
+
+
+### Flights and artifacts since 2026-11-26T14:11:40Z (inventory, 18 changes; the first 80)
+
+| study | stage | suite | arm | load | field | before | after |
+|---|---|---|---|---|---|---|---|
+| v5 | E3 | A256 | gru_pi | 4.5g | results | 0 | 1280 |
+| v5 | E3 | A256 | gru_pi | 4.5g | telemetry | 0 | 1280 |
+| v5 | E3 | A256 | gru_pi | 4.5g | status | missing | complete |
+| v5 | E3 | A256 | mlp_direct | 4.5g | results | 0 | 1280 |
+| v5 | E3 | A256 | mlp_direct | 4.5g | telemetry | 0 | 1280 |
+| v5 | E3 | A256 | mlp_direct | 4.5g | status | missing | complete |
+| v5 | E3_robust | AS1 | gru_pi | 4.5g | results | 0 | 128 |
+| v5 | E3_robust | AS1 | gru_pi | 4.5g | telemetry | 0 | 128 |
+| v5 | E3_robust | AS1 | gru_pi | 4.5g | status | missing | complete |
+| v5 | E3_robust | AS1 | mlp_direct | 4.5g | results | 0 | 128 |
+| v5 | E3_robust | AS1 | mlp_direct | 4.5g | telemetry | 0 | 128 |
+| v5 | E3_robust | AS1 | mlp_direct | 4.5g | status | missing | complete |
+| v5 | E3_robust | DS1 | gru_pi | 4.5g | results | 0 | 256 |
+| v5 | E3_robust | DS1 | gru_pi | 4.5g | telemetry | 0 | 256 |
+| v5 | E3_robust | DS1 | gru_pi | 4.5g | status | missing | complete |
+| v5 | E3_robust | DS1 | mlp_direct | 4.5g | results | 0 | 256 |
+| v5 | E3_robust | DS1 | mlp_direct | 4.5g | telemetry | 0 | 256 |
+| v5 | E3_robust | DS1 | mlp_direct | 4.5g | status | missing | complete |
+
 ## 2026-11-26 09:11:40 Eastern Standard Time (2026-11-26T14:11:40Z)
 
 Newest Drive file read: 2026-11-26 12:32:51 UTC. Registry: 26,726 numbers (provisional 13,962, official 12,709, pending 55).

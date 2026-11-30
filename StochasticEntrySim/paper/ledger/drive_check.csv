@@ -1,4 +1,1 @@
 folder,rel,change,size_before,size_after,mtime_before,mtime_after,who
-ReEntryAI_jepa_v5,00_study/logs/E3_mlp_direct.log,changed,17784,17928,1795702144.222,1795702366.956,running Colab session
-ReEntryAI_jepa_v5,02_models/mlp_direct/seed_1/lr_x1/train_state.prev.pt,changed,29484505,29484505,1795702037.261,1795702337.499,running Colab session
-ReEntryAI_jepa_v5,02_models/mlp_direct/seed_1/lr_x1/train_state.pt,changed,29486489,29486553,1795702047.063,1795702347.233,running Colab session
