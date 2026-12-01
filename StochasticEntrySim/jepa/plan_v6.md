@@ -752,3 +752,23 @@ closed-loop mean log miss at the same L. With four models, the Spearman correlat
 | the per-decision log | none measurable | none |
 
 Section 6's totals stand: about 31–33 L4-hours (72–77 units) without C2.
+
+## 9. Phase 1's first run stopped on G1, G2 and G3 (2026-12-01, before any study flight)
+
+The first Colab run stopped on `gate_failed:G2_G1_G3`. G4 and G5 passed. Every re-flown flight kept its outcome.
+
+- **G2a: 49/64 bit-identical.** The miss matched to 6 decimals in 62 of 64 flights; the other 2 differ by 0.0007 and
+  0.002 in log miss. The cause was the test, not the hybrid. `_fly_inproc` chunks a batch by model kind: 2048 rows for
+  the hybrid, 16384 for `mppi_filtered`. A different chunking moves `rollout_physics`' early stop, so the last bits
+  differ. **Fix:** G2 flies both halves in `mppi_filtered`'s chunks (`max_rows_physics`).
+- **G1/G3 `r0_nojepa`: 0/8 identical, CI [+0.016, +0.59].** One flight decided it (case 40, mismatch, seed 0: 2.47 to
+  5.30 km). R0 showed the same pattern and passed by a hair. This is batch-shape drift that a long flight amplifies;
+  8 flights are too few for the CI. **Fix (user's decision):**
+  - G1 and G3 fly 32 flights per arm (`g13_n`, G4's 8 conditions first). G4 stays at 8.
+  - G1 checks that each seed's R0 and `r0_nojepa` checkpoint is the file v5 (v4 for R0) flew. v5 recorded no hash,
+    so the check is that the path equals the one in v5's job and the file was not written after the seed's first
+    stored A256 flight. The SHA-256 is recorded in `G1.json`.
+- `g13_n` is a gate-only setting: the frozen `study_config_v6.json` of a folder started before it ignores it.
+- G4 and G5 keep their `.done` files; G1, G2 and G3 rerun. Continue with `ACK_STOP = "gate_failed:G2_G1_G3"`.
+- Cost: 48 more gate flights per gate (G1, G3) for 2 arms, about 200 flights: a few L4-minutes.
+

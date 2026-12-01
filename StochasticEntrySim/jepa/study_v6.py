@@ -91,7 +91,9 @@ class StudyConfigV6:
     atmospheres: Optional[Tuple[str, ...]] = None        # None: v5's four atmospheres
     r0_nojepa_root: str = "ReEntryAI_jepa_v5/02_models/r0_nojepa"   # Drive-relative; stage 1 of r0_staged and the
                                                          # r0_nojepa flights of parts B and D
-    gate_n: int = 8                                      # flights per gate and arm (G1, G3, G4)
+    gate_n: int = 8                                      # flights per gate and arm (G4; G1 and G3's first ones)
+    g13_n: int = 32                                      # G1 and G3's flights per arm (gate_n's 8 first): 8 flights let
+                                                         # one chaotic flight decide the CI (2026-12-01's phase 1)
     g2_n: int = 64                                       # G2's flights (a and b), the gate conditions first: the L = 0
                                                          # no-blind reference (audit W2, W4, 2026-11-30)
     gate_n_boot: int = 10_000                            # E0 tolerance (v4's E0b): bootstrap of the paired log miss
@@ -271,6 +273,38 @@ def model_ckpt(R: Run, arm: str, seed: int) -> Optional[Path]:
     return S5.e3_ckpt(R.L5, arm, seed)
 
 
+def same_ckpt_as_v5(R: Run, arm: str) -> dict:
+    """G1: is each seed's checkpoint the file v5 (v4 for R0) flew? v5 recorded no checkpoint hash, so per seed: (1) the
+    path v6 loads is the path in the job v5 built for the stored flights (catches a learning-rate fallback run picked
+    differently), and (2) the file has not been written since the first stored A256 flight of that seed (its
+    modification time is earlier than every stored result file's). The SHA-256 is recorded for later sessions."""
+    seeds, bad, notes = {}, [], []
+    for s in R.seeds:
+        c = R.a256()[0]
+        mine = learned_model(R, arm, s).get("ckpt")
+        theirs = stored_job(R, arm, c, s)["model"].get("ckpt")
+        norm = (lambda x: os.path.normcase(os.path.abspath(str(x))) if x else None)
+        same_path = bool(mine) and norm(mine) == norm(theirs)
+        exists = bool(mine) and os.path.exists(mine)
+        mt = os.path.getmtime(mine) if exists else float("nan")
+        firsts = [os.path.getmtime(p) for p in (stored_paths(R, arm, stored_job(R, arm, cc, s))[0] for cc in R.a256())
+                  if p.exists()]
+        first = min(firsts) if firsts else float("nan")
+        unchanged = bool(exists and firsts and mt <= first)
+        seeds[int(s)] = {"ckpt": mine, "v5_job_ckpt": theirs, "same_path": same_path, "exists": exists,
+                         "ckpt_mtime": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(mt)) if exists else None,
+                         "first_stored_flight": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(first))
+                         if firsts else None, "stored_flights": len(firsts),
+                         "unchanged_since_flown": unchanged, "sha256": ST.file_sha256(mine) if exists else None,
+                         "pass": bool(same_path and unchanged)}
+        if not seeds[int(s)]["pass"]:
+            bad.append(int(s))
+            notes.append(f"seed {s}: " + ("other path than v5's job" if not same_path else
+                                          "missing" if not exists else "written after v5 flew it"))
+    return {"pass": not bad, "seeds": seeds, "failed_seeds": bad,
+            "note": "; ".join(notes) if notes else f"{len(seeds)} seeds: v5's path, unchanged since v5's first flight"}
+
+
 def staged_jobs(R: Run) -> List[dict]:
     """Phase 3: r0_staged on A256 (5 seeds, v6's conditions) and AS1/DS1 (training seed case mod 5, E3_robust's)."""
     jobs = [S5.mppi_job(R.cfg5, c, STAGED, G, G_PRIMARY, s, learned_model(R, STAGED, s), STAGE_A)
@@ -435,6 +469,10 @@ def input_hashes(R: Run, ckpts: Dict[str, str]) -> Dict[str, str]:
     return out
 
 
+GATE_ONLY_KEYS = ("g13_n",)   # settings of phase 1's checks only (no study flight depends on them): a folder frozen
+                              # before one was added (or changed) keeps going; the gate files record what they used
+
+
 def freeze_config_v6(R: Run, inputs: dict) -> dict:
     """00_study/study_config_v6.json on first use; a later session with other settings, other derived settings or
     other input checkpoints raises (flights under two sets of settings must not mix)."""
@@ -447,7 +485,8 @@ def freeze_config_v6(R: Run, inputs: dict) -> dict:
         diff = {}
         for part in ("config", "derived", "inputs_sha256"):
             a, b = have.get(part, {}), want[part]
-            diff.update({f"{part}.{k}": (a.get(k), b.get(k)) for k in set(a) | set(b) if a.get(k) != b.get(k)})
+            diff.update({f"{part}.{k}": (a.get(k), b.get(k)) for k in set(a) | set(b) if a.get(k) != b.get(k)
+                         and not (part == "config" and k in GATE_ONLY_KEYS)})
         if diff:
             raise ValueError(
                 f"settings or inputs differ from the frozen {path}: {diff}. This v6 folder was started with git commit "
@@ -768,8 +807,10 @@ def e0_rule(rows: Sequence[dict], n_boot: int, agree_min: float, seed: int = 0, 
             "d_log_miss_abs_max": float(np.abs(d).max()) if len(d) else float("nan")}
 
 
-def _fly_inproc(R: Run, jobs: Sequence[dict], adapter_fn: Callable[[dict], object], post=None) -> List[dict]:
-    """Gate flights in this process, one batch per model (seed); never written to the study's flights."""
+def _fly_inproc(R: Run, jobs: Sequence[dict], adapter_fn: Callable[[dict], object], post=None,
+                max_rows: Optional[int] = None) -> List[dict]:
+    """Gate flights in this process, one batch per model (seed); never written to the study's flights. max_rows:
+    the rows per lockstep chunk (default: v5's, by model kind)."""
     by: Dict[str, List[int]] = {}
     for i, j in enumerate(jobs):
         by.setdefault(json.dumps(j["model"], sort_keys=True, default=str), []).append(i)
@@ -778,7 +819,8 @@ def _fly_inproc(R: Run, jobs: Sequence[dict], adapter_fn: Callable[[dict], objec
         js = [jobs[i] for i in idx]
         ad = adapter_fn(js[0]["model"])
         recs = F5.run_mppi_v5(js, ad, R.cfg5.mppi(), n_sub=int(R.cfg5.mppi().get("n_sub", 2)),
-                              max_rows=R.cfg5.max_rows_physics if js[0]["model"]["kind"].startswith("physics")
+                              max_rows=int(max_rows) if max_rows is not None else
+                              R.cfg5.max_rows_physics if js[0]["model"]["kind"].startswith("physics")
                               else R.cfg5.max_rows, verbose=False, progress=lambda p: RG.touch("gate round"))
         for i, r in zip(idx, recs):
             if post is not None:
@@ -896,14 +938,18 @@ def gate_g5(R: Run, log=print) -> dict:
 
 
 def _gate_learned(R: Run, gate: str, arms: Sequence[str], hybrid_L: Optional[int], log) -> dict:
-    """G1 (hybrid_L None: each arm's own adapter) or G3 (the hybrid at L = full): re-fly cfg.gate_n stored A256
-    flights per arm and compare them with the stored ones under v5's E0 rule."""
+    """G1 (hybrid_L None: each arm's own adapter) or G3 (the hybrid at L = full): re-fly cfg.g13_n stored A256
+    flights per arm (G4's gate_n conditions first) and compare them with the stored ones under v5's E0 rule. G1 also
+    checks that each arm's checkpoint is the one v5 flew (same_ckpt_as_v5)."""
     have = _gate_have(R, gate)
     if have:
         return have
     rows, recs, per = [], [], {}
+    ck = {} if hybrid_L is not None else {a: same_ckpt_as_v5(R, a) for a in arms}
+    for a, v in ck.items():
+        log(f"[{gate}] {a}: checkpoints {'same as v5 flew' if v['pass'] else 'NOT the ones v5 flew'} ({v['note']})")
     for arm in arms:
-        pairs = gate_conditions(R)
+        pairs = gate_conditions(R, R.cfg.g13_n)
         jobs = []
         for s, c in pairs:
             if hybrid_L is None:
@@ -925,6 +971,9 @@ def _gate_learned(R: Run, gate: str, arms: Sequence[str], hybrid_L: Optional[int
                 continue
             arm_rows.append({"arm": arm, **compare(rec, st, f"{gate} {arm}")})
         rule = e0_rule(arm_rows, R.cfg.gate_n_boot, R.cfg.e0b_agree_min, tol_log=R.cfg.gate_tol_log)
+        if arm in ck:
+            rule["ckpt"] = ck[arm]
+            rule["pass"] = bool(rule["pass"] and ck[arm]["pass"])
         if hybrid_L is not None:
             pooled = pool_nocross([nocross_stats(r["result"]) for r in fl])
             rule["nocross_share"] = pooled["share"]
@@ -950,7 +999,8 @@ def gate_g2(R: Run, log=print) -> dict:
     """G2: the hybrid at L = 0 is mppi_filtered, on cfg.g2_n flights (64; G1's 8 conditions first).
 
     (a) bit for bit: the hybrid at L = 0 and mppi_filtered, both flown now in the same batches (one per seed, same
-        flights, same order), give identical records and telemetry;
+        flights, same order, both in mppi_filtered's chunks of max_rows_physics rows), give identical records and
+        telemetry;
     (b) the re-flown mppi_filtered flights match mppi_filtered's stored flights under v5's E0 rule, with the
         materiality floor cfg.g2b_material_log (e0_rule).
     A bit-for-bit match against the stored flights alone cannot be guaranteed: mppi_filtered itself, re-flown in a
@@ -966,9 +1016,11 @@ def gate_g2(R: Run, log=print) -> dict:
         idx = [i for i, (si, _) in enumerate(pairs) if si == s]
         hj = [horizon_job(R, pairs[i][1], "R0", 0, s, controller="G2_hybrid_L0", stage=STAGE_GATES) for i in idx]
         pj = [stored_job(R, "mppi_filtered", pairs[i][1], s) for i in idx]
-        for i, r in zip(idx, _fly_inproc(R, hj, _hybrid_adapter(R), _hybrid_post)):
+        rows = R.cfg5.max_rows_physics   # both in mppi_filtered's chunks: the hybrid's kind would get 2048 rows, and
+        # another chunking changes where rollout_physics' early stop falls, hence the last bits (2026-12-01: 49/64)
+        for i, r in zip(idx, _fly_inproc(R, hj, _hybrid_adapter(R), _hybrid_post, max_rows=rows)):
             hyb[i] = r
-        for i, r in zip(idx, _fly_inproc(R, pj, _plain_adapter(R))):
+        for i, r in zip(idx, _fly_inproc(R, pj, _plain_adapter(R), max_rows=rows)):
             plain[i] = r
     rows_a, rows_b = [], []
     for (s, c), rh, rp in zip(pairs, hyb, plain):

@@ -249,12 +249,13 @@ def _phase_md(ph: str) -> str:
         "1": """
 ## 3. Phase 1: gates G1–G5
 
-Before any study flight (conditions spread over seeds, cases and atmospheres): **G1** 8 stored R0 and 8 stored
-`r0_nojepa` A256 flights re-fly to the same result (v5's E0 rule: bit for bit, else the E0b tolerance); **G2** on 64
-conditions, the hybrid at L = 0 equals `mppi_filtered` bit for bit when both fly in the same batch, and the re-flown
+Before any study flight (conditions spread over seeds, cases and atmospheres): **G1** 32 stored R0 and 32 stored
+`r0_nojepa` A256 flights re-fly to the same result (v5's E0 rule: bit for bit, else the E0b tolerance), and each
+seed's checkpoint is the file v5 flew (v5's path, not written since its first stored flight); **G2** on 64
+conditions, the hybrid at L = 0 equals `mppi_filtered` bit for bit when both fly in the same batch and chunks, and the re-flown
 `mppi_filtered` flights match their stored ones under the E0 rule, where a mean log-miss shift within ±0.05 also
 passes (a re-flight in another batch can differ in the last float32 bit, and v5's batches are not recorded); these
-64 L = 0 flights are phase 5's no-blind reference; **G3** 8 hybrid flights at L = full equal the stored R0 and
+64 L = 0 flights are phase 5's no-blind reference; **G3** 32 hybrid flights at L = full equal the stored R0 and
 `r0_nojepa` flights (E0 rule; it also reports each arm's full-horizon no-cross share); **G4** at the hand-off the
 physics tail starts exactly at the learned model's predicted state and bank; **G5** an 8 g or 3.5 g job differs from
 the 4.5 g job only in `g_limit` (`amax_g` for FNPEG). The share of bit-identical flights is reported for G1, G2's
