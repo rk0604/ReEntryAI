@@ -1,10 +1,10 @@
 {
- "label": "snapshot 6 (v5 final)",
- "snapshot_utc": "2026-11-30T14:34:11Z",
- "snapshot_local": "2026-11-30 09:34:11 Eastern Standard Time",
- "snapshot_t": 1796049251.2901525,
- "horizon_t": 1796048951.2901525,
- "horizon_utc": "2026-11-30 14:29:11",
+ "label": "snapshot 7 (LEDGER.md v5 from Drive's final tables)",
+ "snapshot_utc": "2026-12-01T04:09:56Z",
+ "snapshot_local": "2026-11-30 23:09:56 Eastern Standard Time",
+ "snapshot_t": 1796098196.285305,
+ "horizon_t": 1796097896.285305,
+ "horizon_utc": "2026-12-01 04:04:56",
  "drive": {
   "result": {
    "files": 58406,
@@ -111,7 +111,7 @@
  },
  "v5_report_answer": "A learned model is needed there; then Q-C decides whether the JEPA objective is; The JEPA objective is needed",
  "provisional": {
-  "snapshot_utc": "2026-11-30T14:34:11Z",
+  "snapshot_utc": "2026-12-01T04:09:56Z",
   "pinned_commit": "f41340e8c4d2bbee9f155e5d56e6412bc3a1d951",
   "pinned_from": "00_study/RUN_SUMMARY.txt (notebook ReEntryAI_JEPA_v5_needed.ipynb, git f41340e8c4)",
   "worker_ok": true,
@@ -126,14 +126,14 @@
   "mismatch": 1
  },
  "changes": {
-  "changed": 51,
-  "status": 14001,
-  "flips": 3,
-  "added": 3810,
+  "changed": 0,
+  "status": 0,
+  "flips": 0,
+  "added": 0,
   "removed": 0,
   "full_csv": "C:\\Users\\Risha\\Desktop\\ReEntryAI\\.claude\\worktrees\\source-of-truth-50f2e9\\StochasticEntrySim\\paper\\ledger\\changes_vs_previous.csv"
  },
  "runs": 48,
- "code_head": "05ea138",
- "seconds": 561.8
+ "code_head": "3de03ae",
+ "seconds": 547.5
 }
