@@ -1,7 +1,9 @@
 # v6 "objective-or-recipe": final plan, approved by the user on 2026-11-28
 
 Status: **approved by the user on 2026-11-28** (C2 off; none of the four proposed extra tests). It is built in the
-session "v6 objective-or-recipe build". The Colab run starts only when the user launches it.
+session "v6 objective-or-recipe build". The Colab run starts only when the user launches it. **Changed on
+2026-11-29 and 2026-11-30, after a code audit and before any v6 flight: section 8** (gates, the no-blind rule, and
+the readings of parts A, B and D).
 
 **Goal.** Test the locked framing where it is weakest. Every part is exploratory (added after v5's preregistration),
 relative, within one simulator, with its decision rule written before any flight.
@@ -88,6 +90,9 @@ so everywhere.
 | AS1: `r0_staged` lands like `r0_nojepa` (high) | the JEPA loss causes the brittleness | "JEPA-trained latents are brittle under aero mismatch" |
 | in between, or seeds disagree | inconclusive | keep "JEPA training (the objective with its frozen encoder)" |
 
+**Changed 2026-11-30 (section 8.3):** "≈" and "like" are read by the share of the gap that `r0_staged` closes, and
+"the JEPA loss" means the stage-1 objective with its stage-1 training.
+
 Ledger rows to add afterwards: `v5x.staged.*` (an exploratory namespace), paired against R0 and `r0_nojepa` on
 A256, AS1 and DS1.
 
@@ -147,6 +152,9 @@ contrast: Δ(3.5 g) − Δ(8 g) for `r0_nojepa`. The other arms are secondary.
 | Δ shrinks as the limit tightens (CI excludes 0) | the tighter the constraint, the less the JEPA objective matters | "under tighter load limits, the JEPA objective's edge shrinks" (exploratory) |
 | Δ grows as the limit tightens | the opposite of the framing | report it plainly; drop any "restrictive" language |
 | every arm, classical included, collapses at 3.5 g | floor effect | report 3.5 g as infeasible for this suite; use 4.5 and 8 g only |
+
+**Changed 2026-11-30 (section 8.4):** the floor uses the primary arms and waits until each is complete; "holds
+across limits" also needs the edge above 0 at every limit.
 
 Ledger namespace: `v6.gsweep.*`.
 
@@ -285,6 +293,10 @@ horizon, and full is slightly beyond it for both.
    the 5-seed design can detect. If it's above about half the current effect (log miss 0.164), say so before
    spending L4 time, and consider fewer levels with more seeds.
 
+**Changed 2026-11-29 and 2026-11-30 (sections 8.1 and 8.2):** gate 1 is G2's same-batch bit-for-bit test plus E0
+against the stored flights, on 64 conditions; gate 4 is paired on those 64 L = 0 conditions and also counts blind
+decisions.
+
 ### Mechanism, nearly free
 
 v5's open-loop stage (`study_v5.open_loop_stage`, footprint error by lead time) has not run yet: its Drive
@@ -306,6 +318,11 @@ It shows whether a model that predicts better at lead time L also plans better a
 | CI covers 0, and Δ keeps its sign at every L | the edge does not depend on horizon | keep "long-horizon" only as a description of the task, never as an explanation |
 | Δ(full) > Δ(6), CI excludes 0 | JEPA helps more the further it predicts | contradicts the framing: report it and reframe |
 | every hybrid ≈ `mppi_filtered` at L = 6 | 30 s of learned prediction carries no signal (floor) | use L ≥ 24 only |
+
+**Changed 2026-11-30 (section 8.5):** the primary contrast Δ(6) − Δ(full) cannot separate "how far ahead the model
+predicts" from "how much of the plan is learned", and under that dilution its null reads as row 3. The decision now
+uses the dilution-corrected κ(L), with a floor of ±0.05 on the primary arms; the raw contrast is descriptive. The
+mechanism uses the open-loop state error at lead L (section 8.2, item 4).
 
 Ledger namespace: `v6.horizon.*`. Exploratory, like the rest of v6.
 
@@ -403,6 +420,8 @@ goes on to the next phase.
 | 9 | **C2, heat-aware planner: off (decided 2026-11-28), not built.** As designed: R0, `r0_nojepa`, `mppi_filtered` on A256 at 4.5 g | the heat limit (the median peak heat rate of `mppi_filtered`'s 4.5 g A256 flights, under the true air, from C1) is written to the frozen config before any C2 flight; **the limit binds:** 20–80% of `mppi_filtered`'s C2 flights touch it | the limit never or always binds: invalid |
 | end | **Release** | `RUN_SUMMARY.txt` lists every phase as done, invalid or failed; `release_runtime("all GPU phases finished")` | n/a |
 
+Rows 1, 2, 5, 7 and 8 changed on 2026-11-29 and 2026-11-30: section 8.2.
+
 **In the local analysis notebook (no GPU):**
 - **The power check** (part D, section 4d): the smallest change in the JEPA edge that 5 seeds can detect, computed
   from the existing flights. It is reported, not a gate. If it's above half the current effect, you decide
@@ -425,6 +444,10 @@ goes on to the next phase.
     the final release cell
 11. a write outside `ReEntryAI_jepa_v6/` raises
 12. the watchdog releases on a simulated stall (as in `ReEntryAI_watchdog_test.ipynb`)
+13. (added 2026-11-30, section 8.7) the hybrid stitch reproduces pure physics with physics as the learned model, and
+    four broken stitches are caught
+14. (added 2026-11-30, section 8.7) every decision row of parts A, B and D on planted effects, including the
+    dilution null
 
 ## 6. Cost and timing (estimates; credits are the user's decision)
 
@@ -441,6 +464,9 @@ user's Colab, measured 2026-11-28).
 | **v6 without C2** | **~31–33** | **~72–77** |
 | 9: C2 (optional) | ~3 | ~7 |
 | **v6 with C2** | **~34–36** | **~79–84** |
+
+Changed 2026-11-30: G2 at 64 conditions and phase 8's lead-L errors add about 0.1 L4-hour (about 0.25 units);
+section 8.8.
 
 - No experiment is scaled down. Whether to buy units, and whether to switch on C2, is the user's decision.
 - It is longer than one Colab session (24 h), so it spans at least two. Each resumes where the last stopped.
@@ -463,3 +489,266 @@ user's Colab, measured 2026-11-28).
 
 **Build status: approved by the user on 2026-11-28.** Built in the session "v6 objective-or-recipe build". The
 Colab run starts only when the user launches it.
+
+## 8. Changes after the code audit (2026-11-29 and 2026-11-30, before any v6 flight)
+
+On 2026-11-30 an independent, read-only audit of the built code (side session "Audit: does v6 code test what
+plan_v6 claims?"; its notes are not in the repo, and this section summarizes them) found:
+- one problem that blocks a conclusion (B1, part D)
+- seven that weaken conclusions (W1–W7)
+- ten minor ones (M1–M10)
+
+The user approved the fixes the same day. Every change below was made before any v6 flight, so the decision rules
+are still written before the data. **Where this section and sections 4–5b disagree, this section holds.** The
+statistics and decision rules now live in one module, `jepa/analysis_v6.py`, which the local analysis notebook and
+smoke test 14 both run.
+
+### 8.1 Decisions from the build that the plan text did not yet show
+
+1. **G2, the L = 0 anchor (built 2026-11-29 in `bdde38d`, approved by the user).** A bit-for-bit match against
+   stored flights cannot be guaranteed:
+   - `mppi_filtered` itself, re-flown in another batch, can differ in the last float32 bit and then drift (smoke,
+     2026-11-28: case 0, `mismatch_high`, seed 1)
+   - v5's batches (worker shards, resumed runs) were not recorded
+
+   So G2 is two tests:
+   - G2a: the hybrid at L = 0 and `mppi_filtered`, flown now in the same batches, are identical bit for bit
+   - G2b: the re-flown `mppi_filtered` flights match the stored ones under v5's E0 rule
+
+   Section 8.2, item 1, enlarges it.
+2. **No-blind rule (the user's decision, 2026-11-29, `1b71a56`):** a level's limit was max(full-horizon share,
+   L = 0 share) + 1 pp. **Superseded on 2026-11-30** by section 8.2, item 2.
+
+### 8.2 The GPU notebook: what is flown and recorded
+
+1. **G2 on 64 conditions (W4).** G2a and G2b each fly 64 conditions, up from 8: G1's 8 first, then further
+   distinct pairs in a fixed shuffled order.
+   - G2b passes when the flights are bit-identical. Otherwise it needs both of these:
+     - the same outcome in at least 98% of flights
+     - the paired log-miss difference's 95% CI covering 0, or a mean shift of at most 0.05 log miss. This is the
+       materiality floor: at 64 flights a CI can exclude 0 for a shift far below anything that matters.
+   - G1, G2b and G3 also report the share of identical flights and the share within 0.1 log miss. These are
+     reported, not required: a last-bit difference can make single flights drift apart (as in the smoke case)
+     without any systematic shift.
+   - The 64 hybrid L = 0 flights are the no-blind rule's reference (item 2).
+   - Cost: section 8.8.
+2. **The no-blind rule, per decision and paired (W2).**
+   - **What the hybrid logs:** for every MPPI decision, the share of its samples that never cross. The records
+     carry `v6_decisions`, `v6_blind_decisions` and `v6_fully_blind_decisions`; the telemetry carries
+     `v6_decision_nocross_share`.
+   - **Blind decision:** at least half of its samples never cross.
+   - **The rule:** take G2's 64 conditions, which are part of every level's 1,280 flights. On those flights, a
+     level's no-cross share and its share of blind decisions may each be at most the L = 0 flights' + 1 percentage
+     point.
+   - **The arm's full-horizon share is now reported only.** In smoke, `gru_direct` was 94% blind at full horizon,
+     so the max(full, L = 0) + 1 pp rule let any of its levels pass. For the arms that always cross at full horizon
+     (0% in smoke), the new rule is the same as the old one.
+   - **A failing level** is invalid for that arm. When a level is invalid for one arm only, the analysis reports it
+     rather than dropping it silently.
+3. **Phase 2 (M2, W1).**
+   - "Final validation loss below the first evaluation's" now compares with the first logged evaluation at the
+     first curriculum horizon, on the same fixed validation batch. Before, it compared with the untrained prober at
+     step 0, which any training beats.
+   - Two things are now recorded in `model.json` (recorded only, not stop rules):
+     - whether the training data's normalization equals R0's checkpoint's (a mismatch with `r0_nojepa`'s stays a
+       stop rule)
+     - how each frozen world model's stage 1 was trained: `r0_nojepa`'s learning-rate multiplier, steps and run,
+       and R0's recipe. These go into the ledger next to the part A result.
+4. **Phase 8 (W6).** It runs for R0, `r0_staged`, `r0_nojepa` and `gru_direct` (section 4d's list; the 5b row named
+   only two), on the test split.
+   - **`lead_<arm>_seed<k>.csv` (new):** the open-loop **state error at lookahead L** = 6, 24 and 48 steps.
+     - Starts: every 10 steps (50 s) of each episode with at least 48 steps left.
+     - Commands: the episode's own.
+     - This is the state a hybrid at level L hands to its physics tail.
+     - Errors: horizontal position, altitude, speed, flight-path angle, and position with altitude (`state_km`).
+   - **`footprint_<arm>_seed<k>.csv` (unchanged):** now labelled as what it is: the drogue-point error from **times
+     to go**, not from lookaheads. The times to go are 30, 120 and 240 s before the crossing, plus stage 9's, and
+     entry.
+5. **Silent drops (M9).** Records whose peak g is missing are now counted. The count appears in phase 4's criteria
+   and in the part B constraint table, instead of those records silently leaving the mean.
+
+### 8.3 Part A (W1, W3, M4)
+
+- **Gap closed** = (`r0_nojepa` − `r0_staged`) / (`r0_nojepa` − R0), with the study's bootstrap. It is the share of
+  the `r0_nojepa` → R0 gap that `r0_staged` closes: 1 means like R0, 0 means like `r0_nojepa`. A256 uses log miss;
+  AS1 uses the landing rate (success@5km).
+- **The rule:**
+  - **A gap is needed first.** If the CI of `r0_nojepa` − R0 covers 0, the reading is inconclusive.
+  - **"≈ R0" / "lands like R0":** the gap closed's 95% CI is above 0.5, and `r0_staged` − `r0_nojepa` points in R0's
+    direction in 4 of 5 seeds.
+  - **"≈ `r0_nojepa`" / "lands like `r0_nojepa`":** the CI is below 0.5, and `r0_staged` − R0 points in
+    `r0_nojepa`'s direction in 4 of 5 seeds.
+  - **Otherwise:** in between (the CI covers 0.5), or the seeds disagree: inconclusive.
+- **Why a split at one half, not bands around 1 and 0.** The audit's example bands were [0.67, 1.33] and
+  [−0.33, 0.33]. They need a CI half-width under 0.33. v5's noise gives about:
+  - 0.35 on A256 (edge +0.164 [+0.110, +0.215], `v5.J-r0_nojepa.clustered`, provisional)
+  - 0.5 on AS1 (−21.9 pp [−32.0, −11.7], `v5.T16.AS1.r0_nojepa.success5`, provisional)
+
+  So bands would be inconclusive by design. The split asks only which side of halfway `r0_staged` lands. AS1 may
+  still be inconclusive; the power check reports the likely half-width.
+- **Wording (W1).**
+  - **"The JEPA loss"** in the readings means **the JEPA stage-1 objective with its stage-1 training**. The two
+    stage-1 runs differ in more than the loss:
+    - R0's stage 1: 24,000 steps, lr 6e-4, the JEPA loss
+    - `r0_nojepa`'s stage 1: 36,000 steps, lr 6e-4 × its pilot's multiplier, the state loss trained jointly with its
+      prober to T = 96
+  - **"The schedule"** means **R0's stage-2 recipe**: freeze, then R0's prober training with its T ≤ 48 curriculum.
+    It is more than freezing.
+  - **Row 1's paper wording** ("the JEPA objective becomes allowed") is now worded as the stage-1 objective with its
+    stage-1 training, with the share of the edge it carries.
+  - **Recorded:** each seed's stage-1 training, in the analysis table `partA_stage1`.
+- **AS1 and DS1 statistics (M4).** These suites fly case i with training seed i mod 5. The bootstrap is now v5's
+  E3_robust scheme: training seeds, then cases within a seed, on case means. It makes the same draws as
+  `analyze_v5.orb_paired`, checked equal on a test cube. A256 keeps the clustered bootstrap: seeds, then entry cases
+  with all their atmospheres.
+
+### 8.4 Part B (W3, M5, M1)
+
+- **The floor (row 4)** is read on the primary arms: R0, `r0_nojepa`, `mppi_filtered` and FNPEG.
+  - It fires when every one of them is at or below 50% success@5km at 3.5 g.
+  - It waits ("pending") until each primary arm's 3.5 g flights are complete. Before, a missing secondary arm made
+    the floor false, and the decision went ahead.
+- **"Holds across g limits" (row 1)** needs the interaction's CI to cover 0, and also the edge Δ(g) above 0 (95% CI,
+  4 of 5 seeds) at every limit: 3.5, 4.5 and 8 g. It is worded as absence of evidence, not as equivalence. Decision 7
+  keeps the equivalence test out of v6.
+- **Shrinks / grows (rows 2, 3):** the interaction Δ(3.5 g) − Δ(8 g) is below / above 0, with its CI excluding 0, in
+  4 of 5 seeds. This is unchanged, now written out.
+- **Order of checks:**
+  1. phase 4 invalid (the limit does not act)
+  2. pending
+  3. floor
+  4. shrinks
+  5. grows
+  6. holds
+  7. otherwise inconclusive
+- **FNPEG (M1)** at 3.5 and 8 g keeps its 4.5 g tuning; only `amax_g` changes. That is fair for a floor check, and
+  the paper says so.
+
+### 8.5 Part D (B1, W5, M3, M6, M10)
+
+**The problem (B1).** A short horizon dilutes the edge, so the old contrast reads a null as "contradicts":
+- At L = 6, both arms are about 95% `mppi_filtered`: 30 s learned, then physics to the drogue. At full horizon, the
+  plan is all learned.
+- Suppose the JEPA edge does not depend on how far ahead the model predicts. Then Δ(6) is near 0 while Δ(full) is
+  near 0.164, so Δ(6) − Δ(full) < 0.
+- Row 3 would have read that null as "contradicts the framing".
+- Smoke test 14 shows it on a planted null: the raw contrast is −0.135 [−0.157, −0.115], while κ(6) is −0.000
+  [−0.080, +0.091].
+
+**The estimand.** F is `mppi_filtered` (the hybrid at L = 0). At each level L:
+- Δ(L) = log miss of `r0_nojepa` − R0 (unchanged)
+- ḡ(L) = F − the mean of R0 and `r0_nojepa`: the learned models' mean gain over physics alone
+- ρ(L) = Δ(L) / Δ(full): the share of the full-horizon edge reached at L
+- σ(L) = ḡ(L) / ḡ(full): the share of the learned models' gain reached at L
+- **κ(L) = ρ(L) − σ(L)**, read as:
+
+| κ(L) | Meaning |
+|---|---|
+| 0 | the edge accumulates with L like the learned models' gain: pure dilution |
+| > 0 | more of the edge than of the gain is reached by L: front-loaded, a short-lookahead edge |
+| < 0 | less of the edge than of the gain is reached by L: back-loaded |
+
+**Identifiable** only when both denominators are away from 0:
+- Δ(full)'s CI is above 0.
+- ḡ(full)'s CI excludes 0, on either side. Learned models clearly worse than physics still give a defined share.
+
+Both are stored 4.5 g flights, so the local notebook's power check answers this before any v6 flight. If κ is not
+identifiable, part D reports Δ(L) and the gains descriptively, with no horizon claim.
+
+The ledger's A256 means (`v5.T01.A256.<arm>.all.mean_log_miss`, 1,280 flights each, provisional) suggest it is
+identifiable:
+
+| Arm | Mean log miss | Gain over `mppi_filtered` |
+|---|---|---|
+| `mppi_filtered` | 0.670 | (reference) |
+| R0 | 0.467 | about 0.20 |
+| `r0_nojepa` | 0.631 | about 0.04 |
+
+So ḡ(full) ≈ +0.12. The paired CI comes from the power check.
+
+**Primary level (W5).** It is the shortest level that is valid for both primary arms (the no-blind rule) and not at
+the floor: L = 6, else 24, else 48.
+- **Floor at L:** both primary arms' gain over `mppi_filtered` has its 90% CI inside ±0.05 log miss.
+- **Before:** the floor was ±0.15 on every arm. That margin was close to the whole edge of 0.164, and a missing
+  secondary arm disabled the floor.
+- **No level qualifies:** the reading is "the design cannot answer the horizon question here".
+
+**Rows**, read at the primary level in this order:
+
+| Result | Row |
+|---|---|
+| κ > 0, CI excludes 0, 4 of 5 seeds | row 1 (front-loaded) |
+| κ < 0, CI excludes 0, 4 of 5 seeds | row 3 (back-loaded) |
+| κ's CI covers 0, and Δ keeps its sign at every valid level and at full | row 2 (absence of evidence, not equivalence) |
+| otherwise | inconclusive: report Δ(L) and κ(L) without a claim |
+
+The rows' paper wording is unchanged. **Before the run, re-read rows 1 and 3** against the title's "long-horizon"
+(audit B1 d). Row 1 says "long-horizon is earned" for an edge that shrinks as the horizon grows.
+
+**Descriptive only:**
+- the raw Δ(L) − Δ(full), which is negative under the null
+- ρ, σ and the gains at each level
+- the slope of κ against log L, over the valid levels only, with "full" left out (M3). Full's real lookahead is the
+  time to go: about 100–115 steps at entry and shrinking, not 188.
+
+**Mechanism:** the lead-L state error (section 8.2, item 4), as a median per arm and seed, against the hybrid's
+closed-loop mean log miss at the same L. With four models, the Spearman correlation is descriptive.
+
+**Methods notes:**
+- **(M6) Two g-load definitions in the stitched cost.** The learned segment uses the mean specific aero force over
+  substeps; the physics tail uses the maximum over substeps. So the g term shifts slightly with L. It is the same for
+  both arms, so it mostly cancels in Δ(L).
+- **(M10) The power check.** Its target, half the current effect, was set for the raw contrast, which no longer
+  decides. The check now also reports a rough detectable κ and whether κ is identifiable.
+
+### 8.6 Found and left as is
+
+- **M7, hand-off precision:** the physics tail restarts from the float32 learned state, a centimetre-level effect.
+  Test 13 measures it: within 3.1 cm and 3.4 mm/s. Negligible.
+- **M8, anchor provenance:** Δ(full) uses stored flights (v4's runner for R0, v5's for `r0_nojepa`); the levels use v6
+  flights. G1 and G3 (the E0 rule) are the bridge, now with the identical share reported.
+- **M1:** the rest of the code checked out as faithful to the plan:
+  - the parameter count
+  - R0's recipe fields
+  - the AS1/DS1 seeding
+  - the common-random-number pairing
+  - the g-sweep jobs
+- **Not built (it needs new flights, so it is the user's call):**
+  - a physics-first, learned-last arm: physics for the first T − L steps, learned for the last L. It would test "how
+    far ahead" directly (B1 c).
+  - a full 1,280-flight L = 0 reference for the no-blind rule, instead of G2's 64 paired flights: about 1 L4-hour
+    (about 2.3 units)
+
+### 8.7 Smoke tests added (W7)
+
+- **13. The stitch.** The hybrid runs with physics standing in for the learned model, at L = 6, 24 and 48, against
+  pure physics on 64 samples.
+  - Passes when: rows up to L are identical, the hand-off is exact, the tail is within 1 m, 0.1 m/s and 1e-4 g, and
+    each sample's first drogue crossing is the same.
+  - Four broken stitches must each be caught:
+    - the tail flown on u instead of u[:, L:]
+    - the bank not replayed to step L
+    - the hand-off a step early
+    - a step lost at the join
+  - A scripted batch checks the per-decision no-cross counts.
+- **14. The decision rules.** Every decision row of parts A, B and D, on synthetic cubes with planted effects:
+  - **Part A:** like R0, like `r0_nojepa` and halfway, on A256 and AS1; and no edge
+  - **Part B:** holds, shrinks, grows, floor, pending, invalid, and no edge at one limit
+  - **Part D:**
+    - the dilution null
+    - front- and back-loaded edges, also with the learned arms worse than physics
+    - the floor, and a level invalid for one arm, each moving the primary level to 24
+    - no gain over physics (not identifiable)
+    - a missing flight (pending)
+- **6. The whole notebook** now also checks the lead CSVs, G2's 64 per-condition L = 0 counts, and the per-decision
+  counts in the hybrid records.
+
+### 8.8 Cost
+
+| Change | L4 time | Units at 2.33/h |
+|---|---|---|
+| G2 at 64 conditions: 112 more flights (the hybrid at L = 0 and `mppi_filtered`, about 1,200 per L4-hour) | about 6 minutes | about 0.25 |
+| the lead-L errors in phase 8: open-loop predictions, no planner (an estimate) | a few minutes | small |
+| the per-decision log | none measurable | none |
+
+Section 6's totals stand: about 31–33 L4-hours (72–77 units) without C2.

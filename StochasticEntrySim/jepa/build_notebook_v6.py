@@ -47,8 +47,9 @@ or R0's two-stage recipe? `r0_staged` freezes `r0_nojepa`'s world model and trai
 R0's exact settings. **B:** does the edge depend on how tight the load limit is? Every arm flies again at 8 g and
 3.5 g (only the limit changes). **D:** does the edge depend on how far ahead the world model must predict? A hybrid
 rollout predicts the first L = 6, 24 or 48 steps with the learned model and the rest with `mppi_filtered`'s physics.
-The decision tables were written before any flight; the **local analysis notebook**
-(`ReEntryAI_JEPA_v6_analysis_local.ipynb`, on your laptop, free) fills them in from Drive.
+The decision tables were written before any flight (with the dated changes of 2026-11-30 after a code audit, also
+before any flight: plan §8); the **local analysis notebook** (`ReEntryAI_JEPA_v6_analysis_local.ipynb`, on your
+laptop, free) fills them in from Drive.
 
 **How to run.** Start it after E3's `gru_pi` has finished (v6 needs every E3 checkpoint). Open in Colab (badge
 above); it opens on an **L4 GPU** runtime: **Runtime → Run all**. Nothing needs editing. **After any disconnect,
@@ -248,16 +249,16 @@ def _phase_md(ph: str) -> str:
         "1": """
 ## 3. Phase 1: gates G1–G5
 
-Before any study flight, on 8 flights each (spread over seeds, cases and atmospheres): **G1** stored R0 and
-`r0_nojepa` A256 flights re-fly to the same result (v5's E0 rule: bit for bit, else the E0b tolerance); **G2** the
-hybrid at L = 0 equals `mppi_filtered` bit for bit when both fly in the same batch, and the re-flown `mppi_filtered`
-flights match its stored ones under the E0 rule (a re-flight in another batch can differ in the last float32 bit, and
-v5's batches are not recorded); **G3** the hybrid at L = full equals the stored
-R0 and `r0_nojepa` flights (E0 rule; it also measures each arm's full-horizon no-cross share, one of phase 5's
-two references; G2 measures the other, at L = 0);
-**G4** at the hand-off the physics tail starts exactly at the learned model's predicted state and bank; **G5** an
-8 g or 3.5 g job differs from the 4.5 g job only in `g_limit` (`amax_g` for FNPEG). `01_checks/G<k>.json`, `.csv`,
-`.done`. **Any gate failing is a stop rule.**
+Before any study flight (conditions spread over seeds, cases and atmospheres): **G1** 8 stored R0 and 8 stored
+`r0_nojepa` A256 flights re-fly to the same result (v5's E0 rule: bit for bit, else the E0b tolerance); **G2** on 64
+conditions, the hybrid at L = 0 equals `mppi_filtered` bit for bit when both fly in the same batch, and the re-flown
+`mppi_filtered` flights match their stored ones under the E0 rule, where a mean log-miss shift within ±0.05 also
+passes (a re-flight in another batch can differ in the last float32 bit, and v5's batches are not recorded); these
+64 L = 0 flights are phase 5's no-blind reference; **G3** 8 hybrid flights at L = full equal the stored R0 and
+`r0_nojepa` flights (E0 rule; it also reports each arm's full-horizon no-cross share); **G4** at the hand-off the
+physics tail starts exactly at the learned model's predicted state and bank; **G5** an 8 g or 3.5 g job differs from
+the 4.5 g job only in `g_limit` (`amax_g` for FNPEG). The share of bit-identical flights is reported for G1, G2's
+stored half and G3. `01_checks/G<k>.json`, `.csv`, `.done`. **Any gate failing is a stop rule.**
 """,
         "2": """
 ## 4. Phase 2: train `r0_staged` (part A, 5 seeds)
@@ -265,8 +266,10 @@ two references; G2 measures the other, at L = 0);
 Stage 1 is `r0_nojepa`'s world model, frozen; stage 2 is R0's prober recipe (`study_v4.r0_pi`) exactly. Checked in
 code: parameter count equals R0's (2,454,531); the stage-2 config equals `r0_pi` and R0's own checkpoint field by
 field; the world model's weights hash the same before and after; every loss finite; the final validation loss below
-the first evaluation's (both at the curriculum's first length). `train_state.pt` (and `.prev`) every 5 minutes and
-at each curriculum switch; `ckpt.pt` last. **A broken criterion is a stop rule** (no retuning).
+the first logged evaluation's (both at the curriculum's first length). Recorded per seed: whether the data stats
+equal R0's checkpoint's, and how `r0_nojepa`'s stage 1 was trained (learning-rate multiplier, steps, run).
+`train_state.pt` (and `.prev`) every 5 minutes and at each curriculum switch; `ckpt.pt` last. **A broken criterion is
+a stop rule** (no retuning).
 """,
         "3": """
 ## 5. Phase 3: fly `r0_staged` at 4.5 g
@@ -285,10 +288,12 @@ lower at 3.5 g than at 4.5 g, else the phase is **invalid** (design failure) and
 ## 7. Phase 5: horizon sweep, primary arms (part D)
 
 R0 and `r0_nojepa` with the hybrid rollout at L = 6, 24 and 48 learned steps (then `mppi_filtered`'s physics to the
-drogue crossing), A256 at 4.5 g. Each record carries its no-cross count. **No blind planning:** a level whose share
-of samples taking the no-cross penalty exceeds the larger of its two endpoints, the full-horizon share (learned only,
-G3) and the L = 0 share (physics only, G2), by more than 1 percentage point is **invalid**. (The physics tail alone
-leaves some samples uncrossed, so the full-horizon share alone would invalidate levels that are not blind.)
+drogue crossing), A256 at 4.5 g. Each record carries its no-cross counts, in total and per decision. **No blind
+planning:** paired on G2's 64 L = 0 conditions, a level's share of samples taking the no-cross penalty, and its share
+of blind decisions (at least half of a decision's samples never cross), may each exceed the L = 0 flights' (physics
+only) by at most 1 percentage point; otherwise the level is **invalid** for that arm, and the analysis reports it. The
+full-horizon share (G3) is reported but does not raise the limit, since an arm that plans blind at full horizon would
+otherwise let any level pass.
 """,
         "6": """
 ## 8. Phase 6: g-limit sweep, secondary arms
@@ -298,15 +303,17 @@ leaves some samples uncrossed, so the full-horizon share alone would invalidate 
         "7": """
 ## 9. Phase 7: horizon sweep, secondary arms
 
-`gru_direct` and `r0_staged` at L = 6, 24, 48 (their full-horizon no-cross reference: 8 hybrid flights at
-L = full each, `01_checks/noblind_ref_<arm>.json`). Same rule as phase 5.
+`gru_direct` and `r0_staged` at L = 6, 24, 48. Same rule as phase 5 (their full-horizon no-cross shares are
+reported: 8 hybrid flights at L = full each, `01_checks/noblind_ref_<arm>.json`).
 """,
         "8": """
 ## 10. Phase 8: open loop
 
-Footprint error on the test split for R0, `r0_staged`, `r0_nojepa` and `gru_direct`: at part D's lead times (30,
-120, 240 s before the drogue crossing), from entry ("full"), and at stage 9's times to go
-(`03_open_loop/footprint_<arm>_seed<k>.csv`). A non-finite error marks the phase **invalid**.
+On the test split, for R0, `r0_staged`, `r0_nojepa` and `gru_direct`: the state error at part D's lookaheads (L = 6,
+24 and 48 steps), from a start every 10 steps of each episode, which is the state a hybrid at L hands to its physics
+tail (`03_open_loop/lead_<arm>_seed<k>.csv`); and the drogue-point footprint error from the last 30, 120 and 240 s,
+stage 9's times to go and from entry ("full") (`footprint_<arm>_seed<k>.csv`). A non-finite error marks the phase
+**invalid**.
 """,
     }[ph]
 

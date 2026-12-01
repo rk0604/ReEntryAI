@@ -23,9 +23,15 @@ fly_v4's V2 adapter unchanged) is written last.
 The phase-2 criteria (plan 5b) are checked here and returned in the summary: parameter count equals R0's
 (2,454,531 at v2's defaults, and the R0 checkpoint's own count); the stage-2 config equals study_v4.r0_pi field by
 field (and R0's recorded pi_cfg); the world model's weights hash-identical before and after; every loss finite; the
-final validation loss below the first evaluation's (both at the first curriculum horizon on the same fixed
-validation batch: the untrained prober at step 0 and the trained one at the end). A broken criterion raises
+final validation loss below the first evaluation's: the first logged evaluation (after log_every steps) at the first
+curriculum horizon, against the trained prober on the same fixed validation batch at that horizon (audit M2,
+2026-11-30: before, the untrained prober at step 0, which any training beats). A broken criterion raises
 StagingCheckFailed; the notebook turns it into a stop rule.
+
+Recorded, not stop rules (audit W1): whether the training data's normalization also equals R0's checkpoint's (so
+"same data, split and normalization" is checked for all three models), and how r0_nojepa's stage 1 was trained (its
+learning-rate multiplier and step count, from its model.json), for the ledger next to the result: the comparison
+r0_staged vs R0 changes the stage-1 objective together with its stage-1 training.
 """
 
 from __future__ import annotations
@@ -102,6 +108,27 @@ def n_params(*mods) -> int:
 
 def r0_spec(cfg4) -> dict:
     return AB.variant_spec(cfg4, "R0")
+
+
+def stage1_record(cfg4, nojepa_path, ck: dict) -> dict:
+    """How each frozen world model's stage 1 was trained: r0_nojepa's run (its model.json next to the checkpoint,
+    else the checkpoint's extra) and R0's (study_v4.r0_wm). For the ledger (audit W1)."""
+    p = Path(nojepa_path)
+    info = {}
+    if (p.parent / "model.json").exists():
+        try:
+            info = json.loads((p.parent / "model.json").read_text())
+        except (OSError, ValueError):
+            info = {}
+    ex = ck.get("extra") or {}
+    pick = {k: info.get(k, ex.get(k)) for k in ("lr_mult", "lr", "steps")}
+    tc = info.get("train_cfg") or ex.get("train_cfg") or {}
+    r0wm = dict(cfg4.r0_wm)
+    return {"r0_nojepa": {**pick, "run": p.parent.name, "fallback_run": p.parent.name.startswith("lr_x"),
+                          "curriculum": tc.get("curriculum"), "batch": tc.get("batch"),
+                          "weight_decay": tc.get("weight_decay"), "loss": "e3_loss (state, joint with its prober)"},
+            "R0": {"lr": r0wm.get("lr"), "steps": r0wm.get("steps"), "batch": r0wm.get("batch"),
+                   "curriculum": _norm(r0wm.get("curriculum")), "loss": "JEPA (latent prediction + SIGReg)"}}
 
 
 def stage2_cfg(cfg4, seed: int) -> V.TrainCfgV2:
@@ -272,9 +299,13 @@ def train_staged_seed(cfg4, data: dict, L, seed: int, nojepa_path, r0_ckpt, devi
     cc = config_check(cfg4, tc, r0.get("extra"))
     if not cc["ok"]:
         raise StagingCheckFailed("stage-2 config", json.dumps(cc, default=str))
-    # ---- the data's normalization equals the frozen world model's ----
+    # ---- the data's normalization equals the frozen world model's (a stop rule) and R0's (recorded) ----
     if _norm(data["stats"].to_dict()) != _norm(ck["stats"]):
         raise StagingCheckFailed("normalization stats", "the training windows' stats differ from r0_nojepa's")
+    stats_r0 = _norm(data["stats"].to_dict()) == _norm(r0["stats"].to_dict())
+    if not stats_r0:
+        log(f"  [r0_staged seed {seed}] NOTE: the training data's normalization differs from R0's checkpoint's "
+            "(recorded in model.json; r0_staged and r0_nojepa share theirs)")
     ds_tr, ds_va = AB.windows_for(data, wm.rf)
     h0 = state_hash(wm)
     t0 = time.time()
@@ -286,16 +317,24 @@ def train_staged_seed(cfg4, data: dict, L, seed: int, nojepa_path, r0_ckpt, devi
     hist = out["hist"]
     first = (hist["val"][0] or {}).get("state") if hist["val"] else None
     final = (hist["val"][-1] or {}).get("state") if hist["val"] else None
-    if not out["val_end_T_first"] < out["val0_T_first"]:
+    # the first logged evaluation at the first curriculum horizon (same batch as val_end_T_first)
+    at_first = [(v or {}).get("state") for T, v in zip(hist["T"], hist["val"]) if int(T) == int(out["T_first"])]
+    val_first_eval = at_first[0] if at_first else None
+    ref = val_first_eval if val_first_eval is not None else out["val0_T_first"]
+    ref_what = "the first logged evaluation" if val_first_eval is not None else "the untrained prober (no logged " \
+                                                                                 "evaluation at the first horizon)"
+    if not out["val_end_T_first"] < ref:
         raise StagingCheckFailed("validation loss did not fall",
-                                 f"seed {seed}: {out['val_end_T_first']:.4g} after training vs {out['val0_T_first']:.4g} "
-                                 f"before (T={out['T_first']}, same validation batch)")
+                                 f"seed {seed}: {out['val_end_T_first']:.4g} after training vs {ref:.4g} at {ref_what} "
+                                 f"(T={out['T_first']}, same validation batch)")
     extra = {"variant": STAGED, "seed": int(seed), "recipe": "r0_nojepa world model (frozen) + R0's stage 2",
              "r0_nojepa_ckpt": str(nojepa_path), "r0_nojepa_sha256": file_sha256(nojepa_path),
              "r0_ckpt": str(r0_ckpt), "pi_cfg": asdict(tc), "wm_sha256_before": h0, "wm_sha256_after": h1,
              "params": have, "train_s": round(time.time() - t0), "n_train_episodes": len(data["train"]),
              "val0_T_first": out["val0_T_first"], "val_end_T_first": out["val_end_T_first"],
-             "val_first_logged": first, "val_final_logged": final}
+             "val_first_eval_T_first": val_first_eval, "val_fell_reference": ref_what,
+             "val_first_logged": first, "val_final_logged": final, "stats_equal_r0": stats_r0,
+             "stage1": stage1_record(cfg4, nojepa_path, ck)}
     buf = io.BytesIO()
     torch.save({"version": 2, "wm": (wm.hparams, {k: v.cpu() for k, v in wm.state_dict().items()}),
                 "pi": (pi.hparams, {k: v.cpu() for k, v in pi.state_dict().items()}),
@@ -307,7 +346,8 @@ def train_staged_seed(cfg4, data: dict, L, seed: int, nojepa_path, r0_ckpt, devi
     L.write_csv(pd.DataFrame(rows), d / "train_log.csv")
     info = {**extra, "config_check": cc, "criteria": {
         "param_count": have, "param_count_r0": r0_have, "config_equal": cc["ok"], "wm_hash_identical": h1 == h0,
-        "losses_finite": True, "val_fell": out["val_end_T_first"] < out["val0_T_first"]}}
+        "losses_finite": True, "val_fell": out["val_end_T_first"] < ref, "val_fell_vs_untrained":
+        out["val_end_T_first"] < out["val0_T_first"], "stats_equal_r0_nojepa": True, "stats_equal_r0": stats_r0}}
     L.write_json(d / "model.json", info)
     L.save_large(buf.getvalue(), ckpt)               # written last: its presence marks the seed done
     return {**info, "cached": False}

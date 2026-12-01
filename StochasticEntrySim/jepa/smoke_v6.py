@@ -5,7 +5,8 @@ jepa/smoke_v6.py: the v6 study's smoke tests (jepa/plan_v6.md 5b), local, CPU, s
                                         "Is JEPA needed?" smoke run's, JEPA_V6_FIXTURE, default %TEMP%/jepa_v5n_smoke)
                                         and the data; the R0 and E3 AS1/DS1 flights the v5 fixture lacks are flown into
                                         the copy (v6's Setup needs every stored 4.5 g flight it pairs with)
-    python jepa/smoke_v6.py unit        tests 1-5, 7-9, 11 (module level, a fresh fake Drive)
+    python jepa/smoke_v6.py decisions   test 14 (the decision rules on planted effects; no Drive, seconds)
+    python jepa/smoke_v6.py unit        tests 1-5, 7-9, 11, 13 (module level, a fresh fake Drive)
     python jepa/smoke_v6.py notebook    test 12 (simulated stall), then test 6 (the whole notebook on the smoke study,
                                         resuming after the watchdog's release), then test 10 (static checks and the
                                         nothing-to-do release on a rerun)
@@ -13,14 +14,17 @@ jepa/smoke_v6.py: the v6 study's smoke tests (jepa/plan_v6.md 5b), local, CPU, s
     python jepa/smoke_v6.py all
 
 Work folder: JEPA_V6_SMOKE_WORK (default %TEMP%/jv6smoke). Results: <work>/results_<part>.json, one line per check.
-The 12 tests:
-     1 the parameter count equals R0's            7 hybrid L=0 == mppi_filtered, L=full == the learned model
-     2 the stage-2 config equals study_v4.r0_pi   8 a g-limit job differs only in g_limit / amax_g
-     3 the frozen world model's hash is unchanged 9 git diff against space-jepa5-needed: no existing file changed
-     4 r0_staged loads and flies (V2 adapter)    10 the notebook's release helper, hook, watchdog, nothing-to-do
-     5 resume is bit exact (training, flights)      release and final release cell
-     6 one smoke flight per suite, limit, level  11 a write outside ReEntryAI_jepa_v6/ raises
-                                                 12 the watchdog releases on a simulated stall
+The 14 tests (13 and 14 added after the code audit, 2026-11-30, its W7):
+     1 the parameter count equals R0's            8 a g-limit job differs only in g_limit / amax_g
+     2 the stage-2 config equals study_v4.r0_pi   9 git diff against space-jepa5-needed: no existing file changed
+     3 the frozen world model's hash is unchanged 10 the notebook's release helper, hook, watchdog, nothing-to-do
+     4 r0_staged loads and flies (V2 adapter)       release and final release cell
+     5 resume is bit exact (training, flights)   11 a write outside ReEntryAI_jepa_v6/ raises
+     6 one smoke flight per suite, limit, level  12 the watchdog releases on a simulated stall
+     7 hybrid L=0 == mppi_filtered, L=full ==    13 the hybrid stitch with physics as the learned model (exact to L,
+       the learned model                            then float32 rounding), four mutants caught, per-decision counts
+                                                 14 every decision row of parts A, B, D on planted effects, with B1's
+                                                    dilution null
 """
 
 from __future__ import annotations
@@ -205,7 +209,287 @@ def flight_resume_jobs(R, kind: str) -> List[dict]:
 
 
 # ============================================================================
-# Tests 1-5, 7-9, 11
+# Test 14: the decision rules on planted effects (no Drive, seconds)
+# ============================================================================
+def decisions() -> None:
+    """Test 14 (audit W7): every decision row of parts A, B and D (jepa/analysis_v6.py, the code the analysis notebook
+    runs) on synthetic cubes with planted effects, including B1's dilution null, which the raw contrast Delta(6) -
+    Delta(full) reads as "contradicts the framing" and kappa must not."""
+    import numpy as np
+    from jepa import analysis_v6 as AV
+    section("14. the decision rules on planted effects")
+    st = AV.Stats(range(5), 400)
+    E = AV.EFFECT
+    n = [100]
+
+    def syn(effect, base=0.5, noise=0.1):
+        n[0] += 1
+        return AV.synthetic(n[0], base=base, effect=effect, noise=noise)
+
+    def binary(p, n_cases=400, n_atm=2):
+        n[0] += 1
+        return (np.random.default_rng(n[0]).random((1, n_atm, n_cases)) < p).astype(float)
+
+    def m(X):
+        return float(np.nanmean(X))
+
+    def pin(X, target):
+        """X shifted by a constant so its mean is exactly target: a planted null holds exactly in the sample, so the
+        test checks the rule's logic, not a 95% interval's luck."""
+        return X + (target - m(X))
+
+    # ---- part A: the share of the r0_nojepa -> R0 gap that r0_staged closes ----
+    got_a, want_a = {}, {}
+    r0, nj = syn(0.0), syn(E)
+    for name, g_true, want in (("A256 like R0", 1.0, "≈ R0"), ("A256 like r0_nojepa", 0.0, "stays near r0_nojepa"),
+                               ("A256 halfway", 0.5, "inconclusive")):
+        stg = syn(E * (1.0 - g_true))
+        if g_true == 0.5:
+            stg = pin(stg, m(nj) - 0.5 * (m(nj) - m(r0)))
+        gap = st.estimate(f"t14 {name} gap", [nj, stg, r0], AV.st_gap_closed)
+        res = AV.reading_part_a("A256", gap, st.compare(f"t14 {name} edge", nj, r0),
+                                st.compare(f"t14 {name} vs R0", stg, r0), st.compare(f"t14 {name} vs nj", stg, nj))
+        got_a[name], want_a[name] = res, want
+    ts = np.arange(400) % 5
+    b0, b1 = binary(0.42), binary(0.64)
+    for name, p, want in (("AS1 lands like R0", 0.42, "lands like R0"), ("AS1 lands like r0_nojepa", 0.64,
+                                                                           "lands like r0_nojepa"),
+                          ("AS1 halfway", 0.53, "inconclusive")):
+        bs = binary(p)
+        if want == "inconclusive":
+            bs = pin(bs, m(b1) - 0.5 * (m(b1) - m(b0)))
+        gap = st.estimate(f"t14 {name} gap", [b1, bs, b0], AV.st_gap_closed, ts)
+        res = AV.reading_part_a("AS1", gap, st.compare(f"t14 {name} edge", b1, b0, "success", ts),
+                                st.compare(f"t14 {name} vs R0", bs, b0, "success", ts),
+                                st.compare(f"t14 {name} vs nj", bs, b1, "success", ts))
+        got_a[name], want_a[name] = res, want
+    no_edge = pin(syn(0.0), m(r0))
+    res = AV.reading_part_a("A256", st.estimate("t14 no edge gap", [no_edge, syn(0.0), r0], AV.st_gap_closed),
+                            st.compare("t14 no edge", no_edge, r0), st.compare("t14 ne r0", no_edge, r0),
+                            st.compare("t14 ne nj", no_edge, no_edge))
+    got_a["no edge to split"], want_a["no edge to split"] = res, "inconclusive"
+    bad_a = [k for k in want_a if want_a[k] not in (got_a[k][0] + " | " + got_a[k][1])]
+    check("14a. part A: r0_staged planted like R0, like r0_nojepa and halfway, on A256 (clustered bootstrap) and AS1 "
+          "(binary landings, two-stage bootstrap by training seed), read as like R0 / like r0_nojepa / inconclusive; "
+          "no edge between R0 and r0_nojepa reads as inconclusive", not bad_a,
+          f"({ {k: got_a[k][0] for k in bad_a} })")
+
+    # ---- part B: the g-limit interaction ----
+    PRIM = ("R0", "r0_nojepa", "mppi_filtered", "fnpeg")
+    allc = {a: True for a in PRIM}
+    got_b, want_b = {}, {}
+    for name, deltas, want in (("constant edge", (E, E, E), "holds across g limits"),
+                               ("shrinks", (0.0, E, 2 * E), "edge shrinks"),
+                               ("grows", (2 * E, E, 0.0), "the opposite of the framing")):
+        lo, mid, hi = deltas                                    # Delta(3.5 g), Delta(4.5 g), Delta(8 g)
+        cub = {g: (syn(0.0), syn(d)) for g, d in ((3.5, lo), (4.5, mid), (8.0, hi))}
+        if name == "constant edge":
+            cub = {g: (a, pin(b, m(a) + E)) for g, (a, b) in cub.items()}
+        per_g = {g: st.compare(f"t14 B {name} {g}", b, a) for g, (a, b) in cub.items()}
+        prim = st.compare(f"t14 B {name} prim", cub[3.5][1] - cub[3.5][0], cub[8.0][1] - cub[8.0][0])
+        fl = AV.floor_part_b({a: 0.95 for a in PRIM}, PRIM, allc)
+        got_b[name], want_b[name] = AV.reading_part_b(prim, per_g, fl, False, 3.5, 8.0), want
+    fl_yes = AV.floor_part_b({"R0": 0.3, "r0_nojepa": 0.2, "mppi_filtered": 0.4, "fnpeg": 0.1}, PRIM, allc)
+    fl_no = AV.floor_part_b({"R0": 0.3, "r0_nojepa": 0.2, "mppi_filtered": 0.4, "fnpeg": 0.9}, PRIM, allc)
+    fl_pend = AV.floor_part_b({"R0": 0.3, "r0_nojepa": 0.2, "mppi_filtered": 0.4}, PRIM, {**allc, "fnpeg": False})
+    got_b["floor"] = AV.reading_part_b(prim, per_g, fl_yes, False, 3.5, 8.0)
+    want_b["floor"] = "floor effect"
+    got_b["floor arm incomplete"] = AV.reading_part_b(prim, per_g, fl_pend, False, 3.5, 8.0)
+    want_b["floor arm incomplete"] = "pending"
+    got_b["invalid phase 4"] = AV.reading_part_b(prim, per_g, fl_no, True, 3.5, 8.0)
+    want_b["invalid phase 4"] = "design failure"
+    zero_at_lo = {g: (a, pin(b, m(a) + d)) for g, d in ((3.5, 0.0), (4.5, E), (8.0, 0.0))
+                  for a, b in [(syn(0.0), syn(d))]}
+    pg = {g: st.compare(f"t14 B z {g}", b, a) for g, (a, b) in zero_at_lo.items()}
+    pz = st.compare("t14 B z prim", zero_at_lo[3.5][1] - zero_at_lo[3.5][0], zero_at_lo[8.0][1] - zero_at_lo[8.0][0])
+    got_b["no edge at a limit"] = AV.reading_part_b(pz, pg, fl_no, False, 3.5, 8.0)
+    want_b["no edge at a limit"] = "inconclusive"
+    bad_b = [k for k in want_b if want_b[k] not in " | ".join(got_b[k])]
+    check("14b. part B: a constant edge reads as 'holds across limits', a planted shrink / growth as shrinks / grows, "
+          "a collapse of every primary arm as the floor, a missing primary arm as pending (not 'no floor'), an "
+          "invalid phase 4 as left out, and no edge at one limit as inconclusive (not 'holds')",
+          fl_yes is True and fl_no is False and fl_pend is None and not bad_b, f"({ {k: got_b[k][0] for k in bad_b} })")
+
+    # ---- part D: the dilution-corrected horizon estimand ----
+    K, LV = 188, (6, 24, 48)
+    gR, gN = 0.5, 0.5 - E                                       # each arm's gain over physics at full horizon
+    gbar = 0.5 * (gR + gN)
+
+    def flights(edge_at, w, null=False, gb=gbar):
+        """F, R0[L], NJ[L]: the learned share w(L) of the two arms' mean gain over physics (gb at full; negative: the
+        learned arms worse than physics), and the edge edge_at(L) split evenly between them. null: NJ[L] shifted so
+        kappa(L) is exactly 0 in the sample (pin's reason)."""
+        F = syn(0.0, base=1.0)
+        R, N = {}, {}
+        for L in LV + (K,):
+            ww = 1.0 if L == K else w[L]
+            e = E if L == K else edge_at(L)
+            R[L] = syn(-(ww * gb + e / 2), base=1.0)
+            N[L] = syn(-(ww * gb - e / 2), base=1.0)
+        if null:
+            dK, gK = m(N[K]) - m(R[K]), m(F) - 0.5 * (m(R[K]) + m(N[K]))
+            for L in LV:
+                d, g = m(N[L]) - m(R[L]), m(F) - 0.5 * (m(R[L]) + m(N[L]))
+                N[L] = N[L] + (g / gK - d / dK) / (1 / dK + 1 / (2 * gK))
+        return F, R, N
+
+    ok_all = lambda a, L: True                                   # noqa: E731
+    w = {6: 0.2, 24: 0.5, 48: 0.8}
+    got_d, want_d = {}, {}
+    for name, edge_at, ww, valid, want, lvl, gb in (
+            ("dilution null", lambda L: w[L] * E, w, ok_all, AV.ROW_NULL[1], 6, gbar),
+            ("front-loaded edge", lambda L: E, w, ok_all, AV.ROW_FRONT[1], 6, gbar),
+            ("back-loaded edge", lambda L: 0.0, w, ok_all, AV.ROW_BACK[1], 6, gbar),
+            ("floor at L = 6", lambda L: (0.0 if L == 6 else w[L] * E), {**w, 6: 0.0}, ok_all, AV.ROW_NULL[1], 24,
+             gbar),
+            ("L = 6 invalid for r0_nojepa", lambda L: w[L] * E, w, lambda a, L: not (a == "r0_nojepa" and L == 6),
+             AV.ROW_NULL[1], 24, gbar),
+            ("dilution null, learned arms worse than physics", lambda L: w[L] * E, w, ok_all, AV.ROW_NULL[1], 6,
+             -0.3),
+            ("front-loaded edge, learned arms worse than physics", lambda L: E, w, ok_all, AV.ROW_FRONT[1], 6,
+             -0.3)):
+        F, R_, N_ = flights(edge_at, ww, null=want == AV.ROW_NULL[1], gb=gb)
+        d = AV.part_d(st, F, R_, N_, K, LV, valid)
+        got_d[name] = d
+        want_d[name] = (want, lvl)
+    F, R_, N_ = flights(lambda L: w[L] * E, w)
+    R_[K] = syn(-E / 2, base=1.0)                               # the learned arms no better than physics on average
+    N_[K] = pin(syn(E / 2, base=1.0), 2 * m(F) - m(R_[K]))
+    got_d["no gain over physics"] = AV.part_d(st, F, R_, N_, K, LV, ok_all)
+    want_d["no gain over physics"] = ("not identifiable", 6)
+    F, R_, N_ = flights(lambda L: w[L] * E, w)
+    N_[6] = N_[6].copy()
+    N_[6][0, 0, 0] = np.nan
+    got_d["a flight missing"] = AV.part_d(st, F, R_, N_, K, LV, ok_all)
+    want_d["a flight missing"] = ("pending", None)
+    bad_d = [k for k, (txt, lvl) in want_d.items()
+             if txt not in " | ".join(got_d[k]["decision"]) or got_d[k].get("primary_level") != lvl]
+    raw = got_d["dilution null"]["raw_6"]
+    check("14c. part D: the dilution null (Delta grows with L only because more of the plan is learned) reads as 'no "
+          "dependence on horizon', not 'contradicts', although the raw Delta(6) - Delta(full) CI is below 0; a planted "
+          "front-loaded / back-loaded edge reads as row 1 / row 3, also when the learned arms are worse than physics; "
+          "the floor at L = 6 and a level invalid for one arm move the primary level to 24; no gain over physics is "
+          "'not identifiable'; a missing flight is pending",
+          not bad_d and raw["ci_hi"] < 0,
+          f"({ {k: (got_d[k]['decision'][0], got_d[k].get('primary_level')) for k in bad_d} }; raw Δ(6) - Δ(full) "
+          f"{AV.fmt(raw)}; kappa(6) null {AV.fmt(got_d['dilution null']['kappa'][6])})")
+
+
+# ============================================================================
+# Test 13: the hybrid stitch
+# ============================================================================
+def stitch_test(R) -> None:
+    """Test 13 (audit W7): the hybrid's stitch with mppi_filtered's physics as the "learned" model must reproduce
+    pure physics (exact to step L, then float32 hand-off rounding); four mutants of HybridAdapter.rollout must be
+    caught; one context() call opens one decision per flight it serves."""
+    import inspect
+    import math
+    import textwrap
+    import torch
+    from jepa import fly_v5 as F5
+    from jepa import horizon_v6 as H
+    from jepa import study_v6 as S6
+    section("13. the hybrid stitch with physics as the learned model; mutants; per-decision no-cross counts")
+
+    class PhysAsLearned:
+        """mppi_filtered's physics behind the learned-model interface: a correct stitch reproduces pure physics."""
+        rf, M = 2, 1
+
+        def __init__(self):
+            self.p = F5.FilteredPhysicsAdapter("cpu", frozen=True)
+
+        def context(self, y_hists, jobs):
+            return self.p.context(y_hists, jobs).float()
+
+        def rollout(self, s0, y0, uh, u, n_sub, h_stop):
+            return self.p.rollout(s0, y0, uh, u, n_sub, h_stop)
+
+    torch.manual_seed(0)
+    B, K, h_stop = 64, 188, 7600.0
+    y0 = torch.tensor([[120000.0, 0.1, 0.2, 7800.0, math.radians(-1.6), 0.4]], dtype=torch.float32).repeat(B, 1)
+    y0[:, 4] += torch.linspace(-0.004, 0.004, B)
+    u = (torch.rand(B, K) * 2 - 1) * math.radians(90)
+    uh = torch.zeros(B, 24)
+    ctx5 = torch.tensor([[0.5, 0.0, 1.0, 1.0, 1.0]], dtype=torch.float64).repeat(B, 1)[None]   # float32-exact
+    s0 = torch.cat([ctx5, ctx5, torch.zeros(1, B, 1, dtype=torch.float64)], -1)
+    y_ref, g_ref = F5.FilteredPhysicsAdapter("cpu", frozen=True).rollout(ctx5, y0, uh, u, 2, h_stop)
+
+    def first_cross(y):
+        c_ = y[..., 0] <= h_stop
+        return torch.where(c_.any(-1), c_.float().argmax(-1), torch.full(c_.shape[:-1], -1.0)).long()
+
+    def stitch(cls, L):
+        ad_ = cls(PhysAsLearned(), L, "cpu", check=True)
+        ad_.D = 5
+        y6, gl = ad_.rollout(s0, y0, uh, u, 2, h_stop)
+        n_ = min(y6.shape[2], y_ref.shape[2])
+        dd = (y6[:, :, :n_] - y_ref[:, :, :n_]).abs()
+        # rollout_physics freezes a row once below h_stop and checks its early stop every 5 of its own steps
+        # (physics_v4.py), so the tail, which counts from L, may end up to 4 frozen rows apart: what the cost reads, the
+        # first crossing of every sample, must be the same
+        fa, fb = first_cross(y6[:, :, :n_]), first_cross(y_ref[:, :, :n_])
+        return {"head": float(dd[:, :, :L + 1].max()), "h_m": float(dd[..., 0].max()), "V_mps": float(dd[..., 3].max()),
+                "g": float((gl[:, :, :n_ - 1] - g_ref[:, :, :n_ - 1]).abs().max()),
+                "rows": (int(y6.shape[2]), int(y_ref.shape[2])), "handoff": float(ad_.handoff["max_abs"]),
+                "same_first_crossing": bool(torch.equal(fa, fb)),
+                "lengths_ok": int(y6.shape[2]) == int(y_ref.shape[2]) or bool((fa >= 0).all() and (fb >= 0).all())}
+
+    def within(r):
+        return (r["head"] == 0.0 and r["h_m"] <= 1.0 and r["V_mps"] <= 0.1 and r["g"] <= 1e-4
+                and r["same_first_crossing"] and r["lengths_ok"])
+
+    good = {L: stitch(H.HybridAdapter, L) for L in (6, 24, 48)}
+    src = textwrap.dedent(inspect.getsource(H.HybridAdapter.rollout))
+    mutants = {"tail flown on u, not u[:, L:]": ("u_t = u[:, L:].repeat_interleave(M, 0)",
+                                                 "u_t = u.repeat_interleave(M, 0)"),
+               "bank not replayed to step L": ("c[:, 0] = sig_L", "c[:, 0] = c[:, 0]"),
+               "hand-off a step early": ("y_hand = y6_l[:, :, L].reshape(B * M, 6)",
+                                         "y_hand = y6_l[:, :, L - 1].reshape(B * M, 6)"),
+               "a step lost at the join": ("y6_t[:, :, 1:].to(y6_l.dtype)", "y6_t[:, :, 2:].to(y6_l.dtype)")}
+    missing = [k for k, (a_, _) in mutants.items() if a_ not in src]
+    caught = {}
+    for name, (a_, b_) in mutants.items():
+        if a_ in src:
+            ns = {}
+            exec(compile(src.replace(a_, b_), f"<mutant: {name}>", "exec"), vars(H), ns)
+            cls = type("HybridMutant", (H.HybridAdapter,), {"rollout": ns["rollout"]})
+            caught[name] = all(not within(stitch(cls, L)) for L in (6, 24, 48))
+
+    # per-decision counts: one context() call opens one decision for each flight it serves
+    jobs13 = [S6.horizon_job(R, cc, "R0", 6, 0, stage="t13") for cc in R.a256()[:2]]
+    yh = torch.zeros(2, 12)
+    yh[:, 6] = 0.5
+    ad13 = H.HybridAdapter(PhysAsLearned(), 6, "cpu")
+    s1 = ad13.context([yh], jobs13[:1]).repeat(1, B, 1)          # decision 1 (flight 0): two MPPI iterations
+    ad13.rollout(s1, y0, uh, u, 2, h_stop)
+    ad13.rollout(s1, y0, uh, u, 2, h_stop)
+    s2 = ad13.context([yh], jobs13[:1]).repeat(1, B, 1)          # decision 2: a 12-step plan never reaches the drogue
+    ad13.rollout(s2, y0, uh, u[:, :12], 2, h_stop)
+    c3 = ad13.context([yh, yh], jobs13)                          # decision 3 (flight 0) and 1 (flight 1), one batch
+    ad13.rollout(torch.cat([c3[:, :1].repeat(1, B // 2, 1), c3[:, 1:].repeat(1, B // 2, 1)], 1), y0, uh, u, 2, h_stop)
+    f0, f1 = (ad13.fields(H.F.flight_id(j)) for j in jobs13)
+    sh0 = ad13.decision_shares(H.F.flight_id(jobs13[0]))
+    ref_nc = int((~(y_ref[..., 0] <= h_stop).any(-1)).sum())     # pure physics' no-cross samples on the full plan
+    dec = {"flight 0": {k: f0[k] for k in ("v6_decisions", "v6_rollouts", "v6_nocross_rows", "v6_blind_decisions",
+                                           "v6_fully_blind_decisions")}, "shares": [round(float(x), 4) for x in sh0],
+           "flight 1": {k: f1[k] for k in ("v6_decisions", "v6_rollouts", "v6_nocross_rows")}, "physics no-cross": ref_nc}
+    dec_ok = (f0["v6_decisions"] == 3 and f0["v6_rollouts"] == 4 and f0["v6_nocross_rows"] == 3 * B + B // 2
+              and f1["v6_decisions"] == 1 and f1["v6_rollouts"] == 1 and f1["v6_nocross_rows"] == B // 2
+              and len(sh0) == 3 and sh0[1] == 1.0 and abs(sh0[0] - ref_nc / B) < 1e-12
+              and f0["v6_blind_decisions"] == int((sh0 >= H.BLIND_SHARE).sum()) and f0["v6_fully_blind_decisions"] >= 1
+              and len(ad13.telemetry(H.F.flight_id(jobs13[0]))["v6_decision_nocross_share"]) == 3)
+    check("13. the hybrid stitch with physics as the 'learned' model reproduces pure physics at L = 6, 24, 48 (rows "
+          "0..L identical, the tail within 1 m, 0.1 m/s and 1e-4 g of float32 hand-off rounding, every sample's first "
+          "crossing the same, exact hand-off); each mutant (tail flown on u instead of u[:, L:], bank not replayed, hand-off a step early, a step "
+          "lost at the join) is caught; per decision: one context() call opens one decision per flight, a 12-step plan "
+          "is a fully blind decision, a mixed batch counts each flight's rows apart",
+          all(within(r) and r["handoff"] == 0.0 for r in good.values()) and not missing and caught
+          and all(caught.values()) and dec_ok,
+          f"(good {good}; caught {caught}; mutant source missing {missing}; decisions {dec})")
+
+
+# ============================================================================
+# Tests 1-5, 7-9, 11, 13
 # ============================================================================
 def unit() -> None:
     import numpy as np
@@ -346,6 +630,9 @@ def unit() -> None:
           "(every result field and telemetry array), and the hybrid counts its no-cross samples",
           all(not x for x in d0) and all(not x for x in dk) and all(f["v6_nocross_rows"] > 0 for f in nc),
           f"(L=0 diffs {d0}; L=full diffs {dk}; no-cross {[(f['v6_nocross_samples'], f['v6_nocross_rows']) for f in nc]})")
+
+    # ---- 13: the stitch itself (the anchors of test 7 never reach it) ----
+    stitch_test(R)
 
     # ---- 5: resume after a simulated disconnect (training and flights), in subprocesses ----
     section("5. resume is bit exact (training and flights)")
@@ -542,14 +829,28 @@ def notebook() -> None:
              else None for g in ("G1", "G2", "G3", "G4", "G5")}
     s_txt = (v6 / "00_study" / "RUN_SUMMARY.txt").read_text(encoding="utf-8")
     ol = sorted(p.name for p in L.open_loop.glob("footprint_*.csv"))
+    ll = sorted(p.name for p in L.open_loop.glob("lead_*.csv"))
+    import pandas as pd
+    lead_rows = {p: len(pd.read_csv(L.open_loop / p)) for p in ll}
+    g2 = json.loads((L.checks / "G2.json").read_text()) if (L.checks / "G2.json").exists() else {}
+    hyb = [_rec(L, j) for j in S6.horizon_jobs(R, S6.HORIZON_PRIMARY, R.cfg.horizon_levels[0])]
+    per_dec = all(x is not None and x["result"].get("v6_decisions", 0) > 0
+                  and len(x["telemetry"].get("v6_decision_nocross_share", [])) == x["result"]["v6_decisions"]
+                  for x in hyb)
     check("6. the whole notebook runs in smoke mode after the watchdog's release: every gate passes, every phase "
           "is marked done (pass or invalid), records exist for every suite (A256, AS1, DS1), limit (8 g, 3.5 g) and "
-          "horizon level (6, 24, 48); open-loop CSVs; status files; it releases with 'all GPU phases finished'",
+          "horizon level (6, 24, 48); G2 flies cfg.g2_n conditions and keeps their per-condition L = 0 counts; hybrid "
+          "records carry per-decision no-cross counts; open-loop footprint and lead-error CSVs (non-empty); status "
+          "files; it releases with 'all GPU phases finished'",
           r.returncode == 0 and all(gates.values()) and all(s in ("pass", "invalid") for s in states.values())
           and all(n == m and m > 0 for n, m in have.values()) and "all GPU phases finished" in txt
           and (v6 / "00_study" / "status.json").exists() and (v6 / "00_study" / "status_history.csv").exists()
-          and len(ol) == len(R.cfg.open_loop_arms) * len(R.seeds) and "phases (00_study/phases/):" in s_txt,
-          f"(exit {r.returncode}, {t / 60:.0f} min; gates {gates}; phases {states}; records {have}; open loop {len(ol)}) "
+          and len(ol) == len(ll) == len(R.cfg.open_loop_arms) * len(R.seeds) and all(v > 0 for v in lead_rows.values())
+          and g2.get("n") == R.cfg.g2_n and len(g2.get("l0_by_condition") or {}) == R.cfg.g2_n and per_dec
+          and "phases (00_study/phases/):" in s_txt,
+          f"(exit {r.returncode}, {t / 60:.0f} min; gates {gates}; phases {states}; records {have}; open loop "
+          f"{len(ol)} footprint, {len(ll)} lead ({sorted(set(lead_rows.values()))} rows); G2 n {g2.get('n')}, "
+          f"{len(g2.get('l0_by_condition') or {})} L = 0 conditions; per-decision counts {per_dec}) "
           + (txt[-3000:] if r.returncode else ""))
     inv = {ph: ((m or {}).get("info") or {}).get("note") for ph, m in marks.items() if states.get(ph) == "invalid"}
     print(f"   phases marked invalid in smoke (expected possible with tiny models): {inv}")
@@ -578,9 +879,11 @@ def analysis() -> None:
     r, txt, t = nb_run(NB_A, env, "ta_analysis", 3600)
     after = snap()
     files = {p.name for p in out.glob("*")}
-    want = {"power_check.csv", "partA_decision.csv", "partB_decision.csv", "partB_constraints.csv",
-            "partD_decision.csv", "partD_gain_over_filtered.csv", "partC1_heating.csv", "v6_summary.md",
-            "partD_mechanism.csv", "inventory.csv"}
+    want = {"power_check.csv", "partA_comparisons.csv", "partA_stage1.csv", "partA_decision.csv", "partB_delta.csv",
+            "partB_interaction.csv", "partB_decision.csv", "partB_constraints.csv", "partD_delta.csv",
+            "partD_gain_over_filtered.csv", "partD_kappa.csv", "partD_blind_planning.csv", "partD_decision.csv",
+            "partC1_heating.csv", "v6_summary.md", "partD_mechanism.csv", "partD_mechanism_spearman.csv",
+            "open_loop_footprint_ttg.csv", "inventory.csv"}
     check("analysis: the local notebook runs on the smoke study, writes every table to OUT_DIR, and leaves Drive "
           "untouched (no file added or changed)", r.returncode == 0 and want <= files and before == after,
           f"(exit {r.returncode}, {t:.0f}s, missing {sorted(want - files)}, drive changed {before != after}) "
@@ -595,13 +898,18 @@ if __name__ == "__main__":
         _train_child(sys.argv[2], sys.argv[3], int(sys.argv[4]))
     elif what == "_fly":
         _fly_child(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif what == "t13":                                   # test 13 alone, on the unit tests' Drive copy
+        RESULTS.clear()
+        stitch_test(unit_run(WORK / "drive_unit" if (WORK / "drive_unit").exists() else fresh_drive("drive_unit")))
+        save_results("t13")
+        sys.exit(0 if all(r["pass"] for r in RESULTS) else 1)
     elif what == "t12":                                   # test 12 alone, on its own Drive copy
         RESULTS.clear()
         stall_test(fresh_drive("drive_t12"))
         save_results("t12")
         sys.exit(0 if all(r["pass"] for r in RESULTS) else 1)
     else:
-        for part, fn in (("unit", unit), ("notebook", notebook), ("analysis", analysis)):
+        for part, fn in (("decisions", decisions), ("unit", unit), ("notebook", notebook), ("analysis", analysis)):
             if what in (part, "all"):
                 RESULTS.clear()
                 try:

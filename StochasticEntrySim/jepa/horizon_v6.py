@@ -25,7 +25,10 @@ flight's index in this batch (1 column, for the per-flight no-cross count). fly_
 it per sample, so every column reaches rollout() unchanged.
 
 Per flight it counts the samples (rollout rows) that take MPPI's no-cross penalty (no state at or below the drogue
-altitude in the stitched trajectory, the cost's own test), for plan 5b's "no blind planning" criterion; with
+altitude in the stitched trajectory, the cost's own test), for plan 5b's "no blind planning" criterion, in total and
+per decision (audit W2, 2026-11-30): every context() call opens a decision for the flights it serves, and the
+rollouts of that decision's MPPI iterations add to it. A decision is "blind" when at least BLIND_SHARE of its samples
+take the penalty (the planner then steers on what little still crosses), "fully blind" when all of them do. With
 check=True it also records the hand-off (G4): the physics tail's first state must equal the learned model's
 predicted state at step L exactly.
 """
@@ -34,6 +37,7 @@ from __future__ import annotations
 
 from typing import Dict, List, Optional
 
+import numpy as np
 import torch
 
 from jepa import fly_v3 as F
@@ -41,6 +45,7 @@ from jepa import fly_v5 as F5
 from jepa import physics_v4 as PH
 
 N_PHYS = 5                     # FilteredPhysicsAdapter.context columns
+BLIND_SHARE = 0.5              # a decision is blind when at least half of its samples never cross (audit W2)
 
 
 @torch.no_grad()
@@ -69,14 +74,17 @@ class HybridAdapter:
         self.D: Optional[int] = None
         self.index: Dict[str, int] = {}                      # v3 flight id -> index in this batch
         self.counts: Dict[int, List[int]] = {}              # index -> [rows, no-cross rows, rollouts, hand-offs]
+        self.dec: Dict[int, List[List[int]]] = {}           # index -> per decision [rows, no-cross rows]
         self.handoff = {"n": 0, "max_abs": 0.0, "rows": 0}  # G4
 
     # ---- context ----
     def context(self, y_hists, jobs):
         pc = self.phys.context(y_hists, jobs)                # [1, E, 5] float64 (the filters update once here)
         E = pc.shape[1]
-        idx = torch.tensor([float(self.index.setdefault(F.flight_id(j), len(self.index))) for j in jobs],
-                           dtype=torch.float64)
+        ids = [self.index.setdefault(F.flight_id(j), len(self.index)) for j in jobs]
+        for i in ids:                                        # one context() per decision of these flights
+            self.dec.setdefault(int(i), []).append([0, 0])
+        idx = torch.tensor([float(i) for i in ids], dtype=torch.float64)
         if self.L > 0 and self.learned is not None:
             lc = self.learned.context(y_hists, jobs)         # [M, E, D] float32 on the learned device
             dev = lc.device
@@ -103,11 +111,17 @@ class HybridAdapter:
         nocross = (~crossed).sum(1)                          # per sample row, members counted separately
         for i in torch.unique(idx).tolist():
             sel = idx == i
+            rows, nc = int(sel.sum()) * int(y6.shape[1]), int(nocross[sel].sum())
             c = self.counts.setdefault(int(i), [0, 0, 0, 0])
-            c[0] += int(sel.sum()) * int(y6.shape[1])
-            c[1] += int(nocross[sel].sum())
+            c[0] += rows
+            c[1] += nc
             c[2] += 1
             c[3] += handoffs
+            d = self.dec.setdefault(int(i), [])
+            if not d:                                        # a rollout without a context() call (G4's probe)
+                d.append([0, 0])
+            d[-1][0] += rows
+            d[-1][1] += nc
 
     def rollout(self, s0, y0, uh, u, n_sub, h_stop):
         s_l, s_p, idx = self._split(s0)
@@ -147,12 +161,26 @@ class HybridAdapter:
         return y6, gl
 
     # ---- per-flight record fields ----
+    def decision_shares(self, v3_flight_id: str) -> np.ndarray:
+        """The no-cross share of every decision of one flight (decisions with no rollout left out), in order."""
+        i = self.index.get(v3_flight_id)
+        d = self.dec.get(i, []) if i is not None else []
+        return np.array([nc / r for r, nc in d if r > 0], dtype=np.float64)
+
     def fields(self, v3_flight_id: str) -> dict:
         i = self.index.get(v3_flight_id)
         c = self.counts.get(i, [0, 0, 0, 0]) if i is not None else [0, 0, 0, 0]
+        sh = self.decision_shares(v3_flight_id)
         return {"v6_horizon_L": self.L, "v6_nocross_rows": int(c[0]), "v6_nocross_samples": int(c[1]),
                 "v6_nocross_share": (c[1] / c[0]) if c[0] else float("nan"), "v6_rollouts": int(c[2]),
-                "v6_handoffs": int(c[3])}
+                "v6_handoffs": int(c[3]), "v6_decisions": int(len(sh)),
+                "v6_blind_decisions": int((sh >= BLIND_SHARE).sum()),
+                "v6_fully_blind_decisions": int((sh >= 1.0).sum()),
+                "v6_decision_share_max": float(sh.max()) if len(sh) else float("nan")}
+
+    def telemetry(self, v3_flight_id: str) -> dict:
+        """Telemetry arrays added to the flight's .npz: the per-decision no-cross share."""
+        return {"v6_decision_nocross_share": self.decision_shares(v3_flight_id).astype(np.float32)}
 
 
 def load_hybrid(model: dict, device="cpu", chunk: int = 512, check: bool = False) -> HybridAdapter:

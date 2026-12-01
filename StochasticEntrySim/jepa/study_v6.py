@@ -91,19 +91,26 @@ class StudyConfigV6:
     atmospheres: Optional[Tuple[str, ...]] = None        # None: v5's four atmospheres
     r0_nojepa_root: str = "ReEntryAI_jepa_v5/02_models/r0_nojepa"   # Drive-relative; stage 1 of r0_staged and the
                                                          # r0_nojepa flights of parts B and D
-    gate_n: int = 8                                      # flights per gate and arm (G1-G3)
+    gate_n: int = 8                                      # flights per gate and arm (G1, G3, G4)
+    g2_n: int = 64                                       # G2's flights (a and b), the gate conditions first: the L = 0
+                                                         # no-blind reference (audit W2, W4, 2026-11-30)
     gate_n_boot: int = 10_000                            # E0 tolerance (v4's E0b): bootstrap of the paired log miss
     e0b_agree_min: float = 0.98                          # E0b: share of flights with the same outcome
-    noblind_tol_pp: float = 1.0                          # phase 5/7: no-cross share <= max(full, L = 0) + 1 pp
+    g2b_material_log: float = 0.05                       # G2b: a 95% CI excluding 0 fails only when the mean shift in
+                                                         # log miss is also larger than this (audit W4)
+    gate_tol_log: float = 0.1                            # reported for G1-G3: the share of flights within this |d log miss|
+    noblind_tol_pp: float = 1.0                          # phases 5/7: paired on G2's conditions, the no-cross share and
+                                                         # the blind-decision share <= the L = 0 flights' + 1 pp
     open_loop_arms: Tuple[str, ...] = ("R0", STAGED, "r0_nojepa", "gru_direct")
-    open_loop_lead_s: Tuple[int, ...] = (30, 120, 240)   # part D's levels as lead times, plus "full" and stage 9's
+    open_loop_lead_s: Tuple[int, ...] = (30, 120, 240)   # phase 8's footprint table: times to go (not lookaheads)
+    open_loop_stride: int = 10                           # phase 8's lead-L state error: a start every 10 steps (50 s)
     staged_hours_per_seed: float = 1.0                   # the session budget's estimate (MAX_SESSION_UNITS only)
     n_boot: int = 10_000                                 # the local analysis notebook
 
     @staticmethod
     def smoke() -> "StudyConfigV6":
         return StudyConfigV6(mode="smoke", a256_cases=(0, 16), atmospheres=("nominal", "mismatch_high"),
-                             r0_nojepa_root="ReEntryAI_jepa_v5_smoke/02_models/r0_nojepa", gate_n_boot=200,
+                             r0_nojepa_root="ReEntryAI_jepa_v5_smoke/02_models/r0_nojepa", gate_n_boot=200, g2_n=8,
                              staged_hours_per_seed=0.01, n_boot=200)
 
     def cfg5(self) -> S5.StudyConfigV5:
@@ -124,7 +131,8 @@ STAGES_V6 = {
     "00_study": "study_config_v6.json, status.json, status_history.csv, RUN_SUMMARY.txt, STOPPED.json, phases/, logs/",
     "01_checks": "gates G1-G5 (<gate>.json, .csv, .done, the gate flights' results), no-blind references",
     "02_models": "r0_staged per seed: ckpt.pt, model.json, train_log.csv, train_state.pt",
-    "03_open_loop": "footprint_<arm>_seed<k>.csv (part D's lead times, full, stage 9's times to go)",
+    "03_open_loop": "lead_<arm>_seed<k>.csv (state error at part D's lookaheads L, from many start times) and "
+                    "footprint_<arm>_seed<k>.csv (drogue-point error from times to go, and from entry)",
     "04_flights": "one JSON + one .npz per flight: A256/r0_staged, AS1, DS1; the g sweep (<arm>/8g, 3.5g, "
                   "fnpeg@8g); the horizon levels (<arm>@L6, L24, L48)",
 }
@@ -515,7 +523,9 @@ def _hybrid_worker(arg) -> dict:
         write = S5._checked_writer(L)
 
         def done(rec):
-            rec["result"].update(ad.fields(rec["result"]["v4_flight_id"]))
+            fid = rec["result"]["v4_flight_id"]
+            rec["result"].update(ad.fields(fid))
+            rec["telemetry"].update(ad.telemetry(fid))
             write(rec)
 
         F5.run_mppi_v5(js, ad, mppi, n_sub=int(mppi.get("n_sub", 2)), max_rows=max_rows, on_done=done,
@@ -675,21 +685,40 @@ def records_check(R: Run, jobs: Sequence[dict], label: str, log) -> dict:
 LABEL_SKIP = tuple(S5._SKIP) + ("set", "model_id")
 
 
-def gate_conditions(R: Run) -> List[Tuple[int, dict]]:
-    """cfg.gate_n (seed, condition) pairs spread over seeds, cases and atmospheres, deterministic."""
+def gate_conditions(R: Run, n: Optional[int] = None) -> List[Tuple[int, dict]]:
+    """cfg.gate_n (seed, condition) pairs spread over seeds, cases and atmospheres, deterministic. With n > gate_n
+    (G2's cfg.g2_n): those first, then further distinct pairs in a fixed shuffled order, so G2's flights contain
+    G1's, G3's and G4's conditions."""
     conds, seeds, n_g = R.a256(), list(R.seeds), int(R.cfg.gate_n)
-    n, n_atm = len(conds), len({c["atmosphere"] for c in conds})
+    n_c, n_atm = len(conds), len({c["atmosphere"] for c in conds})
     out: List[Tuple[int, dict]] = []
     for i in range(n_g):
-        if n >= n_g:
-            c = conds[min(n - 1, (i * n) // n_g + (i % max(1, n_atm)))]
+        if n_c >= n_g:
+            c = conds[min(n_c - 1, (i * n_c) // n_g + (i % max(1, n_atm)))]
             s = seeds[i % len(seeds)]
         else:
-            c = conds[i % n]
-            s = seeds[(i // n) % len(seeds)]
+            c = conds[i % n_c]
+            s = seeds[(i // n_c) % len(seeds)]
         if (s, int(c["case"]), c["atmosphere"]) not in {(a, int(b["case"]), b["atmosphere"]) for a, b in out}:
             out.append((s, c))
+    want = n_g if n is None else int(n)
+    if want <= len(out):
+        return out[:want]
+    have = {cond_key(s, c) for s, c in out}
+    every = [(s, c) for s in seeds for c in conds]
+    for k in np.random.default_rng(6).permutation(len(every)):
+        s, c = every[int(k)]
+        if cond_key(s, c) not in have:
+            out.append((s, c))
+            have.add(cond_key(s, c))
+        if len(out) >= want:
+            break
     return out
+
+
+def cond_key(seed, cond: dict) -> str:
+    """'<seed>|<case>|<atmosphere>' of a flight (a job's condition, or a result record: same field names)."""
+    return f"{int(seed)}|{int(cond['case'])}|{cond['atmosphere']}"
 
 
 def compare(new: dict, stored: dict, check: str) -> dict:
@@ -707,9 +736,14 @@ def compare(new: dict, stored: dict, check: str) -> dict:
             "diff_fields": ";".join(diff + tdiff)}
 
 
-def e0_rule(rows: Sequence[dict], n_boot: int, agree_min: float, seed: int = 0) -> dict:
+def e0_rule(rows: Sequence[dict], n_boot: int, agree_min: float, seed: int = 0, material: Optional[float] = None,
+            tol_log: float = 0.1) -> dict:
     """v5's E0 rule: bit-identical; else v4's E0b tolerance (same outcome in >= agree_min of the flights and the 95%
-    bootstrap CI of the paired log-miss difference covering 0), for GPU batches that differ from the stored runs'."""
+    bootstrap CI of the paired log-miss difference covering 0), for GPU batches that differ from the stored runs'.
+    material (G2b at 64 flights, audit W4): a CI that excludes 0 still passes when the mean shift is at most this
+    (a last-bit difference then drifts by chance in a few flights; smoke: one of 8 re-flown mppi_filtered flights
+    moved by 0.68 in log miss, so a per-flight tolerance cannot be a gate). Reported, not gated: the identical share
+    and the share of flights within tol_log."""
     ident = bool(rows) and all(r["identical"] for r in rows)
     same = [r["outcome_new"] == r["outcome_stored"] for r in rows]
     agree = float(np.mean(same)) if rows else 0.0
@@ -718,14 +752,20 @@ def e0_rule(rows: Sequence[dict], n_boot: int, agree_min: float, seed: int = 0) 
                   and np.isfinite(r["miss_new_km"]) and np.isfinite(r["miss_stored_km"])])
     lo = hi = float("nan")
     covers = False
+    mean = float(d.mean()) if len(d) else float("nan")
     if len(d):
         rng = np.random.default_rng(seed)
         bs = d[rng.integers(0, len(d), (int(n_boot), len(d)))].mean(1)
         lo, hi = float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))
         covers = bool(lo <= 0.0 <= hi)
-    tol = bool(rows) and agree >= agree_min and covers
-    return {"pass": bool(ident or tol), "identical": ident, "e0b_pass": tol, "agree": agree,
-            "d_log_miss_mean": float(d.mean()) if len(d) else float("nan"), "ci": [lo, hi], "n": len(rows)}
+    small = bool(material is not None and len(d) and abs(mean) <= float(material))
+    e0b = bool(rows) and agree >= agree_min and (covers or small)
+    return {"pass": bool(ident or e0b), "identical": ident, "e0b_pass": e0b, "agree": agree,
+            "d_log_miss_mean": mean, "ci": [lo, hi], "ci_covers_0": covers, "material": material,
+            "within_material": small, "n": len(rows),
+            "identical_share": float(np.mean([bool(r["identical"]) for r in rows])) if rows else float("nan"),
+            "within_tol_share": float(np.mean(np.abs(d) <= tol_log)) if len(d) else float("nan"), "tol_log": tol_log,
+            "d_log_miss_abs_max": float(np.abs(d).max()) if len(d) else float("nan")}
 
 
 def _fly_inproc(R: Run, jobs: Sequence[dict], adapter_fn: Callable[[dict], object], post=None) -> List[dict]:
@@ -762,7 +802,30 @@ def _hybrid_adapter(R: Run, check: bool = False):
 
 
 def _hybrid_post(ad, rec):
-    rec["result"].update(ad.fields(rec["result"]["v4_flight_id"]))
+    fid = rec["result"]["v4_flight_id"]
+    rec["result"].update(ad.fields(fid))
+    rec["telemetry"].update(ad.telemetry(fid))
+
+
+NOCROSS_KEYS = ("rows", "nocross", "decisions", "blind", "fully_blind")
+
+
+def nocross_stats(r: dict) -> dict:
+    """One hybrid flight's no-cross counts (horizon_v6.HybridAdapter.fields)."""
+    return {"rows": int(r.get("v6_nocross_rows") or 0), "nocross": int(r.get("v6_nocross_samples") or 0),
+            "decisions": int(r.get("v6_decisions") or 0), "blind": int(r.get("v6_blind_decisions") or 0),
+            "fully_blind": int(r.get("v6_fully_blind_decisions") or 0)}
+
+
+def pool_nocross(stats: Sequence[dict]) -> dict:
+    """Pooled counts and shares: samples taking the no-cross penalty, blind and fully blind decisions."""
+    tot = {k: int(sum(s[k] for s in stats)) for k in NOCROSS_KEYS}
+    nan = float("nan")
+    tot.update({"flights": len(stats), "share": tot["nocross"] / tot["rows"] if tot["rows"] else nan,
+                "blind_share": tot["blind"] / tot["decisions"] if tot["decisions"] else nan,
+                "fully_blind_share": tot["fully_blind"] / tot["decisions"] if tot["decisions"] else nan,
+                "flights_with_blind": int(sum(s["blind"] > 0 for s in stats))})
+    return tot
 
 
 def _gate_save(R: Run, gate: str, doc: dict, rows: Sequence[dict] = (), recs: Sequence[dict] = ()) -> dict:
@@ -861,17 +924,17 @@ def _gate_learned(R: Run, gate: str, arms: Sequence[str], hybrid_L: Optional[int
                                  "miss_stored_km": None, "diff_fields": "stored flight missing"})
                 continue
             arm_rows.append({"arm": arm, **compare(rec, st, f"{gate} {arm}")})
-        rule = e0_rule(arm_rows, R.cfg.gate_n_boot, R.cfg.e0b_agree_min)
+        rule = e0_rule(arm_rows, R.cfg.gate_n_boot, R.cfg.e0b_agree_min, tol_log=R.cfg.gate_tol_log)
         if hybrid_L is not None:
-            rs = [r["result"] for r in fl]
-            n_rows = sum(int(r.get("v6_nocross_rows", 0)) for r in rs)
-            n_nc = sum(int(r.get("v6_nocross_samples", 0)) for r in rs)
-            rule["nocross_share"] = n_nc / n_rows if n_rows else float("nan")
-            rule["nocross_rows"] = n_rows
+            pooled = pool_nocross([nocross_stats(r["result"]) for r in fl])
+            rule["nocross_share"] = pooled["share"]
+            rule["nocross_rows"] = pooled["rows"]
+            rule["nocross"] = pooled
         per[arm] = rule
         rows += arm_rows
         recs += fl
-        log(f"[{gate}] {arm}: {sum(r['identical'] for r in arm_rows)}/{len(arm_rows)} identical; E0b agree "
+        log(f"[{gate}] {arm}: {sum(r['identical'] for r in arm_rows)}/{len(arm_rows)} identical; "
+            f"{rule['within_tol_share']:.0%} within {R.cfg.gate_tol_log:g} in log miss; E0b agree "
             f"{rule['agree']:.2f}, d_log_miss CI [{rule['ci'][0]:.3g}, {rule['ci'][1]:.3g}] -> "
             f"{'pass' if rule['pass'] else 'FAIL'}")
     ok = all(v["pass"] for v in per.values())
@@ -884,18 +947,20 @@ def _gate_learned(R: Run, gate: str, arms: Sequence[str], hybrid_L: Optional[int
 
 
 def gate_g2(R: Run, log=print) -> dict:
-    """G2: the hybrid at L = 0 is mppi_filtered.
+    """G2: the hybrid at L = 0 is mppi_filtered, on cfg.g2_n flights (64; G1's 8 conditions first).
 
     (a) bit for bit: the hybrid at L = 0 and mppi_filtered, both flown now in the same batches (one per seed, same
         flights, same order), give identical records and telemetry;
-    (b) the re-flown mppi_filtered flights match mppi_filtered's stored flights under v5's E0 rule (as G1/G3).
+    (b) the re-flown mppi_filtered flights match mppi_filtered's stored flights under v5's E0 rule, with the
+        materiality floor cfg.g2b_material_log (e0_rule).
     A bit-for-bit match against the stored flights alone cannot be guaranteed: mppi_filtered itself, re-flown in a
     batch other than the one v5 flew it in, can differ in the last float32 bit and then drift (smoke, 2026-11-28:
-    case 0, mismatch_high, seed 1), and v5's batches (worker shards, resumed runs) are not recorded."""
+    case 0, mismatch_high, seed 1), and v5's batches (worker shards, resumed runs) are not recorded.
+    The hybrid flights' no-cross counts, per condition, are the L = 0 reference of the no-blind rule (phases 5, 7)."""
     have = _gate_have(R, "G2")
     if have:
         return have
-    pairs = gate_conditions(R)
+    pairs = gate_conditions(R, R.cfg.g2_n)
     hyb, plain = [None] * len(pairs), [None] * len(pairs)
     for s in sorted({s for s, _ in pairs}):
         idx = [i for i, (si, _) in enumerate(pairs) if si == s]
@@ -915,20 +980,22 @@ def gate_g2(R: Run, log=print) -> dict:
                        "miss_new_km": rp["result"].get("miss_km"), "miss_stored_km": None,
                        "diff_fields": "stored flight missing"})
     ok_a = bool(rows_a) and all(r["identical"] for r in rows_a)
-    rule_b = e0_rule(rows_b, R.cfg.gate_n_boot, R.cfg.e0b_agree_min)
+    rule_b = e0_rule(rows_b, R.cfg.gate_n_boot, R.cfg.e0b_agree_min, material=R.cfg.g2b_material_log,
+                     tol_log=R.cfg.gate_tol_log)
     ok = bool(ok_a and rule_b["pass"] and all(r.get("outcome_stored") is not None for r in rows_b))
     log(f"[G2] a: {sum(r['identical'] for r in rows_a)}/{len(rows_a)} hybrid L=0 flights equal mppi_filtered's "
         f"(same batch) bit for bit; b: re-flown mppi_filtered vs stored {sum(r['identical'] for r in rows_b)}/"
-        f"{len(rows_b)} identical, E0b agree {rule_b['agree']:.2f}, d_log_miss CI [{rule_b['ci'][0]:.3g}, "
-        f"{rule_b['ci'][1]:.3g}] -> {'pass' if ok else 'FAIL'}")
-    hr = [r["result"] for r in hyb]
-    n_rows = sum(int(r.get("v6_nocross_rows", 0)) for r in hr)
-    n_nc = sum(int(r.get("v6_nocross_samples", 0)) for r in hr)
+        f"{len(rows_b)} identical ({rule_b['within_tol_share']:.0%} within {R.cfg.gate_tol_log:g} in log miss), "
+        f"E0b agree {rule_b['agree']:.2f}, d_log_miss mean {rule_b['d_log_miss_mean']:+.3g}, CI "
+        f"[{rule_b['ci'][0]:.3g}, {rule_b['ci'][1]:.3g}] -> {'pass' if ok else 'FAIL'}")
+    by_cond = {cond_key(s, c): nocross_stats(r["result"]) for (s, c), r in zip(pairs, hyb)}
+    l0 = pool_nocross(list(by_cond.values()))
     doc = {"pass": ok, "n": len(rows_a), "a_bit_identical": ok_a, "b_stored": rule_b,
-           "l0_nocross_share": n_nc / n_rows if n_rows else float("nan"), "l0_nocross_rows": n_rows,
+           "l0_nocross_share": l0["share"], "l0_nocross_rows": l0["rows"], "l0_nocross": l0,
+           "l0_by_condition": by_cond, "conditions": [cond_key(s, c) for s, c in pairs],
            "rule": "a: hybrid L=0 == mppi_filtered bit for bit, same batch; b: re-flown mppi_filtered vs stored under "
-                   f"v5's E0 rule (bit-identical, else same outcome >= {R.cfg.e0b_agree_min:g} and paired d_log_miss "
-                   "95% CI covering 0)"}
+                   f"v5's E0 rule (bit-identical, else same outcome >= {R.cfg.e0b_agree_min:g} and the paired "
+                   f"d_log_miss 95% CI covering 0, or a mean shift within {R.cfg.g2b_material_log:g})"}
     return _gate_save(R, "G2", doc, rows_a + rows_b, hyb + plain)
 
 
@@ -998,8 +1065,12 @@ def phase1_gates(R: Run, log=print) -> dict:
         ev = "; ".join(f"{k}: {json.dumps({x: out[k].get(x) for x in ('arms', 'n')}, default=str)[:600]}"
                        for k in bad)
         RG.stop_run(R.L, "gate_failed:" + "_".join(bad), f"gates {', '.join(bad)} failed (01_checks/): {ev}", log)
+    shares = {k: {a: (v.get("arms") or {}).get(a, {}).get("identical_share") for a in HORIZON_PRIMARY}
+              for k, v in out.items() if k in ("G1", "G3")}
+    shares["G2b"] = (out["G2"].get("b_stored") or {}).get("identical_share")
     return {"status": "pass", "criteria": {k: bool(v.get("pass")) for k, v in out.items()},
-            "noblind_ref": out["G3"].get("noblind_ref"), "artifacts": [R.L.checks / f"{k}.json" for k in out]}
+            "identical_share": shares, "noblind_full_horizon": out["G3"].get("noblind_ref"),
+            "noblind_L0": out["G2"].get("l0_nocross"), "artifacts": [R.L.checks / f"{k}.json" for k in out]}
 
 
 # ============================================================================
@@ -1026,8 +1097,12 @@ def phase2_train(R: Run, log=print) -> dict:
             RG.stop_run(R.L, f"staged_check:{S5._safe(e.what)}", f"r0_staged seed {s}: {e}", log)
         crit[s] = info.get("criteria")
         done.append(s)
-        log(f"[phase 2] r0_staged seed {s}: params {info['params']:,}, val {info['val0_T_first']:.4g} -> "
-            f"{info['val_end_T_first']:.4g}, world model hash unchanged")
+        v1 = info.get("val_first_eval_T_first")
+        s1 = info.get("stage1", {}).get("r0_nojepa", {})
+        log(f"[phase 2] r0_staged seed {s}: params {info['params']:,}, val (T = first horizon) untrained "
+            f"{info['val0_T_first']:.4g}, first evaluation {v1 if v1 is None else format(v1, '.4g')} -> end "
+            f"{info['val_end_T_first']:.4g}, world model hash unchanged; stats equal R0's: {info.get('stats_equal_r0')}; "
+            f"r0_nojepa's stage 1: lr x{s1.get('lr_mult')}, {s1.get('steps')} steps ({s1.get('run')})")
         if lim is not None:
             lim.done()
     return {"status": "pass", "criteria": crit, "artifacts": [R.L.ckpt(STAGED, s) for s in R.seeds]}
@@ -1044,6 +1119,11 @@ def _mean_peak(rs: Sequence[dict]) -> float:
     return float(np.mean(v)) if v else float("nan")
 
 
+def _peak_missing(rs: Sequence[dict]) -> int:
+    """Records whose peak_g is missing or not a number (left out of _mean_peak; reported, audit M9)."""
+    return int(sum(1 for r in rs if r.get("peak_g") is None or not np.isfinite(float(r["peak_g"]))))
+
+
 def phase_gsweep(R: Run, arms: Sequence[str], log=print, check_acts: bool = False) -> dict:
     """Phases 4 and 6: every arm at every limit; phase 4 also checks that the limit acts on mppi_filtered."""
     all_jobs = []
@@ -1058,11 +1138,15 @@ def phase_gsweep(R: Run, arms: Sequence[str], log=print, check_acts: bool = Fals
     crit = {"records": rc["records"]}
     for arm in arms:
         for g in R.cfg.g_limits:
-            crit[f"{arm} {gname(g)} mean peak g"] = _mean_peak(results(R.L, gsweep_jobs(R, [arm], g)))
+            rs = results(R.L, gsweep_jobs(R, [arm], g))
+            crit[f"{arm} {gname(g)} mean peak g"] = _mean_peak(rs)
+            crit[f"{arm} {gname(g)} peak g missing"] = _peak_missing(rs)
     if not check_acts:
         return {"status": "pass", "criteria": crit}
     ref = [S5._read_json(stored_paths(R, "mppi_filtered", j)[0]) for j in stored_jobs_a256(R, "mppi_filtered")]
-    pk = {G_PRIMARY: _mean_peak([r for r in ref if r is not None])}
+    ref = [r for r in ref if r is not None]
+    pk = {G_PRIMARY: _mean_peak(ref)}
+    crit[f"mppi_filtered {gname(G_PRIMARY)} (stored) peak g missing"] = _peak_missing(ref)
     for g in R.cfg.g_limits:
         pk[g] = _mean_peak(results(R.L, gsweep_jobs(R, ["mppi_filtered"], g)))
     hi = [g for g in R.cfg.g_limits if g > G_PRIMARY]
@@ -1076,50 +1160,82 @@ def phase_gsweep(R: Run, arms: Sequence[str], log=print, check_acts: bool = Fals
             "note": f"the limit does not act on mppi_filtered (mean peak g {crit['mppi_filtered mean peak g by limit']})"}
 
 
-def noblind_ref_flights(R: Run, arm: str, log=print, L_steps: Optional[int] = None) -> float:
-    """The no-cross share of cfg.gate_n hybrid flights on the gate conditions at L = full (a secondary arm's
-    full-horizon reference, 01_checks/noblind_ref_<arm>.json, as G3 measures it for R0 and r0_nojepa) or at L = 0
-    (physics only; G2 measures it, this is the fallback for a G2.json written without it)."""
+def noblind_ref_flights(R: Run, arm: str, log=print, L_steps: Optional[int] = None) -> dict:
+    """No-cross counts of hybrid flights flown only for the no-blind rule (01_checks/noblind_ref_<arm>[_L<k>].json):
+    at L = full on the gate conditions (a secondary arm's full-horizon share, as G3 measures it for R0 and r0_nojepa;
+    reported, it does not set the limit), or at L = 0 on G2's conditions (the fallback for a G2.json written without
+    its per-condition counts). Returns {"pooled": pool_nocross, "by_condition": {cond_key: nocross_stats}}."""
     K = R.cfg5.horizon() if L_steps is None else int(L_steps)
     p = R.L.checks / (f"noblind_ref_{arm}.json" if L_steps is None else f"noblind_ref_{arm}_L{K}.json")
     if p.exists():
-        return float(json.loads(p.read_text())["nocross_share"])
-    jobs = [horizon_job(R, c, arm, K, s, controller=f"ref_{arm}_L{K}", stage=STAGE_GATES)
-            for s, c in gate_conditions(R)]
+        d = json.loads(p.read_text())
+        if "by_condition" in d:
+            return d
+    pairs = gate_conditions(R) if L_steps is None else gate_conditions(R, R.cfg.g2_n)
+    jobs = [horizon_job(R, c, arm, K, s, controller=f"ref_{arm}_L{K}", stage=STAGE_GATES) for s, c in pairs]
     fl = _fly_inproc(R, jobs, _hybrid_adapter(R), _hybrid_post)
-    rs = [r["result"] for r in fl]
-    n = sum(int(r.get("v6_nocross_rows", 0)) for r in rs)
-    k = sum(int(r.get("v6_nocross_samples", 0)) for r in rs)
-    share = k / n if n else float("nan")
+    by_cond = {cond_key(s, c): nocross_stats(r["result"]) for (s, c), r in zip(pairs, fl)}
+    pooled = pool_nocross(list(by_cond.values()))
     for r in fl:
         R.L.write_json(R.L.checks / "noblind_ref_flights" / f"{r['result']['flight_id']}.json", r["result"])
-    R.L.write_json(p, {"arm": arm, "L": K, "nocross_share": share, "rows": n, "flights": len(rs),
-                       "git_commit": S5._GIT.get()})
-    log(f"[no-blind reference] {arm}: no-cross share {share:.4%} at L = {'full' if L_steps is None else K} "
-        f"({len(rs)} flights)")
-    return share
+    doc = {"arm": arm, "L": K, "nocross_share": pooled["share"], "rows": pooled["rows"], "flights": len(fl),
+           "pooled": pooled, "by_condition": by_cond, "git_commit": S5._GIT.get()}
+    R.L.write_json(p, doc)
+    log(f"[no-blind reference] {arm}: no-cross share {pooled['share']:.4%}, blind decisions "
+        f"{pooled['blind_share']:.4%} at L = {'full' if L_steps is None else K} ({len(fl)} flights)")
+    return doc
 
 
-def l0_nocross_ref(R: Run, log=print) -> float:
-    """The no-cross share at L = 0 (physics only, = mppi_filtered): G2's hybrid flights, else 8 reference flights."""
-    v = (_gate_have(R, "G2") or {}).get("l0_nocross_share")
-    if v is not None and np.isfinite(v):
-        return float(v)
-    return noblind_ref_flights(R, "R0", log, L_steps=0)
+def l0_reference(R: Run, log=print) -> Dict[str, dict]:
+    """The L = 0 flights' no-cross counts per condition (physics only, = mppi_filtered): G2's hybrid flights, else
+    reference flights on G2's conditions."""
+    g2 = _gate_have(R, "G2") or {}
+    if g2.get("l0_by_condition"):
+        return dict(g2["l0_by_condition"])
+    return dict(noblind_ref_flights(R, "R0", log, L_steps=0)["by_condition"])
+
+
+def noblind_check(R: Run, arm: str, L_steps: int, recs: Sequence[dict], l0: Dict[str, dict],
+                  full_share: Optional[float]) -> Tuple[dict, List[str]]:
+    """One arm at one level against the L = 0 reference, paired on the reference's conditions: the share of samples
+    taking the no-cross penalty and the share of blind decisions (horizon_v6.BLIND_SHARE) may each exceed the L = 0
+    flights' by at most cfg.noblind_tol_pp points. Returns (the criteria, the reasons it fails)."""
+    tol = R.cfg.noblind_tol_pp / 100.0
+    mine = {cond_key(r["seed"], r): nocross_stats(r) for r in recs}
+    keys = sorted(set(mine) & set(l0))
+    p, q = pool_nocross([mine[k] for k in keys]), pool_nocross([l0[k] for k in keys])
+    every = pool_nocross(list(mine.values()))
+    crit = {"paired_conditions": len(keys), "share": p["share"], "share_L0": q["share"],
+            "share_limit": q["share"] + tol, "blind_share": p["blind_share"], "blind_share_L0": q["blind_share"],
+            "blind_limit": q["blind_share"] + tol, "fully_blind_share": p["fully_blind_share"],
+            "all_flights": every, "full_horizon_share": full_share}
+    bad = []
+    if not keys:
+        bad.append("no flight on the L = 0 reference's conditions")
+    if not (p["share"] <= crit["share_limit"]):
+        bad.append(f"no-cross share {p['share']:.4%} > L = 0's {q['share']:.4%} + {R.cfg.noblind_tol_pp:g} pp "
+                   f"({len(keys)} paired flights)")
+    if not (p["blind_share"] <= crit["blind_limit"]):
+        bad.append(f"blind decisions {p['blind_share']:.4%} > L = 0's {q['blind_share']:.4%} + "
+                   f"{R.cfg.noblind_tol_pp:g} pp ({len(keys)} paired flights)")
+    return crit, bad
 
 
 def phase_horizon(R: Run, arms: Sequence[str], log=print) -> dict:
-    """Phases 5 and 7: every arm at every level. No blind planning: a level is invalid when its no-cross share exceeds
-    the larger of its two endpoints, the arm's full-horizon share (learned only) and the L = 0 share (physics only),
-    by more than noblind_tol_pp percentage points. (User's decision, 2026-11-29: the physics tail alone leaves some
-    samples uncrossed, 1.37% at L = 0 in smoke, so the full-horizon share alone would invalidate levels that are not
-    blind.)"""
+    """Phases 5 and 7: every arm at every level, then the no-blind rule (noblind_check): paired on G2's conditions
+    (64 flights in full), the level's share of samples taking the no-cross penalty and its share of blind decisions
+    may exceed the L = 0 flights' (physics only) by at most noblind_tol_pp points. The arm's full-horizon share is
+    reported but no longer raises the limit (audit W2, 2026-11-30: an arm that plans blind at full horizon, gru_direct
+    at 94% in smoke, let any level pass under the user's max(full horizon, L = 0) rule of 2026-11-29; for the arms
+    that cross at full horizon, 0%, that rule already was the L = 0 share + 1 pp). A level failing the rule is invalid
+    for that arm; the analysis reports it rather than dropping it silently."""
     g3 = _gate_have(R, "G3") or {}
-    refs, l0 = {}, l0_nocross_ref(R, log)
+    l0 = l0_reference(R, log)
+    full = {}
     for a in arms:
-        refs[a] = (g3.get("noblind_ref") or {}).get(a)
-        if refs[a] is None:
-            refs[a] = noblind_ref_flights(R, a, log)
+        full[a] = (g3.get("noblind_ref") or {}).get(a)
+        if full[a] is None:
+            full[a] = noblind_ref_flights(R, a, log)["nocross_share"]
     all_jobs, by = [], {}
     for Ls in R.cfg.horizon_levels:
         for a in arms:
@@ -1130,23 +1246,26 @@ def phase_horizon(R: Run, arms: Sequence[str], log=print) -> dict:
     rc = records_check(R, all_jobs, f"horizon {'+'.join(arms)}", log)
     if rc["status"] != "pass":
         return rc
-    crit, invalid = {"records": rc["records"], "noblind_ref": refs, "noblind_ref_L0": l0,
-                     "noblind_rule": f"share <= max(full horizon, L = 0) + {R.cfg.noblind_tol_pp:g} pp"}, {}
+    l0_pool = pool_nocross(list(l0.values()))
+    crit, invalid = {"records": rc["records"], "full_horizon_share": full, "L0_reference": l0_pool,
+                     "noblind_rule": f"paired on the L = 0 reference's {len(l0)} conditions: no-cross share and "
+                                     f"blind-decision share (>= {H.BLIND_SHARE:g} of a decision's samples) each <= "
+                                     f"L = 0's + {R.cfg.noblind_tol_pp:g} pp"}, {}
     for (a, Ls), js in by.items():
         rs = results(R.L, js)
-        n = sum(int(r.get("v6_nocross_rows", 0)) for r in rs)
-        k = sum(int(r.get("v6_nocross_samples", 0)) for r in rs)
-        share = k / n if n else float("nan")
-        ref = max(float(refs[a]), float(l0))
-        lim = ref + R.cfg.noblind_tol_pp / 100.0
-        crit[f"{a}@L{Ls} nocross share"] = share
-        crit[f"{a}@L{Ls} plan_ms_mean"] = float(np.nanmean([r.get("plan_ms_mean", np.nan) for r in rs]))
-        if not (share <= lim):
-            invalid[f"{a}@L{Ls}"] = (f"no-cross share {share:.4%} > {lim:.4%} (max of full horizon "
-                                     f"{float(refs[a]):.4%} and L = 0 {float(l0):.4%}, + {R.cfg.noblind_tol_pp:g} pp)")
+        c, bad = noblind_check(R, a, Ls, rs, l0, full[a])
+        c["plan_ms_mean"] = float(np.nanmean([r.get("plan_ms_mean", np.nan) for r in rs]))
+        crit[f"{a}@L{Ls}"] = c
+        log(f"  [no-blind] {a}@L{Ls}: no-cross {c['share']:.3%} (L = 0 {c['share_L0']:.3%}), blind decisions "
+            f"{c['blind_share']:.3%} (L = 0 {c['blind_share_L0']:.3%}) on {c['paired_conditions']} paired flights; "
+            f"all flights {c['all_flights']['share']:.3%} / {c['all_flights']['blind_share']:.3%}"
+            + (f" -> INVALID: {'; '.join(bad)}" if bad else ""))
+        if bad:
+            invalid[f"{a}@L{Ls}"] = "; ".join(bad)
     crit["invalid_levels"] = invalid
     if invalid:
-        return {"status": "invalid", "criteria": crit, "note": "invalid: " + "; ".join(invalid)}
+        return {"status": "invalid", "criteria": crit, "note": "invalid: " + "; ".join(f"{k}: {v}" for k, v in
+                                                                                   invalid.items())}
     return {"status": "pass", "criteria": crit}
 
 
@@ -1154,17 +1273,74 @@ def open_loop_ttgs(R: Run) -> List[float]:
     return sorted({float(t) for t in R.cfg5.ttg_s} | {float(t) for t in R.cfg.open_loop_lead_s}, reverse=True)
 
 
+LEAD_COLS = ("pos_km", "h_km", "V_mps", "gamma_deg", "state_km")
+
+
+@torch.no_grad()
+def lead_error_rows(adapter, name: str, eps: Sequence[dict], leads: Sequence[int], stride: int = 10,
+                    n_sub: int = 2, batch: int = 2048) -> List[dict]:
+    """Open-loop state error at lookahead L (audit W6): from every stride-th step t of each episode that has at least
+    max(leads) steps left, the model predicts max(leads) steps on the episode's own commands (the context from the
+    history up to t, as models_v5.footprint_rows builds it); the predicted state at t + L is compared with the logged
+    one, for each L. This is the state a hybrid at level L hands to its physics tail. Errors: horizontal position
+    (km, as evaluate._error_curves), altitude (km), speed (m/s), flight-path angle (deg), and position with altitude
+    (state_km)."""
+    from jepa.data import R_EARTH
+    P = adapter.rf - 1
+    leads = sorted({int(x) for x in leads})
+    Lmax = max(leads)
+    starts = [(i, t) for i, e in enumerate(eps) if len(e["y"]) > len(e["u"])
+              for t in range(0, len(e["u"]) - Lmax + 1, max(1, int(stride)))]
+    rows: List[dict] = []
+    for b0 in range(0, len(starts), batch):
+        chunk = starts[b0:b0 + batch]
+        yh, y0, uh, up, yt = [], [], [], [], []
+        for i, t in chunk:
+            e = eps[i]
+            y = torch.from_numpy(e["y"]).float()
+            u = torch.from_numpy(e["u"]).float()
+            yp = torch.cat([y[:1].repeat(P, 1), y])
+            upad = torch.cat([torch.zeros(P), u])
+            yh.append(yp[t:t + P + 1])
+            y0.append(y[t, :6])
+            uh.append(upad[t:t + P])
+            up.append(u[t:t + Lmax])
+            yt.append(y[[t + L for L in leads], :6])
+        ctx = adapter.context(yh)
+        y6, _ = adapter.rollout(ctx, torch.stack(y0), torch.stack(uh), torch.stack(up), n_sub, None)
+        y6 = y6[:, 0].double()
+        Y = torch.stack(yt).double()
+        RG.touch(f"open loop {name} lead")
+        for j, L in enumerate(leads):
+            a, b = y6[:, L], Y[:, j]
+            dn = (a[:, 1] - b[:, 1]) * R_EARTH / 1000.0
+            de = (a[:, 2] - b[:, 2]) * R_EARTH * torch.cos(b[:, 1]) / 1000.0
+            pos = torch.sqrt(dn ** 2 + de ** 2)
+            dh = (a[:, 0] - b[:, 0]) / 1000.0
+            err = {"pos_km": pos, "h_km": dh.abs(), "V_mps": (a[:, 3] - b[:, 3]).abs(),
+                   "gamma_deg": torch.rad2deg(a[:, 4] - b[:, 4]).abs(), "state_km": torch.sqrt(pos ** 2 + dh ** 2)}
+            err = {k: v.numpy() for k, v in err.items()}
+            for n, (i, t) in enumerate(chunk):
+                rows.append({"model": name, "lead_steps": L, "episode": i, "start_step": t,
+                             **{k: float(err[k][n]) for k in LEAD_COLS}})
+    return rows
+
+
 def phase8_open_loop(R: Run, log=print) -> dict:
-    """Phase 8: footprint error at part D's lead times (30, 120, 240 s), from entry ("full", each test episode from
-    t = 0) and at stage 9's times to go, for R0, r0_staged, r0_nojepa and gru_direct (models_v5.footprint_rows on
-    the test split; 03_open_loop/footprint_<arm>_seed<k>.csv). A non-finite error marks the phase invalid."""
+    """Phase 8, for R0, r0_staged, r0_nojepa and gru_direct on the test split:
+    - lead_<arm>_seed<k>.csv: the state error at each part-D lookahead L (6, 24, 48 steps) from a start every
+      cfg.open_loop_stride steps (lead_error_rows; the analysis pairs it with the hybrid at the same L, audit W6);
+    - footprint_<arm>_seed<k>.csv: the drogue-point error from times to go (30, 120, 240 s and stage 9's; ttg, the
+      last seconds of descent, not lookaheads) and from entry ("full"), models_v5.footprint_rows.
+    A non-finite error marks the phase invalid."""
     import pandas as pd
     ttgs = open_loop_ttgs(R)
     bad, made = [], []
     for arm in R.cfg.open_loop_arms:
         for s in R.seeds:
             path = R.L.open_loop / f"footprint_{arm}_seed{s}.csv"
-            if not path.exists():
+            lpath = R.L.open_loop / f"lead_{arm}_seed{s}.csv"
+            if not (path.exists() and lpath.exists()):
                 ck = model_ckpt(R, arm, s)
                 if ck is None or not Path(ck).exists():
                     log(f"[open loop] {arm} seed {s}: no checkpoint yet")
@@ -1174,27 +1350,37 @@ def phase8_open_loop(R: Run, log=print) -> dict:
                 m, _, _ = M5.load_e3(str(ck), R.device)
                 ad = M5.E3Adapter(m, R.device)
                 test = data["test"]
-                rows = [dict(r, lead="ttg") for r in M5.footprint_rows(ad, arm, test, ttgs)]
-                by_len: Dict[int, List[dict]] = {}
-                for e in test:
-                    by_len.setdefault(len(e["u"]), []).append(e)
-                for n, eps in sorted(by_len.items()):
-                    rows += [dict(r, lead="full") for r in M5.footprint_rows(ad, arm, eps, [n * 5.0])]
-                df = pd.DataFrame(rows)
-                df["split"], df["seed"], df["arm"] = "test", s, arm
-                R.L.write_csv(df, path)
-                log(f"[open loop] {arm} seed {s}: {len(df)} rows")
-            df = pd.read_csv(path)
-            made.append(path)
+                if not path.exists():
+                    rows = [dict(r, lead="ttg") for r in M5.footprint_rows(ad, arm, test, ttgs)]
+                    by_len: Dict[int, List[dict]] = {}
+                    for e in test:
+                        by_len.setdefault(len(e["u"]), []).append(e)
+                    for n, eps in sorted(by_len.items()):
+                        rows += [dict(r, lead="full") for r in M5.footprint_rows(ad, arm, eps, [n * 5.0])]
+                    df = pd.DataFrame(rows)
+                    df["split"], df["seed"], df["arm"] = "test", s, arm
+                    R.L.write_csv(df, path)
+                    log(f"[open loop] {arm} seed {s}: {len(df)} footprint rows")
+                if not lpath.exists():
+                    dl = pd.DataFrame(lead_error_rows(ad, arm, test, R.cfg.horizon_levels, R.cfg.open_loop_stride))
+                    dl["split"], dl["seed"], dl["arm"] = "test", s, arm
+                    R.L.write_csv(dl, lpath)
+                    log(f"[open loop] {arm} seed {s}: {len(dl)} lead rows (L = {list(R.cfg.horizon_levels)})")
+            df, dl = pd.read_csv(path), pd.read_csv(lpath)
+            made += [path, lpath]
             if df.empty or not np.isfinite(df["err_km"].to_numpy(dtype=float)).all():
-                bad.append(f"{arm} seed {s}")
-    want = len(R.cfg.open_loop_arms) * len(R.seeds)
+                bad.append(f"{arm} seed {s} (footprint)")
+            if dl.empty or not np.isfinite(dl[list(LEAD_COLS)].to_numpy(dtype=float)).all():
+                bad.append(f"{arm} seed {s} (lead)")
+    want = 2 * len(R.cfg.open_loop_arms) * len(R.seeds)
     if len(made) < want:
-        return {"status": "incomplete", "note": f"{len(made)}/{want} model-seeds evaluated"}
+        return {"status": "incomplete", "note": f"{len(made) // 2}/{want // 2} model-seeds evaluated"}
     if bad:
-        return {"status": "invalid", "note": f"non-finite footprint error: {', '.join(bad)}",
+        return {"status": "invalid", "note": f"non-finite open-loop error: {', '.join(bad)}",
                 "criteria": {"csv": len(made)}}
-    return {"status": "pass", "criteria": {"csv": len(made), "ttg_s": ttgs, "full": True}, "artifacts": made}
+    return {"status": "pass", "criteria": {"csv": len(made), "ttg_s": ttgs, "full": True,
+                                           "lead_steps": list(R.cfg.horizon_levels),
+                                           "stride": R.cfg.open_loop_stride}, "artifacts": made}
 
 
 PHASE_FN = {
