@@ -369,7 +369,9 @@ def render(inv: Dict[str, pd.DataFrame], ch: pd.DataFrame, snap: IO.Snapshot, dr
     L = ["# SpaceJEPA results ledger", "",
          f"Snapshot **{snap.local}** ({snap.utc}). Drive `{drive}` (read only). Written by `python -m paper.ledger` "
          f"(StochasticEntrySim/, repo {repo_head()}). Every number here is computed by `paper/ledger*.py` from the files "
-         "it names; the v5 GPU pass may still be writing, so a v5 number is as of the snapshot.", "",
+         "it names; " + ("v5 is finished and Drive's v5 tables are current, so v5's entries report the study's final "
+                         "tables as written (section 3)." if (inv.get("entries") or {}).get("v5_final", {}).get("final")
+                         else "the v5 GPU pass may still be writing, so a v5 number is as of the snapshot."), "",
          "Frozen commits: " + ", ".join(f"{v} `{d['git_commit'][:10]}` ({d['created']})" for v, d in docs.items() if d)
          + ".", "", "## 1. Inventory", ""]
     tot = (S[S.status != "not_a_result"].groupby("study")[["expected", "results", "telemetry"]].sum())
@@ -528,7 +530,11 @@ def render_entries(ent: dict) -> List[str]:
          "One entry per pre-registered criterion, estimate or descriptive result, v1 to v5 and the legacy RL policies. "
          "Each number is recomputed from the per-flight records with the frozen analysis's statistics and random "
          "streams (section 2 shows this reproduces the headlines), then compared cell by cell with the study's own "
-         "table on Drive. Each verdict is on the claim the entry names:", "",
+         "table on Drive."
+         + (" v5 is finished: its entries report Drive's final tables as written (T05, T15, T16, lr_choice.json), and "
+            "the ledger's own recomputation at the frozen commit is kept in each entry as a check."
+            if ent.get("v5_final", {}).get("final") else "")
+         + " Each verdict is on the claim the entry names:", "",
          md_table(pd.DataFrame({"verdict": vs, "meaning": [VERDICT_MEANING[v] for v in vs]}), ["verdict", "meaning"]),
          ""]
     cnt = (E.groupby(["study", "verdict"]).size().unstack(fill_value=0).reindex(columns=vs, fill_value=0)

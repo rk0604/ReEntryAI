@@ -25,7 +25,7 @@ Follow these for every answer:
 | `paper/RUNS.md` | which notebooks actually ran, rebuilt from Drive evidence only: date, notebook, commit, runtime, stages, outputs |
 | `paper/CHANGES.md` | for each snapshot: values that changed, status transitions, verdicts that flipped, flights that landed |
 | `paper/RECONCILIATION.md` | numbers quoted in chat before the ledger existed, each checked against the ledger |
-| `paper/LEDGER.md`, `paper/LEDGER.pdf` | the verified ledger: inventory, reproduction gate and 83 entries (one per pre-registered claim) |
+| `paper/LEDGER.md`, `paper/LEDGER.pdf` | the verified ledger: inventory, reproduction gate and one entry per pre-registered claim. Once v5 is finished and Drive's v5 tables are current, each v5 entry reports Drive's final table as written (T05; plus T15's answer and outcomes, the E3 learning rates from `lr_choice.json` and T10b, and T16), and keeps the ledger's own recomputation at the frozen commit as a check |
 | `paper/ledger/snapshot.json` | when the snapshot was taken, what it read, the gate result, and the Drive check |
 | `paper/ledger/provisional/v5/` | the provisional v5 tables (the study's own analysis code, run on today's flights) and `extras.csv` (ledger computations with the study's functions) |
 | `paper/ledger/drive_check.csv` | every Drive file that changed during the last refresh, and who changed it |

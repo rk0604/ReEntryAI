@@ -112,7 +112,7 @@ def fin(x) -> bool:
 def verdict(kind: str, met, status: str, ci=(NAN, NAN), sign: float = 1.0) -> str:
     """kind: test (a superiority claim, sign = the direction it claims), check (a property that holds or not),
     equivalence, estimate. status: met / not met / estimate / pending / not run / no records."""
-    if status in ("pending", "not run", "no records"):
+    if status in ("pending", "not run", "no records", "not in this notebook"):
         return "open"
     if kind == "estimate":
         return "estimate"
@@ -1357,6 +1357,199 @@ def seed_t_text(tt: dict, ci, fmt: str = "{:+.1f}", equiv: Optional[float] = Non
                   "the t-interval excludes 0, the bootstrap interval does not") + ")."))
 
 
+def v5_final_state(mfile, scan5) -> dict:
+    """Is v5 finished, with Drive's tables current? status.json has every flight, training and stage done, and no
+    result file on Drive is newer than the analysis that wrote 05_analysis (inputs.json's time). Then the entries
+    report Drive's final tables as written (paper/ledger_numbers.py marks the same rows final)."""
+    from paper import ledger_numbers as NUM                # not at the top: ledger_numbers is the registry's builder
+    done = NUM.v5_done(mfile)
+    inp = IO.read_json(mfile("v5", "05_analysis/inputs.json")) or {}
+    t_an = str(inp.get("time", "") or "")
+    t_ts = pd.Timestamp(t_an, tz="UTC").timestamp() if t_an else NAN
+    n_res, newest = NUM._results_newest(scan5) if scan5 is not None and len(scan5) else (0, NAN)
+    current = bool(t_an and fin(t_ts) and (not fin(newest) or newest <= t_ts))
+    return {"final": bool(done["complete"] and current), "current": current, "done": done, "analysis_utc": t_an,
+            "n_flights": inp.get("n_flights"), "commit": NUM.drive_table_commit_v5(t_an) if t_an else "",
+            "basis": f"{done['basis']}; Drive's analysis {t_an or '?'} UTC read {inp.get('n_flights', '?')} flights; "
+                     f"{n_res:,} v5 result files, the newest {NUM.utc(newest)} UTC"}
+
+
+# the frozen-scheme notes the provisional entries carry; a final entry says what the difference is instead
+_FROZEN_NOTES = (" 4c4b011 (7311be7) resamples seeds, then cases within each seed, for ORB-1; this ledger uses the "
+                 "frozen scheme, so when v2single has flown ORB-1 the two intervals will differ by design.",
+                 " 4c4b011 (7311be7) resamples seeds, then cases within each seed, here too; this ledger uses the "
+                 "frozen scheme.")
+
+
+def v5_drive_final(E: List[dict], d05: pd.DataFrame, fs: dict, frozen: str, cav_all: str, src: str) -> List[dict]:
+    """Each v5 criterion entry as Drive's final T05 states it: result (the measured text, whole), value, interval,
+    p, Holm p, seeds, met and status, all read from the table; the verdict follows from them. The ledger's own
+    recomputation at the frozen commit stays in the entry as a check."""
+    d = {str(r["id"]): r for r in d05.to_dict("records")} if len(d05) else {}
+    vocab = ("met", "not met", "estimate", "pending", "not run", "not in this notebook")
+    cav_final = (f"v5 is finished ({fs['done']['basis']}). The result is Drive's final table T05, written "
+                 f"{fs['analysis_utc']} UTC by the study's analysis (session commit {fs['commit'] or '?'}), read as "
+                 "written, with its seed-level t clause.")
+    out = []
+    for e in E:
+        r = d.get(str(e["id"]))
+        if r is None:
+            out.append(e)
+            continue
+        kind, _claim, sign = v5_claim(e["id"])
+        met = _bool(r.get("met"))
+        st_d = str(r.get("status", ""))
+        st = st_d if st_d in vocab else status_of(met)
+        lo, hi = num_or_nan(r.get("ci_lo")), num_or_nan(r.get("ci_hi"))
+        meas = str(r.get("measured", "")) if str(r.get("measured", "")) != "nan" else ""
+        mine = str(e.get("result", "") or "")
+        same = T_CLAUSE.sub("", meas) == mine
+        cav = str(e.get("caveats", "") or "").replace(cav_all, cav_final)
+        for x in _FROZEN_NOTES:
+            cav = cav.replace(x, "")
+        why = ""
+        if not same:
+            vm, vd = num_or_nan(e.get("value")), num_or_nan(r.get("value"))
+            same_pt = fin(vm) and fin(vd) and abs(vm - vd) < 1e-6
+            why = (" The point estimates agree; the intervals differ by design: from 4c4b011 (7311be7) the study "
+                   "resamples seeds, then cases within each seed, where the frozen scheme resamples cases within "
+                   "training-seed strata." if same_pt and e["experiment"] in ("DS1", "AS1", "ORB-1 (RQ4)") else
+                   " See section 3.2 for the cells that differ.")
+        cav += (f" The ledger's own recomputation (analyze_v5 at the frozen {frozen[:7]}): {mine or '(none)'}"
+                + (": the same as Drive's." if same else f".{why}"))
+        n_p, n_e = num_or_nan(r.get("n_pairs")), num_or_nan(r.get("n_expected"))
+        data = e.get("data", "")
+        if fin(n_p) and fin(n_e):
+            data = f"{int(n_p):,} of {int(n_e):,} paired flights (Drive's T05)"
+            if n_p < n_e:
+                data += "; " + str(e.get("data", ""))
+                cav += (f" Flights are incomplete by the table's own count ({int(n_p):,} of {int(n_e):,}); the "
+                        "registry keeps this row provisional.")
+        sfx = str(e.get("source", ""))[len(src):] if str(e.get("source", "")).startswith(src) else ""
+        out.append({**e, "result": meas or mine, "value": num_or_nan(r.get("value")), "ci_lo": lo, "ci_hi": hi,
+                    "p": r.get("p") if fin(r.get("p")) else None,
+                    "p_holm": r.get("p_holm") if fin(r.get("p_holm")) else None,
+                    "seeds_holding": r.get("seeds_holding") if str(r.get("seeds_holding")) != "nan" else None,
+                    "met": met, "status": st, "verdict": verdict(kind, met, st, (lo, hi), sign), "data": data,
+                    "source": ("ReEntryAI_jepa_v5/05_analysis/tables/T05_criteria.csv (the study's final analysis)"
+                               + (f"; Drive tables {sfx[2:]}" if sfx.startswith(", ") else "")
+                               + "; recomputed from v3, v4 and v5 "
+                               f"04_flights/flights.csv with analyze_v5 at {frozen[:7]}"),
+                    "caveats": cav})
+    return out
+
+
+def num_or_nan(v) -> float:
+    return float(v) if fin(v) else NAN
+
+
+def v5_drive_extra(mfile, tab, fs: dict) -> List[dict]:
+    """Entries the finished v5 adds, each read from Drive: T15's pre-registered answer and outcomes, the E3 learning
+    rates (02_models/<arm>/lr_choice.json and T10b), and the E3 robustness estimates (T16)."""
+    from paper import ledger_numbers as NUM
+    E: List[dict] = []
+    base = {"study": "v5", "value": NAN, "ci_lo": NAN, "ci_hi": NAN, "p": None, "p_holm": None,
+            "seeds_holding": None, "drive_check": "",
+            "caveats": f"Read from the finished v5's Drive files ({fs['done']['basis']})."}
+    t15 = tab("T15_is_jepa_needed")
+    if len(t15):
+        o = t15[t15.part == "outcome"]
+        met = [str(x.conclusion) for x in o.itertuples() if str(x.status) == "met"]
+        pend = [str(x.id) for x in o.itertuples() if str(x.status) == "pending"]
+        ans = ("; ".join(met) if met else "no outcome decided yet") + (f" (pending: {', '.join(pend)})" if pend else "")
+        E.append({**base, "id": "T15", "experiment": "Is JEPA needed?", "family": "T15",
+                  "question": "Is JEPA needed? The pre-registered answer",
+                  "claim": "The pre-registered answer to 'Is JEPA needed?' (T15)",
+                  "design": "T15's outcome rows, each decided by the criteria its evidence names; the answer joins the "
+                            "conclusions of the outcome rows that are met with '; ', then names any still pending "
+                            "(analyze_v5.needed_answer)",
+                  "data": f"{len(o)} outcome rows, {len(t15) - len(o)} criterion rows",
+                  "result": ans, "headline": ans, "met": None, "status": "pending" if pend else "decided",
+                  "verdict": "open" if pend else "estimate",
+                  "source": "ReEntryAI_jepa_v5/05_analysis/tables/T15_is_jepa_needed.csv (part outcome)",
+                  "caveats": base["caveats"] + " Quoted as the table states it; 06_report/SpaceJEPA_v5_report.pdf "
+                             "prints it as 'Answer so far'."})
+        for x in o.itertuples():
+            s = str(x.status)
+            E.append({**base, "id": f"T15-{x.id}", "experiment": "Is JEPA needed?", "family": "T15",
+                      "question": str(x.question), "claim": str(x.conclusion),
+                      "design": f"decided from {x.evidence}", "data": "the criteria rows of T05 / T15",
+                      "result": f"{s}: {x.evidence}", "met": True if s == "met" else False if s == "not met" else None,
+                      "status": s, "verdict": verdict("test", True if s == "met" else False if s == "not met"
+                                                      else None, s),
+                      "source": f"ReEntryAI_jepa_v5/05_analysis/tables/T15_is_jepa_needed.csv (id {x.id})"})
+    # ---- E3 learning rates: the pilots each arm's lr_choice.json records, and the runs T10b lists
+    t10b = tab("T10b_e3_learning_rates")
+    parts, srcs, notes = [], [], []
+    for arm in ARMS_E3:
+        d = IO.read_json(mfile("v5", f"02_models/{arm}/lr_choice.json"))
+        if not d:
+            continue
+        pil = sorted(d.get("pilots", []), key=lambda p: float(p["lr_mult"]))
+        lowest = min(pil, key=lambda p: float(p["val"])) if pil else None
+        top = bool(pil) and float(d["lr_mult"]) == max(float(p["lr_mult"]) for p in pil)
+        parts.append(f"{arm}: " + ", ".join(f"x{float(p['lr_mult']):g} {float(p['val']):.4f}" for p in pil)
+                     + f"; chosen x{float(d['lr_mult']):g}"
+                     + (" (the lowest)" if lowest is not None and float(lowest["lr_mult"]) == float(d["lr_mult"]) else "")
+                     + (", the top of the grid" if top else ""))
+        srcs.append(f"02_models/{arm}/lr_choice.json")
+        if len(t10b):
+            g = t10b[t10b.arm == arm]
+            bad = g[g.state.astype(str).str.startswith("stopped")]
+            fly = g[g.flies.astype(str) == "True"]
+            if len(bad):
+                steps = sorted(int(s) for s in bad.diverged_step.dropna())
+                notes.append(f"{arm}: x{float(d['lr_mult']):g} stopped on {len(bad)} of {g.seed.nunique()} seeds "
+                             f"({bad.state.iloc[0]}, steps {steps[0]:,}-{steps[-1]:,}); the flown models train at "
+                             + ", ".join(sorted({f'x{float(m):g}' for m in fly.lr_mult})))
+    if parts:
+        steps = IO.read_json(mfile("v5", f"02_models/{ARMS_E3[0]}/lr_choice.json")) or {}
+        E.append({**base, "id": "E3-lr", "experiment": "E3 (RQ2)", "family": "E3 training",
+                  "question": "Which learning rate did each E3 arm train at?",
+                  "claim": "Each E3 arm's learning rate, chosen by pilot (descriptive)",
+                  "design": f"pilots of {steps.get('pilot_steps', '?')} steps at x0.3, x1 and x3 of R0's rate; chosen "
+                            f"on the {steps.get('criterion', '?')}, lowest wins; a seed whose full training diverges is "
+                            "retrained at the fallback x1 (T10b)",
+                  "data": f"{len(parts)} lr_choice.json files; {len(t10b)} training runs in T10b",
+                  "result": "; ".join(parts) + ("; " + "; ".join(notes) if notes else ""),
+                  "headline": "every arm chose the top of {x0.3, x1, x3}" if all("top of the grid" in p for p in parts)
+                              else parts[0],
+                  "met": None, "status": "estimate", "verdict": "estimate",
+                  "source": "ReEntryAI_jepa_v5/" + ", ".join(srcs) + "; 05_analysis/tables/T10b_e3_learning_rates.csv",
+                  "caveats": base["caveats"] + f" The x10 pilot, one step beyond the grid, was not run: "
+                             f"{NUM.LR_X10['source'].split(';')[0]} (not a Drive record), reported as a limitation."})
+    # ---- E3 robustness (T16): R0 − each arm on AS1 and DS1, paired, exploratory
+    t16 = tab("T16_e3_robustness")
+    for suite in (t16.suite.unique() if len(t16) else []):
+        g = t16[t16.suite == suite]
+        res = []
+        for arm, h in g.groupby("arm", sort=False):
+            bits = []
+            for m in ("success5", "log_miss"):
+                x = h[h.metric == m]
+                if not len(x):
+                    continue
+                x = x.iloc[0]
+                f = "{:+.2f}" if m == "success5" else "{:+.3f}"
+                bits.append(f"{'success@5km' if m == 'success5' else 'log miss'} {f.format(x['diff'])} "
+                            f"[{f.format(x.ci_lo)}, {f.format(x.ci_hi)}]"
+                            + (f" (R0 {x.R0:.2f}%, {arm} {x.arm_value:.2f}%)" if m == "success5" else ""))
+            n = h.iloc[0]
+            res.append(f"{arm}: " + ", ".join(bits) + f" ({int(n.n_pairs)} of {int(n.n_expected)} paired flights)")
+        E.append({**base, "id": f"E3-{suite}", "experiment": suite, "family": "T16",
+                  "question": f"How do R0 and each E3 arm compare on {suite}? (R0 − arm)",
+                  "claim": f"R0 against each E3 world model on {suite} (estimate, no claim)",
+                  "design": "R0 − arm, success@5km (pp; positive = R0 lands more often) and paired log miss "
+                            "(negative = R0's misses smaller), paired by condition, cases resampled; exploratory",
+                  "data": "; ".join(f"{a}: {int(h.n_pairs.iloc[0])} of {int(h.n_expected.iloc[0])}"
+                                    for a, h in g.groupby("arm", sort=False)),
+                  "result": "; ".join(res), "headline": res[0] if res else "", "met": None, "status": "estimate",
+                  "verdict": "estimate",
+                  "source": "ReEntryAI_jepa_v5/05_analysis/tables/T16_e3_robustness.csv",
+                  "caveats": base["caveats"] + " T16 is R0 − arm, the opposite sign of J-each (arm − R0)."})
+    return E
+
+
 def v5_entries(ctx: dict, boot: Boot, log=print) -> dict:
     cfg, mfile, commit = ctx["cfg5"], ctx["mfile"], ctx["commit5"]
     atms, cases = list(ctx["atm5"]), list(ctx["cases5"])
@@ -1534,12 +1727,13 @@ def v5_entries(ctx: dict, boot: Boot, log=print) -> dict:
                       f"mean paired ln(miss); {boot_txt}; J-each met: > 0 with the 95% interval above 0, {seed_rule}, "
                       f"Holm over the four; J-equiv: r0_nojepa's 90% interval inside ±{cfg['equiv_log']}; J-mech: "
                       "Spearman ρ across R0, v1 and the E3 models (open-loop error at 300 s vs closed-loop log miss)")
-            rr_ = comp_row(t06, i, "log_miss") if i.startswith("J-") and i not in ("J-equiv", "J-mech") else None
+            rr_ = (comp_row(t06, "J-r0_nojepa" if i == "J-equiv" else i, "log_miss")
+                   if i.startswith("J-") and i != "J-mech" else None)
             data = (f"{int(rr_.n_pairs):,} of {int(rr_.n_expected):,} paired flights" if rr_ is not None else
                     f"{n_e3} of {len(ARMS_E3) * len(seeds)} E3 models trained; no E3 flight yet" if i != "J-mech" else
                     f"models with both open-loop and closed-loop data: {mech.get('n_models', 0)} (R0 and v1 from v4)")
             src_i = src + ", T06"
-            if rr_ is not None:
+            if rr_ is not None and i != "J-equiv":
                 cav += seed_t_text(rr_.to_dict(), (rr_.ci_lo, rr_.ci_hi), "{:+.3f}")
         elif exp == "E4 (RQ3)":
             design = (f"v2single − each RL policy, success@5km on A256, RL training seeds {rl_seeds} paired with v2's "
@@ -1615,6 +1809,13 @@ def v5_entries(ctx: dict, boot: Boot, log=print) -> dict:
                                      bound < 0.05 else
                                      ", above 0.05: this verdict can still change on Holm's account." if e["met"] is True
                                      else "."))
+    fs = v5_final_state(mfile, ctx.get("scan5"))
+    log(f"  [entries] v5 {'finished, Drive tables current: entries report them' if fs['final'] else 'not final'}"
+        f" ({fs['basis']})")
+    if fs["final"]:
+        E = v5_drive_final(E, tab("T05_criteria"), fs, commit, cav_all, src)
+        E += v5_drive_extra(mfile, tab, fs)
+        cav_all = f"Read from the finished v5's Drive files ({fs['done']['basis']})."
     timing = mfile("v5", "01_checks/compute_per_decision.csv")
     tdf = IO.read_csv(timing) if timing.exists() else None
     E.append({"study": "v5", "id": "RQ5", "experiment": "timing (RQ5)", "family": "RQ5",
@@ -1628,6 +1829,8 @@ def v5_entries(ctx: dict, boot: Boot, log=print) -> dict:
               "value": NAN, "ci_lo": NAN, "ci_hi": NAN, "p": None, "p_holm": None, "seeds_holding": None, "met": None,
               "status": "not run" if tdf is None else "estimate", "verdict": "open" if tdf is None else "estimate",
               "drive_check": "", "source": "01_checks/compute_per_decision.csv",
+              "headline": "" if tdf is None or "device" not in tdf else "median ms per decision on the GPU (cuda): " + "; ".join(
+                  f"{r.arm} {r.ms_median:.0f}" for r in tdf[tdf.device == "cuda"].itertuples()),
               "caveats": "The GPU of record is an NVIDIA L4 (decided in 7311be7, 2026-11-17); the timing must say so."})
     if len(t11):
         E.append({"study": "v5", "id": "legacy", "experiment": "legacy RL", "family": "section 4.6",
@@ -1648,7 +1851,7 @@ def v5_entries(ctx: dict, boot: Boot, log=print) -> dict:
                   "met": None, "status": "estimate", "verdict": "estimate",
                   "drive_check": drive_check(cells, "v5 T11", list(t11.arm + " | " + t11.suite)),
                   "source": "v5 04_flights (arms rl_legacy_*); T11 part evaluation", "caveats": cav_all})
-    return {"entries": E, "criteria": t05.assign(study="v5"), "cells": cells,
+    return {"entries": E, "criteria": t05.assign(study="v5"), "cells": cells, "v5_final": fs,
             "details": {"v5_T04": t04, "v5_T06": t06, "v5_T07": t07, "v5_T07b": t07b, "v5_T08_all": orb.get("score"),
                         "v5_T08b": orb.get("sens_table"), "v5_T13": t13, "v5_T13b": t13b, "v5_T14": t14,
                         "v5_T14b": t14b, "v5_T11_eval": t11}}
@@ -2209,7 +2412,7 @@ def run(ctx: dict, cache_dir: Path, log=print) -> dict:
     scan5 = ctx["scans"].get("v5")
     parts.append(v5_entries({"cfg5": c5["config"], "mfile": mfile, "commit5": c5["git_commit"], "atm5": fr["atm5"],
                              "cases5": fr["cases5"], "e0b_failed": fr["e0b_failed"],
-                             "rels5": set(scan5.rel) if scan5 is not None and len(scan5) else set()},
+                             "rels5": set(scan5.rel) if scan5 is not None and len(scan5) else set(), "scan5": scan5},
                             bt(c5["config"]["n_boot"]), log))
     parts.append(early_entries({"mfile": mfile}, log))
     boot.save()
@@ -2223,5 +2426,6 @@ def run(ctx: dict, cache_dir: Path, log=print) -> dict:
     crit = pd.concat([p["criteria"] for p in parts if "criteria" in p], ignore_index=True)
     cells = pd.concat([p["cells"] for p in parts if len(p.get("cells", []))], ignore_index=True)
     details = {k: v for p in parts for k, v in p.get("details", {}).items() if v is not None and len(v)}
-    return {"entries": E, "criteria": crit, "cells": cells, "details": details,
+    v5f = next((p["v5_final"] for p in parts if "v5_final" in p), {"final": False})
+    return {"entries": E, "criteria": crit, "cells": cells, "details": details, "v5_final": v5f,
             "boot": {"computed": boot.computed, "reused": boot.reused}}
