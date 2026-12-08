@@ -1,7 +1,7 @@
 """
 paper/notebook_checks.py
 
-Checks the v1-v5 notebooks on GitHub against the ledger (paper/ledger/numbers.csv, paper/ledger/entries.csv) and
+Checks the v1-v6 notebooks on GitHub against the ledger (paper/ledger/numbers.csv, paper/ledger/entries.csv) and
 against the files on Google Drive (G:\\My Drive, read only). Three kinds of check:
 
 * printed: a number or text a notebook printed in a saved output cell, compared with the ledger's registry and with
@@ -59,6 +59,8 @@ NOTEBOOKS: Dict[str, Tuple[str, str]] = {
     "gpu_cost": ("space-jepa5", "StochasticEntrySim/ReEntryAI_JEPA_v5_gpu_cost.ipynb"),
     "rl_cost": ("space-jepa5", "StochasticEntrySim/ReEntryAI_JEPA_v5_rl_cost.ipynb"),
     "kaggle": ("space-jepa5", "StochasticEntrySim/ReEntryAI_JEPA_v5_kaggle_rl.ipynb"),
+    "v6": ("space-jepa6", "StochasticEntrySim/ReEntryAI_JEPA_v6_objective_or_recipe.ipynb"),
+    "v6a": ("space-jepa6", "StochasticEntrySim/ReEntryAI_JEPA_v6_analysis_local.ipynb"),
 }
 
 # Commits whose sessions wrote study data (RUNS.md and the Drive records): the notebook's cell layout is checked at
@@ -69,6 +71,7 @@ RAN_AT = {
     "v5": ["f4503a7224", "eb0ad95", "20daea2", "abbb3fc", "4c4b011", "417409f"],
     "v5n": ["f41340e8c4"],
     "rl5": ["c7a8a12b0e"],
+    "v6": ["3e68df8515", "872394c"],          # RUN_SUMMARY.txt "git: 3e68df8515"; 872394c re-pinned the notebook to it
 }
 
 
@@ -270,7 +273,8 @@ def check_layout(nbs: Dict[str, Notebook]) -> None:
 
 def nb_study(key: str) -> str:
     return {"v1": "v1", "v1_exec": "v1", "data": "data", "v2": "v2", "v4": "v4", "v5": "v5", "v5n": "v5",
-            "rl5": "v5 RL", "gpu_cost": "v5 cost", "rl_cost": "v5 cost", "kaggle": "v5"}.get(key, "v3")
+            "rl5": "v5 RL", "gpu_cost": "v5 cost", "rl_cost": "v5 cost", "kaggle": "v5", "v6": "v6",
+            "v6a": "v6"}.get(key, "v3")
 
 
 def check_v1(L: Ledger, nb: Notebook) -> None:
@@ -645,6 +649,100 @@ def check_v5(L: Ledger, nbs: Dict[str, Notebook]) -> None:
             len(files) > 0)
 
 
+def check_v6(L: Ledger, nbs: Dict[str, Notebook]) -> None:
+    """v6: the GPU notebook (no saved outputs) against Drive and the ledger; its printed log lines (00_study/logs, the
+    notebook's own output on Drive); the analysis notebook's executed copy (paper/ledger/provisional/v6) against the
+    ledger; the study's own 2026-12-05 run of the same notebook against the ledger's run."""
+    nb, na = nbs["v6"], nbs["v6a"]
+    F = "ReEntryAI_jepa_v6"
+    R = f"{F}/04_flights/results"
+    st = dread_json(f"{F}/00_study/status.json")
+    cell_of = {"3": 13, "4": 15, "5": 17, "6": 19, "7": 21}
+    summ = (DRIVE / F / "00_study" / "RUN_SUMMARY.txt").read_text(encoding="utf-8")
+    todo = re.findall(r"^\s+(\d)\. .*: todo$", summ, flags=re.M)
+    for a in st["arms"]:
+        rel = f"{R}/{a['suite']}/{a['arm']}" + ("" if a["load"] == "own" else f"/{a['load']}")
+        n = dcount(rel)
+        rid = f"v6.flights.{a['suite']}.{a['arm']}.{a['load']}"
+        lv = L.value(rid)
+        ok = (lv is not None and int(float(lv)) == n) and (n == a["total"])
+        note = ""
+        if lv is not None and int(float(lv)) == n and n < a["total"]:
+            ok, note = None, (f"not flown yet: phase {a['phase']} is 'todo' in 00_study/RUN_SUMMARY.txt"
+                              if a["phase"] in todo else "fewer flights on Drive than planned")
+        add("v6", "design", f"phase {a['phase']}: {a['suite']} {a['arm']} {a['load']} flights", nb,
+            cell_of.get(a["phase"], ""), rel, rid, f"{a['total']} planned (00_study/status.json)", lv, n, ok, note)
+    pin = re.search(r'PINNED_COMMIT = "([0-9a-f]{40})"', nb.source(5))
+    ran = re.search(r"^git: (\w+)", summ, flags=re.M)
+    add("v6", "design", "the commit the GPU sessions ran (Setup's PINNED_COMMIT)", nb, 5, f"{F}/00_study/RUN_SUMMARY.txt",
+        "", pin[1][:10] if pin else "", "", ran[1] if ran else "", bool(pin and ran and pin[1].startswith(ran[1])))
+    cfg = dread_json(f"{F}/00_study/study_config_v6.json")["config"]
+    add("v6", "design", "g limits of the sweep (8 g and 3.5 g)", nb, 14, f"{F}/00_study/study_config_v6.json", "",
+        "8 g and 3.5 g", "", cfg["g_limits"], sorted(cfg["g_limits"]) == [3.5, 8.0])
+    add("v6", "design", "horizon levels (L = 6, 24 and 48)", nb, 16, f"{F}/00_study/study_config_v6.json", "",
+        "L = 6, 24 and 48", "", cfg["horizon_levels"], sorted(cfg["horizon_levels"]) == [6, 24, 48])
+    # gates
+    for g, n_expect, cell_txt in (("G1", 32, "32 stored R0 and 32 stored r0_nojepa"), ("G2", 64, "on 64 conditions"),
+                                  ("G3", None, ""), ("G4", None, ""), ("G5", None, "")):
+        d = dread_json(f"{F}/01_checks/{g}.json")
+        lv = L.value(f"v6.gate.{g}.pass")
+        dv = "pass" if d.get("pass") is True else "fail"
+        add("v6", "record", f"gate {g} passed", nb, 9, f"{F}/01_checks/{g}.json", f"v6.gate.{g}.pass", "", lv, dv,
+            lv == dv and dv == "pass")
+        if n_expect:
+            n = d.get("n") if g == "G2" else (d.get("arms", {}).get("R0", {}) or {}).get("n")
+            add("v6", "design", f"gate {g}: {cell_txt}", nb, 8, f"{F}/01_checks/{g}.json", "", n_expect, "", n,
+                n == n_expect)
+    # r0_staged: the parameter count the notebook states
+    for k in range(5):
+        rel = f"{F}/02_models/r0_staged/seed_{k}/model.json"
+        d = dread_json(rel)
+        lv = L.value(f"v5x.staged.train.seed{k}.params")
+        add("v6", "design", f"r0_staged seed {k}: parameter count equals R0's (2,454,531)", nb, 10, rel,
+            f"v5x.staged.train.seed{k}.params", 2454531, lv, d.get("params"),
+            d.get("params") == 2454531 and lv is not None and int(float(lv)) == 2454531)
+    # the notebook's printed lines on Drive: phase 5's no-blind summary
+    log5 = (DRIVE / F / "00_study" / "logs" / "phase_5.log").read_text(encoding="utf-8", errors="replace")
+    for m in re.finditer(r"\[no-blind\] (\w+)@L(\d+): .*?all flights ([\d.]+)% / ([\d.]+)%", log5):
+        arm, Lv, nc, bd = m[1], m[2], float(m[3]), float(m[4])
+        for key, val in (("nocross_share", nc), ("blind_decision_share", bd)):
+            rid = f"v6.horizon.blind.{arm}.L{Lv}.{key}"
+            lv = L.value(rid)
+            ok = lv is not None and abs(100 * float(lv) - val) <= 0.0005 + 1e-9
+            add("v6", "printed", f"phase 5 log: {arm} at L = {Lv}, {key.replace('_', ' ')} over all flights", nb, 17,
+                f"{F}/00_study/logs/phase_5.log", rid, f"{val:.3f}%", f"{100 * float(lv):.4f}%" if lv is not None
+                else None, f"{val:.3f}% (the log line)", ok, "the analysis recounts it from the flight records")
+    # the analysis notebook's executed copy (the ledger's run) and the study's own 2026-12-05 run
+    prov = PAPER / "ledger" / "provisional" / "v6"
+    meta = json.loads((prov / "meta.json").read_text(encoding="utf-8"))
+    ex = json.loads((prov / meta["executed_notebook"]).read_text(encoding="utf-8"))
+    out_txt = "\n".join("".join(o.get("text", "")) + "".join((o.get("data") or {}).get("text/plain", "")) +
+                        "".join((o.get("data") or {}).get("text/markdown", "")) + "".join((o.get("data") or {}).get("text/html", ""))
+                        for c in ex["cells"] for o in c.get("outputs", []))
+    add("v6", "printed", "the analysis notebook ran without an error", na, "all", "", "", f"{meta.get('cells')} cells",
+        "", "", not meta.get("cells_with_errors"), f"cells with an error: {meta.get('cells_with_errors') or 'none'}")
+    for table, rid, cell in (("partA_decision", "v5x.staged.decision.A256_precision", 11),
+                             ("partA_decision", "v5x.staged.decision.AS1_landing", 11),
+                             ("partB_decision", "v6.gsweep.decision", 13), ("partD_decision", "v6.horizon.decision", 17)):
+        lv = L.value(rid)
+        ok = lv is not None and str(lv) in out_txt.replace("&quot;", '"').replace("&gt;", ">").replace("&lt;", "<")
+        add("v6", "printed", f"{table}: the decision the executed notebook displays", na, cell,
+            f"paper/ledger/provisional/v6/{table}.csv", rid, "displayed" if ok else "not found in the outputs", lv,
+            "(not on Drive: 05_analysis empty)", ok)
+    c = meta.get("compared_with") or {}
+    for t, d in sorted((c.get("tables") or {}).items()):
+        add("v6", "reproduction", f"{t}: the ledger's run against the study's 2026-12-05 run", na, TABLE_CELL6.get(
+            t[:-4], ""), c.get("folder", ""), f"paper/ledger/provisional/v6/{t}", f"{d['cells']} cells",
+            f"{d['differ']} differ" if d["differ"] is not None else f"shape {d['shape']}", "", d["differ"] == 0)
+
+
+TABLE_CELL6 = {"power_check": 9, "inventory": 7, "partA_comparisons": 11, "partA_decision": 11, "partA_stage1": 11,
+               "partB_delta": 13, "partB_interaction": 13, "partB_constraints": 13, "partB_decision": 13,
+               "partC1_heating": 15, "partD_delta": 17, "partD_kappa": 17, "partD_gain_over_filtered": 17,
+               "partD_blind_planning": 17, "partD_decision": 17, "partD_mechanism": 19,
+               "partD_mechanism_spearman": 19, "open_loop_footprint_ttg": 19}
+
+
 def main(argv=None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     if not DRIVE.exists():
@@ -658,6 +756,7 @@ def main(argv=None) -> int:
     check_v3(L, nbs)
     check_v4(L, nbs["v4"])
     check_v5(L, nbs)
+    check_v6(L, nbs)
     with open(OUT, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(ROWS[0]))
         w.writeheader()

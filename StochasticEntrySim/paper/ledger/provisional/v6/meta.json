@@ -1,0 +1,325 @@
+{
+ "analysis_commit": "872394c2bf432c63e1b8a6412efffd64f2cd7556",
+ "notebook_file": "StochasticEntrySim/ReEntryAI_JEPA_v6_analysis_local.ipynb",
+ "notebook_file_last_changed": "2374a7620453ba14f37237a41c20252496da10ef",
+ "run_started_utc": "2026-12-08T07:51:44Z",
+ "run_finished_utc": "2026-12-08T08:29:25Z",
+ "how": "the study's own analysis notebook, unchanged, at 872394c (a scratch git worktree of space-jepa6 at that commit), executed top to bottom with nbclient (kernel python3, working directory StochasticEntrySim); JEPA_V6_ANALYSIS_OUT pointed at a scratch folder outside the repository; JEPA_V6_MODE and JEPA_V6_DRIVE unset, so the notebook's own defaults (mode full, Drive G:/My Drive); Drive read only",
+ "runs": [
+  {
+   "label": "run 1",
+   "started_utc": "2026-12-08T07:04Z",
+   "finished_utc": "2026-12-08T07:43Z",
+   "outcome": "exit 0 (2325 s); read all 44,032 flight records from Drive (1,013 s) into the notebook's records cache; Drive dropped the study folders at about 07:41 UTC while part C1 read telemetry, so C1 skipped 15,650 flights and came out empty and the part D mechanism was skipped; not staged"
+  },
+  {
+   "label": "run 2",
+   "started_utc": "2026-12-08T07:51:44Z",
+   "finished_utc": "2026-12-08T08:29:25Z",
+   "outcome": "exit 0 (2234 s), no cell with an error; the notebook read the 44,032 records from its own records cache (written by run 1 from Drive; byte-identical to the 2026-12-05 run's records.csv) and computed C1 and the mechanism afresh from Drive; staged"
+  }
+ ],
+ "per_flight_cache_checks": {
+  "records.csv": "byte-identical (SHA-256) to the 2026-12-05 run's records.csv",
+  "heating_true_air_v6.csv": "same 16,512 flights as the 2026-12-05 run; rows in another order; matched by flight_id, every number equal to 1e-9 relative; 2 train_seed cells differ only in how the number is written"
+ },
+ "tables": [
+  "inventory.csv",
+  "open_loop_footprint_ttg.csv",
+  "partA_comparisons.csv",
+  "partA_decision.csv",
+  "partA_stage1.csv",
+  "partB_constraints.csv",
+  "partB_decision.csv",
+  "partB_delta.csv",
+  "partB_interaction.csv",
+  "partC1_heating.csv",
+  "partD_blind_planning.csv",
+  "partD_decision.csv",
+  "partD_delta.csv",
+  "partD_gain_over_filtered.csv",
+  "partD_kappa.csv",
+  "partD_mechanism.csv",
+  "partD_mechanism_spearman.csv",
+  "power_check.csv",
+  "v6_summary.md"
+ ],
+ "per_flight_caches": {
+  "heating_true_air_v6.csv": {
+   "bytes": 5804401,
+   "sha256": "261c8409b0f8e1770bbe5d30a889990df5f174a2ac5476a13f435172b0bd62d2",
+   "rows": 16512
+  },
+  "records.csv": {
+   "bytes": 12542630,
+   "sha256": "e9893bb60c99abf0ef618b34d0975a8afafc9b926e9cc9e24f88d8647fe5f9b9",
+   "rows": 44032
+  }
+ },
+ "executed_notebook": "ReEntryAI_JEPA_v6_analysis_local.executed.ipynb",
+ "executed_sha256": "9154e39272914800a37d663ad948d7daf67084dd55832ef936c9c4dafbf357c2",
+ "cells": 23,
+ "cells_with_errors": [],
+ "v6_results": 34176,
+ "v6_results_newest": 1796377897.205,
+ "compared_with": {
+  "folder": "C:\\Users\\Risha\\Desktop\\ReEntryAI\\.claude\\worktrees\\great-pascal-3a6496\\StochasticEntrySim\\paper\\v6_analysis\\full",
+  "tables": {
+   "inventory.csv": {
+    "cells": 288,
+    "differ": 0,
+    "shape": [
+     [
+      48,
+      6
+     ],
+     [
+      48,
+      6
+     ]
+    ]
+   },
+   "open_loop_footprint_ttg.csv": {
+    "cells": 144,
+    "differ": 0,
+    "shape": [
+     [
+      36,
+      4
+     ],
+     [
+      36,
+      4
+     ]
+    ]
+   },
+   "partA_comparisons.csv": {
+    "cells": 220,
+    "differ": 0,
+    "shape": [
+     [
+      20,
+      11
+     ],
+     [
+      20,
+      11
+     ]
+    ]
+   },
+   "partA_decision.csv": {
+    "cells": 8,
+    "differ": 0,
+    "shape": [
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      4
+     ]
+    ]
+   },
+   "partA_stage1.csv": {
+    "cells": 50,
+    "differ": 0,
+    "shape": [
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      10
+     ]
+    ]
+   },
+   "partB_constraints.csv": {
+    "cells": 264,
+    "differ": 0,
+    "shape": [
+     [
+      24,
+      11
+     ],
+     [
+      24,
+      11
+     ]
+    ]
+   },
+   "partB_decision.csv": {
+    "cells": 3,
+    "differ": 0,
+    "shape": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   },
+   "partB_delta.csv": {
+    "cells": 120,
+    "differ": 0,
+    "shape": [
+     [
+      15,
+      8
+     ],
+     [
+      15,
+      8
+     ]
+    ]
+   },
+   "partB_interaction.csv": {
+    "cells": 55,
+    "differ": 0,
+    "shape": [
+     [
+      5,
+      11
+     ],
+     [
+      5,
+      11
+     ]
+    ]
+   },
+   "partC1_heating.csv": {
+    "cells": 168,
+    "differ": 0,
+    "shape": [
+     [
+      12,
+      14
+     ],
+     [
+      12,
+      14
+     ]
+    ]
+   },
+   "partD_blind_planning.csv": {
+    "cells": 224,
+    "differ": 0,
+    "shape": [
+     [
+      16,
+      14
+     ],
+     [
+      16,
+      14
+     ]
+    ]
+   },
+   "partD_decision.csv": {
+    "cells": 3,
+    "differ": 0,
+    "shape": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   },
+   "partD_delta.csv": {
+    "cells": 36,
+    "differ": 0,
+    "shape": [
+     [
+      4,
+      9
+     ],
+     [
+      4,
+      9
+     ]
+    ]
+   },
+   "partD_gain_over_filtered.csv": {
+    "cells": 192,
+    "differ": 0,
+    "shape": [
+     [
+      16,
+      12
+     ],
+     [
+      16,
+      12
+     ]
+    ]
+   },
+   "partD_kappa.csv": {
+    "cells": 150,
+    "differ": 0,
+    "shape": [
+     [
+      15,
+      10
+     ],
+     [
+      15,
+      10
+     ]
+    ]
+   },
+   "partD_mechanism.csv": {
+    "cells": 720,
+    "differ": 0,
+    "shape": [
+     [
+      60,
+      12
+     ],
+     [
+      60,
+      12
+     ]
+    ]
+   },
+   "partD_mechanism_spearman.csv": {
+    "cells": 9,
+    "differ": 0,
+    "shape": [
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      3
+     ]
+    ]
+   },
+   "power_check.csv": {
+    "cells": 30,
+    "differ": 0,
+    "shape": [
+     [
+      10,
+      3
+     ],
+     [
+      10,
+      3
+     ]
+    ]
+   }
+  },
+  "same": 18,
+  "differ": [],
+  "missing": []
+ }
+}

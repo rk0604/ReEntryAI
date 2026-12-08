@@ -1,0 +1,2 @@
+result,reading,paper wording
+"kappa > 0 at L = 6, CI excludes 0, 4 of 5 seeds: +1.011 [+0.668, +1.629]","JEPA's edge is front-loaded: relative to the learned models' effect over physics (gain or loss), more of it is reached by L, a short-lookahead edge","""long-horizon"" is earned: ""the JEPA objective's edge shrinks as the prediction horizon grows"""

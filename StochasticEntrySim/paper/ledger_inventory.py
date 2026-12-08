@@ -28,7 +28,8 @@ from paper import ledger_io as IO
 
 FOLDERS = {"v2": "ReEntryAI_jepa_v2", "v3": "ReEntryAI_jepa_v3", "v4": "ReEntryAI_jepa_v4", "v5": "ReEntryAI_jepa_v5",
            "data": "ReEntryAI_jepa_data", "legacy_rl": "ReEntryAI", "v5_gpu_cost": "ReEntryAI_v5_gpu_cost",
-           "v5_rl_cost": "ReEntryAI_v5_rl_cost", "rl_v5": "ReEntryAI_rl_v5", "orb1_diag": "ReEntryAI_orb1_diag"}
+           "v5_rl_cost": "ReEntryAI_v5_rl_cost", "rl_v5": "ReEntryAI_rl_v5", "orb1_diag": "ReEntryAI_orb1_diag",
+           "v6": "ReEntryAI_jepa_v6"}
 FLIGHT_STUDIES = ("v3", "v4", "v5")
 RES, TEL = "04_flights/results/", "04_flights/telemetry/"
 SKIP_PREFIX = ("02_models/", "02_policies/", "03_tuning/", "05_analysis/cache/")   # listed, never opened

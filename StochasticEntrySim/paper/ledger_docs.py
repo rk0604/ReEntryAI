@@ -139,6 +139,28 @@ CATALOGUE = [
     ("ORB-1 diag", "ORB-1 target-0 diagnostic", "Why every arm but FNPEG misses ORB-1's target 0 (branch "
      "claude/strange-borg-dd1b94)", "orb1_diag", "(not built yet)", B + "diag_orb1.py (on the branch)",
      B + "plan_orb1_diag.md (on the branch)", "(none yet)", ["orb1diag."]),
+    ("v6", "part A: r0_staged (objective or recipe)", "Is R0's A256 precision edge and AS1 brittleness carried by the "
+     "stage-1 objective with its stage-1 training, or by R0's stage-2 recipe?", "v6",
+     "ReEntryAI_JEPA_v6_objective_or_recipe.ipynb (GPU); ReEntryAI_JEPA_v6_analysis_local.ipynb (analysis)",
+     B + "build_notebook_v6.py, build_notebook_v6_analysis.py", B + "plan_v6.md §1-§4, §8.3 @ 872394c",
+     "partA_comparisons, partA_decision, partA_stage1", ["v5x.staged."]),
+    ("v6", "part B: g-limit sweep", "Does the JEPA edge depend on the g limit (3.5, 4.5, 8 g)?", "v6",
+     "ReEntryAI_JEPA_v6_objective_or_recipe.ipynb; ReEntryAI_JEPA_v6_analysis_local.ipynb",
+     B + "build_notebook_v6.py, build_notebook_v6_analysis.py", B + "plan_v6.md §4b, §8.4 @ 872394c",
+     "partB_delta, partB_interaction, partB_constraints, partB_decision", ["v6.gsweep."]),
+    ("v6", "part C1: heating under the true air", "Recomputed under each flight's true density, does heating change "
+     "between the JEPA and no-JEPA arms?", "v6", "ReEntryAI_JEPA_v6_analysis_local.ipynb",
+     B + "build_notebook_v6_analysis.py, heat_true_air.py", B + "plan_v6.md §4c @ 872394c", "partC1_heating",
+     ["v6.heat."]),
+    ("v6", "part D: horizon sweep (hybrid rollout)", "Does the JEPA edge change with how far ahead the world model "
+     "must predict?", "v6", "ReEntryAI_JEPA_v6_objective_or_recipe.ipynb; ReEntryAI_JEPA_v6_analysis_local.ipynb",
+     B + "build_notebook_v6.py, build_notebook_v6_analysis.py, horizon_v6.py", B + "plan_v6.md §4d, §8.5 @ 872394c",
+     "partD_delta, partD_kappa, partD_gain_over_filtered, partD_blind_planning, partD_decision, partD_mechanism*, "
+     "open_loop_footprint_ttg", ["v6.horizon.", "v6.openloop."]),
+    ("v6", "gates, power check, flights", "Do v6's gates pass, what can 5 seeds detect, are its flights on Drive?",
+     "v6", "ReEntryAI_JEPA_v6_objective_or_recipe.ipynb; ReEntryAI_JEPA_v6_analysis_local.ipynb",
+     B + "build_notebook_v6.py", B + "plan_v6.md §4d gate 5, §5b, §9 @ 872394c", "01_checks/G1-G5, power_check",
+     ["v6.gate.", "v6.power.", "v6.flights.", "v6.read.", "v6.run."]),
 ]
 
 

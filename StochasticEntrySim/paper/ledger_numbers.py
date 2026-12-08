@@ -34,6 +34,8 @@ ID families (every family is listed in SOURCE_OF_TRUTH.md):
   <study>.<table>.<key...>.<metric>            a table cell (v5.T04.G5.log_miss.all, v5.T01.A256.v2single.all.success_5km)
   v5.train.<arm>.<...>                         E3 training records (model.json, lr_choice.json, failed.json, logs)
   rl5.<...>, cost.gpu.<...>, cost.rl.<...>     the RL study and the two cost probes
+  v5x.staged.<...>, v6.<part>.<...>             v6 (paper/ledger_v6.py): part A under the plan's v5x.staged namespace,
+                                               v6.gsweep, v6.heat, v6.horizon, v6.openloop, v6.power, v6.gate, v6.flights
   x.<...>                                      ledger computations for numbers no study table reports (provisional)
 """
 
@@ -50,6 +52,7 @@ import pandas as pd
 
 from paper import ledger_io as IO
 from paper import ledger_inventory as INV
+from paper import ledger_v6 as V6
 
 PAPER = Path(__file__).resolve().parent
 LEDGER_DIR = PAPER / "ledger"
@@ -63,7 +66,7 @@ COLS = ["id", "label", "study", "experiment", "quantity", "unit", "value", "ci_l
 FROZEN = {"v3": "f0094aa6ca", "v4": "25658086fa", "v5": "f4503a7224"}
 DECIMALS = {"pp": 2, "%": 2, "log": 3, "km": 2, "g": 2, "ms": 0, "s": 1, "h": 2, "min": 1, "rho": 2, "MJ/m2": 1,
             "MW/m2": 3, "kg": 1, "count": 0, "prob": 3, "loss": 4, "x": 2, "decisions/s": 0, "units/M": 4, "": 3,
-            "lr": 5, "params": 0, "steps": 0, "mean": 2, "units": 1}
+            "lr": 5, "params": 0, "steps": 0, "mean": 2, "units": 1, "ratio": 4}
 TEXT = "text"
 
 
@@ -1212,6 +1215,15 @@ def build(scans: Dict[str, pd.DataFrame], snap: IO.Snapshot, mfile: Callable[[st
     put(v2_rows(mfile, scans.get("v2")), study="v2", experiment="v2 closed loop and lambda sweep", status="official",
         origin="table", code_commit="")
     put(extras_rows(meta))
+    # ---- v6 (paper/ledger_v6.py): the provisional layer, the gates and r0_staged's records, the flight counts
+    m6 = V6.meta()
+    sc6 = scans.get("v6")
+    cur6 = V6.currency(sc6, m6)
+    info["v6"] = {"meta": {k: m6.get(k) for k in ("analysis_commit", "run_started_utc", "run_finished_utc",
+                                                 "v6_results", "compared_with")}, "currency": cur6}
+    if sc6 is not None and len(sc6):
+        put(V6.number_rows(m6, cur6, V6.inventory(sc6, mfile), V6.gates(mfile, sc6), V6.stops(sc6, mfile), mfile,
+                           sc6))
     put(derived_rows(reg.rows))
     sc_o = scans.get("orb1_diag", pd.DataFrame(columns=["rel"]))
     if not len(sc_o):

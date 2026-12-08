@@ -1,7 +1,7 @@
 """
 paper/ledger_entries.py
 
-The ledger's step 3: one entry per experiment, v1 to v5 and the legacy RL policies. Each number is recomputed
+The ledger's step 3: one entry per experiment, v1 to v6 and the legacy RL policies (v6: paper/ledger_v6.py). Each number is recomputed
 from the per-flight records with the frozen analysis's statistics and random streams (the reproduction gate,
 ledger_gate.py, shows this code reproduces the published headlines) and compared, cell by cell, with the
 study's own tables on Drive. An entry gives the question, the design as the frozen code runs it, what exists on
@@ -40,6 +40,7 @@ from paper import ledger_gate as GATE
 from paper import ledger_inventory as INV
 from paper import ledger_io as IO
 from paper import ledger_stats as ST
+from paper import ledger_v6 as V6
 
 G, OWN = GATE.G, GATE.OWN
 ATM_LAB = {"nominal": "nominal", "mismatch": "thin ×0.88", "mismatch_high": "dense ×1.12",
@@ -2415,8 +2416,12 @@ def run(ctx: dict, cache_dir: Path, log=print) -> dict:
                              "rels5": set(scan5.rel) if scan5 is not None and len(scan5) else set(), "scan5": scan5},
                             bt(c5["config"]["n_boot"]), log))
     parts.append(early_entries({"mfile": mfile}, log))
+    v6 = ctx.get("v6")
+    if v6 is not None:
+        parts.append({"entries": V6.entries(v6["v6_meta"], v6["v6_currency"], v6["v6"], v6["v6_gates"],
+                                            v6["v6_stops"])})
     boot.save()
-    order = {"v1": 0, "v2": 1, "v3": 2, "v4": 3, "v5": 4, "legacy RL": 5}
+    order = {"v1": 0, "v2": 1, "v3": 2, "v4": 3, "v5": 4, "v6": 5, "legacy RL": 6}
     E = pd.DataFrame([e for p in parts for e in p["entries"]]).reindex(columns=ENTRY_COLS)
     res = E.result.fillna("").astype(str)                                   # a short result whole, else its first clause
     first = res.where(res.str.len() <= 200, res.str.split("; ").str[0])

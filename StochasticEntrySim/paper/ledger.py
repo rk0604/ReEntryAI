@@ -1,7 +1,7 @@
 """
 paper/ledger.py
 
-The SpaceJEPA results ledger: what every experiment (v1-v5) has on Drive, and what its raw per-flight files say,
+The SpaceJEPA results ledger: what every experiment (v1-v6) has on Drive, and what its raw per-flight files say,
 recomputed with the pre-registered statistics. Every number in paper/LEDGER.md and paper/ledger/*.csv is written by
 this script from the files it names; nothing is typed by hand.
 
@@ -57,6 +57,7 @@ from paper import ledger_entries as ENT
 from paper import ledger_gate as GATE
 from paper import ledger_inventory as INV
 from paper import ledger_io as IO
+from paper import ledger_v6 as V6
 
 OUT = SIM_DIR / "paper" / "ledger"
 CACHE = OUT / ".cache"
@@ -293,7 +294,8 @@ def inventory(scans: Dict[str, pd.DataFrame], snap: IO.Snapshot) -> Dict[str, pd
                      + [flight_table_check(v, pres[v]) for v in exp], ignore_index=True)
     early = early_inventory(scans)
     local = local_copies()
-    folders = pd.concat([INV.folder_summary(n, scans[n]) for n in INV.FOLDERS if n not in INV.FLIGHT_STUDIES],
+    folders = pd.concat([INV.folder_summary(n, scans[n]) for n in INV.FOLDERS
+                         if n not in INV.FLIGHT_STUDIES and n != "v6"],
                         ignore_index=True)
     # v5's own accounting (00_study/status.json) against this inventory
     st = IO.read_json(mfile("v5", "00_study/status.json")) or {}
@@ -323,10 +325,16 @@ def inventory(scans: Dict[str, pd.DataFrame], snap: IO.Snapshot) -> Dict[str, pd
         commits["is_frozen_commit"] = commits.commit == frozen
         commits["commit_info"] = [IO.git_describe(c) for c in commits.commit]
         commits.attrs["source"] = f"{INV.FOLDERS['v5']}/04_flights/flights.csv ({fmt_time(f5.stat().st_mtime)})"
-    for t in (flights, summary, arts, early, folders, commits, local):
+    # v6 (paper/ledger_v6.py): its own flights against its job list, the gates, the provisional layer's currency
+    v6 = V6.inventory(scans.get("v6"), mfile)
+    v6_gates, v6_stops = V6.gates(mfile, scans.get("v6")), V6.stops(scans.get("v6"), mfile)
+    v6_meta = V6.meta()
+    v6_cur = V6.currency(scans.get("v6"), v6_meta)
+    for t in (flights, summary, arts, early, folders, commits, local, v6):
         t.insert(0, "snapshot_utc", snap.utc) if len(t) else None
     return {"flights": flights, "summary": summary, "artifacts": arts, "early": early, "folders": folders,
-            "commits": commits, "local": local, "docs": docs}
+            "commits": commits, "local": local, "docs": docs, "v6": v6, "v6_gates": v6_gates,
+            "v6_stops": v6_stops, "v6_meta": v6_meta, "v6_currency": v6_cur}
 
 
 def changes(new: pd.DataFrame) -> pd.DataFrame:
@@ -423,6 +431,8 @@ def render(inv: Dict[str, pd.DataFrame], ch: pd.DataFrame, snap: IO.Snapshot, dr
               "endings aside). Drive wins wherever they differ.", "",
               md_table(LC, ["folder", "drive_folder", "data_files", "identical_to_drive", "differ", "no_drive_copy",
                             "other_files"]), ""]
+    if inv.get("v6") is not None:
+        L += V6.render(inv["v6"], inv["v6_gates"], inv["v6_stops"], inv["v6_meta"], inv["v6_currency"], md_table)
     if len(ch):
         L += ["### 1.7 Changes since the previous run", "",
               md_table(ch, ["study", "stage", "suite", "arm", "load", "field", "before", "after",
@@ -506,7 +516,7 @@ VERDICT_MEANING = {
     "open": "cannot be decided yet: flights not run or still pending, or no per-flight record to recompute from",
     "estimate": "a pre-registered estimate or a descriptive result: no pass/fail claim",
 }
-STUDIES = ("v1", "v2", "v3", "v4", "v5", "legacy RL")
+STUDIES = ("v1", "v2", "v3", "v4", "v5", "v6", "legacy RL")
 
 
 def _md(v) -> str:
@@ -527,13 +537,15 @@ def render_entries(ent: dict) -> List[str]:
     L = ["## 3. Ledger entries", "",
          f"**{len(E)} entries; {int(C.equal.sum()):,} of {len(C):,} recomputed cells equal the studies' own tables on "
          "Drive.**", "",
-         "One entry per pre-registered criterion, estimate or descriptive result, v1 to v5 and the legacy RL policies. "
+         "One entry per pre-registered criterion, estimate or descriptive result, v1 to v6 and the legacy RL policies. "
          "Each number is recomputed from the per-flight records with the frozen analysis's statistics and random "
          "streams (section 2 shows this reproduces the headlines), then compared cell by cell with the study's own "
          "table on Drive."
          + (" v5 is finished: its entries report Drive's final tables as written (T05, T15, T16, lr_choice.json), and "
             "the ledger's own recomputation at the frozen commit is kept in each entry as a check."
             if ent.get("v5_final", {}).get("final") else "")
+         + " v6's entries are the study's own analysis notebook, unchanged, run by the ledger on the flights on Drive"
+           " (provisional: v6's analysis has not written to Drive; section 1.8 and paper/ledger_v6.py)."
          + " Each verdict is on the claim the entry names:", "",
          md_table(pd.DataFrame({"verdict": vs, "meaning": [VERDICT_MEANING[v] for v in vs]}), ["verdict", "meaning"]),
          ""]
@@ -611,7 +623,7 @@ def run(drive: Path, inventory_only: bool = False, gate_only: bool = False,
     mirror_small(drive, scans)
     inv = inventory(scans, snap)
     ch = changes(inv["summary"])
-    for k in ("flights", "summary", "artifacts", "early", "folders", "commits", "local"):
+    for k in ("flights", "summary", "artifacts", "early", "folders", "commits", "local", "v6"):
         inv[k].to_csv(OUT / f"inventory_{k}.csv", index=False)
     ch.to_csv(OUT / "inventory_changes.csv", index=False)
     if not inventory_only:
@@ -631,7 +643,9 @@ def run(drive: Path, inventory_only: bool = False, gate_only: bool = False,
         inv["gate"] = g
         if not gate_only:
             t = time.time()
-            ent = ENT.run({"docs": inv["docs"], "gate": g, "mfile": mfile, "scans": scans}, CACHE, log=log)
+            ent = ENT.run({"docs": inv["docs"], "gate": g, "mfile": mfile, "scans": scans,
+                           "v6": {k: inv[k] for k in ("v6", "v6_gates", "v6_stops", "v6_meta", "v6_currency")}},
+                          CACHE, log=log)
             log(f"  [entries] {time.time() - t:.0f} s; bootstrap {ent['boot']['computed']} computed, "
                 f"{ent['boot']['reused']} reused from the cache")
             written = {"entries.csv", "entries_criteria.csv", "entries_cells.csv"}

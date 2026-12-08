@@ -214,6 +214,7 @@ def refresh(drive: Path, skip_provisional: bool = False, force: bool = False, co
            "tex_macros": n_tex, "currency": cur, "v5_status": info.get("v5_status"), "v5_done": info.get("v5_done"),
            "v5_repro": info.get("v5_repro"), "v5_open_loop_check": info.get("v5_open_loop_check"),
            "v5_compute_check": info.get("v5_compute_check"), "v5_report_answer": info.get("v5_report_answer"),
+           "v6": info.get("v6"),
            "provisional": {k: meta.get(k) for k in ("snapshot_utc", "pinned_commit", "pinned_from")}
            | {"worker_ok": (meta.get("worker") or {}).get("ok"),
               "worker_error": (meta.get("worker") or {}).get("error"),
