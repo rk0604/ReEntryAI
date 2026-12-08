@@ -1,10 +1,10 @@
 {
- "label": "snapshot 8 (v6 added)",
- "snapshot_utc": "2026-12-08T12:57:52Z",
- "snapshot_local": "2026-12-08 07:57:52 Eastern Standard Time",
- "snapshot_t": 1796734672.0012074,
- "horizon_t": 1796734372.0012074,
- "horizon_utc": "2026-12-08 12:52:52",
+ "label": "snapshot 9 (v6 stop record mirrored)",
+ "snapshot_utc": "2026-12-08T13:11:31Z",
+ "snapshot_local": "2026-12-08 08:11:31 Eastern Standard Time",
+ "snapshot_t": 1796735491.3179646,
+ "horizon_t": 1796735191.3179646,
+ "horizon_utc": "2026-12-08 13:06:31",
  "drive": {
   "result": {
    "files": 92921,
@@ -405,11 +405,11 @@
   "changed": 0,
   "status": 0,
   "flips": 0,
-  "added": 687,
-  "removed": 0,
+  "added": 1,
+  "removed": 1,
   "full_csv": "C:\\Users\\Risha\\Desktop\\ReEntryAI\\.claude\\worktrees\\source-of-truth-50f2e9\\StochasticEntrySim\\paper\\ledger\\changes_vs_previous.csv"
  },
  "runs": 48,
- "code_head": "caea459 + uncommitted changes to paper/*.py",
- "seconds": 358.1
+ "code_head": "fc36d89 + uncommitted changes to paper/*.py",
+ "seconds": 456.3
 }

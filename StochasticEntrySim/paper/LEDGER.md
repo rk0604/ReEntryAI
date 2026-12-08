@@ -1,6 +1,6 @@
 # SpaceJEPA results ledger
 
-Snapshot **2026-12-08 07:57:52 Eastern Standard Time** (2026-12-08T12:57:52Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo caea459 + uncommitted changes to paper/*.py). Every number here is computed by `paper/ledger*.py` from the files it names; v5 is finished and Drive's v5 tables are current, so v5's entries report the study's final tables as written (section 3).
+Snapshot **2026-12-08 08:11:31 Eastern Standard Time** (2026-12-08T13:11:31Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo fc36d89 + uncommitted changes to paper/*.py). Every number here is computed by `paper/ledger*.py` from the files it names; v5 is finished and Drive's v5 tables are current, so v5's entries report the study's final tables as written (section 3).
 
 Frozen commits: v3 `f0094aa6ca` (2026-10-19 19:30:12), v4 `25658086fa` (2026-10-24 18:52:40), v5 `f4503a7224` (2026-11-16 15:08:21).
 
@@ -348,7 +348,7 @@ Phase 1 gates (`01_checks`, read as written):
 | G4 | True | 2026-12-01 04:33:04 | a287b47c29 | 48.0 | True |
 | G5 | True | 2026-12-01 04:32:11 | a287b47c29 | 16.0 | True |
 
-Stopped sessions:  at ? UTC (`00_study/logs/failures.log`; archived as `00_study/stopped_history/STOPPED_20261201_111448_gate_failed_G2_G1_G3.json`).
+Stopped sessions: gate_failed:G2_G1_G3 at 2026-12-01 05:37:57 UTC (`00_study/logs/failures.log`; archived as `00_study/stopped_history/STOPPED_20261201_111448_gate_failed_G2_G1_G3.json`).
 
 **Provisional layer** (`paper/ledger/provisional/v6`): `StochasticEntrySim/ReEntryAI_JEPA_v6_analysis_local.ipynb` at `872394c2bf` (origin/space-jepa6), unchanged, run with nbclient from 2026-12-08T07:51:44Z to 2026-12-08T08:29:25Z UTC on the flights on Drive (read only; the Drive listing before and after the run is identical: not checked). It read 34176 v6 flight results. 19 tables, the summary and the executed notebook (23 cells, errors in cells none). Against the study's own run of the same notebook on 2026-12-05: 18 of 18 tables equal cell for cell.
 
@@ -1937,7 +1937,7 @@ Verdict **supported** (status: official). Experiment: v6 phase 1 gates (checks).
 - Question: Do v6's flights reproduce the stored ones, and does the hybrid behave at its anchors?
 - Design: G1 re-flies stored R0 and r0_nojepa flights (E0 tolerance); G2 the L = 0 anchor against mppi_filtered, bit for bit within a batch, and the no-blind reference; G3 the L = full anchor; G4 the hand-off state; G5 a smoke of the staged prober
 - Data on Drive: 01_checks/G1-G5 (.json, .csv, .done) and their flights under 01_checks/G*_flights
-- Result: G1 pass (2026-12-01 12:19:21 UTC, 3e68df8515); G2 pass (2026-12-01 12:02:00 UTC, 3e68df8515); G3 pass (2026-12-01 12:34:44 UTC, 3e68df8515); G4 pass (2026-12-01 04:33:04 UTC, a287b47c29); G5 pass (2026-12-01 04:32:11 UTC, a287b47c29); the first session stopped on  (archived as 00_study/stopped_history/STOPPED_20261201_111448_gate_failed_G2_G1_G3.json), fixed in 3e68df8 before any study flight (plan_v6 section 9)
+- Result: G1 pass (2026-12-01 12:19:21 UTC, 3e68df8515); G2 pass (2026-12-01 12:02:00 UTC, 3e68df8515); G3 pass (2026-12-01 12:34:44 UTC, 3e68df8515); G4 pass (2026-12-01 04:33:04 UTC, a287b47c29); G5 pass (2026-12-01 04:32:11 UTC, a287b47c29); the first session stopped on gate_failed:G2_G1_G3 (2026-12-01 05:37:57 UTC, 00_study/logs/failures.log; archived as 00_study/stopped_history/STOPPED_20261201_111448_gate_failed_G2_G1_G3.json), fixed in 3e68df8 before any study flight (plan_v6 section 9)
 - Checked against Drive: read from Drive as written
 - Source: ReEntryAI_jepa_v6/01_checks/G1.json … G5.json
 - Caveats: G1, G2, G3 written at 3e68df8515; G4, G5 written at a287b47c29 (the study config's pin is a287b47c29; the GPU sessions after the fix ran 3e68df8515)

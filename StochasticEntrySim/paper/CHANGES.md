@@ -2,6 +2,21 @@
 
 Newest first. Written by `python -m paper.refresh` on every refresh.
 
+## 2026-12-08 08:11:31 Eastern Standard Time (2026-12-08T13:11:31Z)
+
+Newest Drive file read: 2026-12-04 09:51:37 UTC. Registry: 31,223 numbers (final 17,798, official 12,690, provisional 720, pending 15).
+
+Since the previous snapshot: 0 values changed, 0 status transitions, 0 verdicts flipped, 1 numbers added, 1 removed. Every one, with old and new value, status and verdict: `paper/ledger/changes_vs_previous.csv` (2 rows).
+
+### Numbers added
+
+`v6.run*` 1
+
+### Numbers removed
+
+`v6.run*` 1
+
+
 ## 2026-12-08 07:57:52 Eastern Standard Time (2026-12-08T12:57:52Z)
 
 Newest Drive file read: 2026-12-04 09:51:37 UTC. Registry: 31,223 numbers (final 17,798, official 12,690, provisional 720, pending 15).
