@@ -69,7 +69,8 @@ LOCAL_CHECKOUT = Path(os.environ.get("SPACEJEPA_LOCAL_CHECKOUT", str(Path.home()
 LOCAL_RESULTS = Path(os.environ.get("SPACEJEPA_LOCAL_RESULTS", str(Path.home() / "Desktop" / "SpaceJEPA" / "results")))
 
 # small files mirrored from each study folder (never checkpoints, telemetry or per-flight results)
-SMALL = (r"^(00_study/[^/]+\.(json|csv|md|txt)|00_study/logs/.*|00_study/kaggle/.*\.json|01_checks/.*\.(json|csv|done|txt)"
+SMALL = (r"^(00_study/[^/]+\.(json|csv|md|txt)|00_study/logs/.*|00_study/kaggle/.*\.json"
+         r"|00_study/stopped_history/[^/]+\.json|01_checks/.*\.(json|csv|done|txt)"
          r"|01_testset/.*\.(csv|json)|01_benchmark/.*|03_open_loop/.*\.csv|03_tuning/.*\.(json|csv)"
          r"|02_models/.*\.(json|csv)|02_policies/.*\.(json|csv)|04_flights/flights\.csv"
          r"|05_analysis/(tables/.*|captions\.json|inputs\.json|[^/]+\.md)|06_report/[^/]+\.pdf|full/[^/]+\.csv"

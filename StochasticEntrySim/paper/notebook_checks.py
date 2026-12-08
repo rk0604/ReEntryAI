@@ -725,15 +725,27 @@ def check_v6(L: Ledger, nbs: Dict[str, Notebook]) -> None:
                              ("partA_decision", "v5x.staged.decision.AS1_landing", 11),
                              ("partB_decision", "v6.gsweep.decision", 13), ("partD_decision", "v6.horizon.decision", 17)):
         lv = L.value(rid)
-        ok = lv is not None and str(lv) in out_txt.replace("&quot;", '"').replace("&gt;", ">").replace("&lt;", "<")
+        shown = _displayed(str(lv), out_txt.replace("&quot;", '"').replace("&gt;", ">").replace("&lt;", "<")
+                           .replace("&#39;", "'").replace("&amp;", "&")) if lv is not None else None
         add("v6", "printed", f"{table}: the decision the executed notebook displays", na, cell,
-            f"paper/ledger/provisional/v6/{table}.csv", rid, "displayed" if ok else "not found in the outputs", lv,
-            "(not on Drive: 05_analysis empty)", ok)
+            f"paper/ledger/provisional/v6/{table}.csv", rid, shown or "not found in the outputs", lv,
+            "(not on Drive: 05_analysis empty)", shown is not None)
     c = meta.get("compared_with") or {}
     for t, d in sorted((c.get("tables") or {}).items()):
         add("v6", "reproduction", f"{t}: the ledger's run against the study's 2026-12-05 run", na, TABLE_CELL6.get(
             t[:-4], ""), c.get("folder", ""), f"paper/ledger/provisional/v6/{t}", f"{d['cells']} cells",
             f"{d['differ']} differ" if d["differ"] is not None else f"shape {d['shape']}", "", d["differ"] == 0)
+
+
+def _displayed(value: str, out_txt: str) -> Optional[str]:
+    """Is the value in the notebook's outputs? pandas cuts a long string at its display width and appends '...',
+    so a prefix followed by '...' counts, and the answer says where it was cut."""
+    if value in out_txt:
+        return "displayed in full"
+    for k in range(len(value) - 1, 19, -1):
+        if value[:k] + "..." in out_txt:
+            return f"displayed, cut by pandas after {k} of {len(value)} characters (the table has it whole)"
+    return None
 
 
 TABLE_CELL6 = {"power_check": 9, "inventory": 7, "partA_comparisons": 11, "partA_decision": 11, "partA_stage1": 11,
