@@ -2,6 +2,17 @@
 
 Newest first. Written by `python -m paper.refresh` on every refresh.
 
+## 2026-12-08 07:57:52 Eastern Standard Time (2026-12-08T12:57:52Z)
+
+Newest Drive file read: 2026-12-04 09:51:37 UTC. Registry: 31,223 numbers (final 17,798, official 12,690, provisional 720, pending 15).
+
+Since the previous snapshot: 0 values changed, 0 status transitions, 0 verdicts flipped, 687 numbers added, 0 removed. Every one, with old and new value, status and verdict: `paper/ledger/changes_vs_previous.csv` (687 rows).
+
+### Numbers added
+
+`v6.horizon*` 245; `v6.gsweep*` 189; `v5x.staged*` 97; `v6.read*` 48; `v6.openloop*` 36; `v6.flights*` 32; `v6.heat*` 24; `v6.power*` 10; `v6.gate*` 5; `v6.run*` 1
+
+
 ## 2026-11-30 23:09:56 Eastern Standard Time (2026-12-01T04:09:56Z)
 
 Newest Drive file read: 2026-11-30 13:52:01 UTC. Registry: 30,536 numbers (final 17,798, official 12,618, provisional 113, pending 7).

@@ -1,6 +1,6 @@
 # SpaceJEPA results ledger
 
-Snapshot **2026-11-30 23:09:56 Eastern Standard Time** (2026-12-01T04:09:56Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo 3de03ae). Every number here is computed by `paper/ledger*.py` from the files it names; v5 is finished and Drive's v5 tables are current, so v5's entries report the study's final tables as written (section 3).
+Snapshot **2026-12-08 07:57:52 Eastern Standard Time** (2026-12-08T12:57:52Z). Drive `G:\My Drive` (read only). Written by `python -m paper.ledger` (StochasticEntrySim/, repo caea459 + uncommitted changes to paper/*.py). Every number here is computed by `paper/ledger*.py` from the files it names; v5 is finished and Drive's v5 tables are current, so v5's entries report the study's final tables as written (section 3).
 
 Frozen commits: v3 `f0094aa6ca` (2026-10-19 19:30:12), v4 `25658086fa` (2026-10-24 18:52:40), v5 `f4503a7224` (2026-11-16 15:08:21).
 
@@ -300,6 +300,58 @@ Each CSV/JSON in the project's local results folder against the Drive file of th
 | SpaceJEPA/results/v3 run | ReEntryAI_jepa_v3 | 0 | 0 | 0 | 0 | 1 (.pdf) |
 | SpaceJEPA/results/V4 run | ReEntryAI_jepa_v4 | 14 | 14 | 0 | 0 | 16 (.pdf, .png, .zip) |
 
+### 1.8 v6 (objective or recipe): flights, gates and the provisional layer
+
+v6's own flights on Drive (`ReEntryAI_jepa_v6/04_flights`) against the GPU notebook's job list (`00_study/status.json`, written 2026-12-04 05:50:44 UTC at a session's start: its own 'done' counts are as of then): **34,176 of 35,456 result files**. v6 also reads v5's stored 4.5 g flights and v4's and v5's models (read only).
+
+| phase | suite | arm | load | expected | results | telemetry | seeds | status | status_json_done | newest_utc |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | A256 | r0_staged | 4.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-01 19:12:05 |
+| 3 | AS1 | r0_staged | 4.5g | 128 | 128 | 128 | 5 | complete | 128 | 2026-12-01 19:26:46 |
+| 3 | DS1 | r0_staged | 4.5g | 256 | 256 | 256 | 5 | complete | 256 | 2026-12-01 19:55:21 |
+| 4 | A256 | R0 | 3.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-02 04:33:10 |
+| 4 | A256 | R0 | 8g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-01 22:13:20 |
+| 4 | A256 | fnpeg@3.5g | own | 256 | 256 | 256 | 0 | complete | 256 | 2026-12-02 08:39:29 |
+| 4 | A256 | fnpeg@8g | own | 256 | 256 | 256 | 0 | complete | 256 | 2026-12-02 02:07:46 |
+| 4 | A256 | mppi_filtered | 3.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-02 08:20:45 |
+| 4 | A256 | mppi_filtered | 8g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-02 01:50:04 |
+| 4 | A256 | r0_nojepa | 3.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-02 06:57:22 |
+| 4 | A256 | r0_nojepa | 8g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-02 00:30:31 |
+| 5 | A256 | R0@L24 | 4.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-02 19:47:31 |
+| 5 | A256 | R0@L48 | 4.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-03 01:32:35 |
+| 5 | A256 | R0@L6 | 4.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-02 12:18:36 |
+| 5 | A256 | r0_nojepa@L24 | 4.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-02 22:54:51 |
+| 5 | A256 | r0_nojepa@L48 | 4.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-03 04:08:27 |
+| 5 | A256 | r0_nojepa@L6 | 4.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-02 15:44:33 |
+| 6 | A256 | gru_direct | 3.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-03 12:05:30 |
+| 6 | A256 | gru_direct | 8g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-03 05:03:40 |
+| 6 | A256 | gru_pi | 3.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-03 14:38:39 |
+| 6 | A256 | gru_pi | 8g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-03 08:51:49 |
+| 6 | A256 | mlp_direct | 3.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-03 13:23:30 |
+| 6 | A256 | mlp_direct | 8g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-03 06:18:56 |
+| 6 | A256 | r0_staged | 3.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-03 17:00:49 |
+| 6 | A256 | r0_staged | 8g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-03 11:10:23 |
+| 7 | A256 | gru_direct@L24 | 4.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-04 03:03:43 |
+| 7 | A256 | gru_direct@L48 | 4.5g | 1280 | 1280 | 1280 | 5 | complete | 0 | 2026-12-04 09:51:37 |
+| 7 | A256 | gru_direct@L6 | 4.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-03 20:26:41 |
+| 7 | A256 | r0_staged@L24 | 4.5g | 1280 | 1280 | 1280 | 5 | complete | 768 | 2026-12-04 07:05:46 |
+| 7 | A256 | r0_staged@L48 | 4.5g | 1280 | 0 | 0 | 0 | missing | 0 |  |
+| 7 | A256 | r0_staged@L6 | 4.5g | 1280 | 1280 | 1280 | 5 | complete | 1280 | 2026-12-03 23:50:20 |
+
+Phase 1 gates (`01_checks`, read as written):
+
+| gate | pass | time | git_commit | n | done_file |
+|---|---|---|---|---|---|
+| G1 | True | 2026-12-01 12:19:21 | 3e68df8515 |  | True |
+| G2 | True | 2026-12-01 12:02:00 | 3e68df8515 | 64.0 | True |
+| G3 | True | 2026-12-01 12:34:44 | 3e68df8515 |  | True |
+| G4 | True | 2026-12-01 04:33:04 | a287b47c29 | 48.0 | True |
+| G5 | True | 2026-12-01 04:32:11 | a287b47c29 | 16.0 | True |
+
+Stopped sessions:  at ? UTC (`00_study/logs/failures.log`; archived as `00_study/stopped_history/STOPPED_20261201_111448_gate_failed_G2_G1_G3.json`).
+
+**Provisional layer** (`paper/ledger/provisional/v6`): `StochasticEntrySim/ReEntryAI_JEPA_v6_analysis_local.ipynb` at `872394c2bf` (origin/space-jepa6), unchanged, run with nbclient from 2026-12-08T07:51:44Z to 2026-12-08T08:29:25Z UTC on the flights on Drive (read only; the Drive listing before and after the run is identical: not checked). It read 34176 v6 flight results. 19 tables, the summary and the executed notebook (23 cells, errors in cells none). Against the study's own run of the same notebook on 2026-12-05: 18 of 18 tables equal cell for cell.
+
 ## 2. Reproduction gate
 
 **13 of 13 headline numbers reproduced; 2,843 of 2,843 cells of the source tables equal.**
@@ -344,9 +396,9 @@ The ceiling per atmosphere (MPPI + true physics − v2, success@5km, pp): nomina
 
 ## 3. Ledger entries
 
-**103 entries; 8,870 of 8,959 recomputed cells equal the studies' own tables on Drive.**
+**117 entries; 8,870 of 8,959 recomputed cells equal the studies' own tables on Drive.**
 
-One entry per pre-registered criterion, estimate or descriptive result, v1 to v5 and the legacy RL policies. Each number is recomputed from the per-flight records with the frozen analysis's statistics and random streams (section 2 shows this reproduces the headlines), then compared cell by cell with the study's own table on Drive. v5 is finished: its entries report Drive's final tables as written (T05, T15, T16, lr_choice.json), and the ledger's own recomputation at the frozen commit is kept in each entry as a check. Each verdict is on the claim the entry names:
+One entry per pre-registered criterion, estimate or descriptive result, v1 to v6 and the legacy RL policies. Each number is recomputed from the per-flight records with the frozen analysis's statistics and random streams (section 2 shows this reproduces the headlines), then compared cell by cell with the study's own table on Drive. v5 is finished: its entries report Drive's final tables as written (T05, T15, T16, lr_choice.json), and the ledger's own recomputation at the frozen commit is kept in each entry as a check. v6's entries are the study's own analysis notebook, unchanged, run by the ledger on the flights on Drive (provisional: v6's analysis has not written to Drive; section 1.8 and paper/ledger_v6.py). Each verdict is on the claim the entry names:
 
 | verdict | meaning |
 |---|---|
@@ -365,6 +417,7 @@ One entry per pre-registered criterion, estimate or descriptive result, v1 to v5
 | v3 | 6 | 1 | 1 | 0 | 0 | 8 |
 | v4 | 11 | 2 | 8 | 0 | 6 | 27 |
 | v5 | 9 | 9 | 10 | 5 | 27 | 60 |
+| v6 | 5 | 0 | 1 | 2 | 6 | 14 |
 | legacy RL | 0 | 0 | 0 | 0 | 1 | 1 |
 
 ### 3.2 Recomputed cells against Drive
@@ -503,6 +556,20 @@ The result column is each entry's first clause; the entry below gives the rest.
 | v5 | E3-DS1 | R0 against each E3 world model on DS1 (estimate, no claim) | mlp_direct: success@5km +2.34 [-0.40, +5.08] (R0 96.48%, mlp_direct 94.14%), log miss -0.371 [-0.535, -0.225] (256 of 256 paired flights) | estimate |
 | v5 | RQ5 | v2's planner fits the decision budget (descriptive) | median ms per decision on the GPU (cuda): mppi_filtered 1590; v2single 210; mlp_direct 258; gru_direct 41; gru_pi 213; r0_nojepa 211 | estimate |
 | v5 | legacy | The legacy RL policies are not competitive (descriptive) | within 25 km, by suite: bc_orion_entry_v1 A256 6.6%, HELD256 15.6%; ppo_ft_from_bc_v1_final A256 0.0%, HELD256 0.0%; ppo_orion_entry_final A256 0.4%, HELD256 0.0%; ppo_orion_entry_v3_final A256 0.4%, HELD256 1.2%; ppo_orion_entry_v4_diag_final A256 0.0%, HELD256 0.0% | estimate |
+| v6 | v5x.staged.A256 | A256: r0_staged ≈ r0_nojepa, worse than R0, so the stage-1 objective with its stage-1 training gives the precision (plan_v6 section 4, row 1, read by the gap closed: section 8.3) | r0_staged stays near r0_nojepa, worse than R0: it recovers less than half of R0's edge (gap closed -0.08 [-0.48, +0.15]) | supported |
+| v6 | v5x.staged.AS1 | AS1: r0_staged lands like r0_nojepa (high), so the stage-1 objective with its stage-1 training causes the brittleness (plan_v6 section 4, row 4, read by the gap closed on success@5km) | r0_staged lands like r0_nojepa (high): it closes less than half of the landing gap (gap closed -0.04 [-0.62, +0.40]) | supported |
+| v6 | v5x.staged.other | Part A's other views: DS1 (density shear) on log miss and landing, AS1 on log miss | DS1 (log miss): edge r0_nojepa − R0 +0.091 [-0.099, +0.289] (3/5), r0_staged − R0 +0.194 [+0.043, +0.373] (5/5), gap closed -1.14 [-15.66, +15.59] | estimate |
+| v6 | v6.gsweep | the edge holds at every limit from 3.5 to 8 g and does not depend on it (plan_v6 section 4b, row 1: the interaction's CI covers 0, and the edge is above 0 at every limit) | the interaction is not decided, or the edge does not hold at every limit (the study's reading: inconclusive) | not supported |
+| v6 | v6.gsweep.constraints | Did the limit change how the planner flies (and is 3.5 g a floor for every controller)? | R0 3.5 g: success 93.3%, mean peak g 3.42, over limit + 0.1 g 13.7% | estimate |
+| v6 | v6.heat | Recomputed under each flight's true density, does peak heat rate or heat load change between the JEPA and no-JEPA arms (and r0_staged)? | median paired ratios 0.9998 to 1.0013 across 12 comparisons | estimate |
+| v6 | v6.horizon | the edge is front-loaded: at the primary level (the shortest valid, non-floor L) κ(L) > 0 with its CI excluding 0 in 4 of 5 seeds (plan_v6 section 4d, after section 8.5's dilution correction) | kappa > 0 at L = 6, CI excludes 0, 4 of 5 seeds: +1.011 [+0.668, +1.629] | supported |
+| v6 | v6.horizon.noblind | no level plans blind: the share of blind decisions stays at L = 0's + 1 pp (gate 4) | blind decisions 0 of 1,515,502; no-cross sample share 0.61% to 0.70%; mean planning time per decision 142 to 207 ms | supported |
+| v6 | v6.horizon.secondary | Each learned model's gain over physics alone at each level (secondary arms gru_direct and r0_staged included) | R0 at L=6 +0.088 [+0.043, +0.138] | open |
+| v6 | v6.horizon.mechanism | Does a model that predicts the state better at lookahead L also plan better at L? | L = 6: ρ = -0.41 over 20 model-seeds; L = 24: ρ = -0.79 over 20 model-seeds; L = 48: ρ = -0.47 over 15 model-seeds (a negative ρ: larger open-loop error went with lower closed-loop miss) | estimate |
+| v6 | v6.openloop | How far off is each model's predicted drogue point, from entry and from the last ttg seconds? | R0: from entry 9.26 km, last 240 s 3.29 km, last 30 s 0.05 km | estimate |
+| v6 | v6.gates | every phase 1 gate passes before any study flight | G1 pass (2026-12-01 12:19:21 UTC, 3e68df8515) | supported |
+| v6 | v6.power | Before the flights: what can 5 seeds detect, and is part D's κ identifiable? | current edge Δ(full), log miss: 0.164 | estimate |
+| v6 | v6.flights | every planned flight is on Drive | missing or partial: phase 7 A256 r0_staged@L48 4.5g: 0 of 1280 | open |
 | legacy RL | legacy-eval | The legacy RL policies are far behind the classical baseline (descriptive) | within 25 km: classical predictor-corrector 99.9%, behaviour clone 14.8%, PPO fine-tuned from the clone 0.0%, PPO with the safety shield 0.0% | estimate |
 
 ### 3.4 Entries
@@ -1728,6 +1795,176 @@ Verdict **estimate** (status: estimate). Experiment: legacy RL (section 4.6).
 - Checked against Drive: T11 (10 rows): 50 of 50 cells equal
 - Source: v5 04_flights (arms rl_legacy_*); T11 part evaluation
 - Caveats: Read from the finished v5's Drive files (00_study/status.json 2026-11-30 13:51:44 UTC: flights 12368/12368, trainings 20/20, 17 of 17 stages done; RUN_SUMMARY.txt: failures none; RELEASED: 2026-11-30 13:51: all cells finished).
+
+#### v6
+
+**v6 v5x.staged.A256: A256: r0_staged ≈ r0_nojepa, worse than R0, so the stage-1 objective with its stage-1 training gives the precision (plan_v6 section 4, row 1, read by the gap closed: section 8.3)**
+
+Verdict **supported** (status: provisional). Experiment: v6 part A (r0_staged).
+
+- Question: Is R0's A256 precision edge over r0_nojepa carried by stage 1 (the JEPA loss with its stage-1 training) or by R0's stage-2 recipe (freeze the world model, train a fresh prober)?
+- Design: r0_staged = r0_nojepa's frozen stage-1 world model (v5 02_models/r0_nojepa, read only) + a fresh PIProberV2 trained with R0's stage-2 recipe (6,000 steps, batch 512, curriculum 16/32/48); flown on A256 (64 cases × 4 atmospheres × 5 seeds) at 4.5 g, paired with R0's and r0_nojepa's stored flights. Gap closed = (r0_nojepa − r0_staged)/(r0_nojepa − R0) on mean log miss; 'like r0_nojepa' needs its 95% CI below 0.5 and r0_staged − R0 on r0_nojepa's side in 4 of 5 seeds
+- Data on Drive: 1280 paired flights per arm (ReEntryAI_jepa_v6/04_flights/results/A256/r0_staged/4.5g; R0 and r0_nojepa from v4 and v5)
+- Result: r0_staged stays near r0_nojepa, worse than R0: it recovers less than half of R0's edge (gap closed -0.08 [-0.48, +0.15]); the edge r0_nojepa − R0 +0.164 [+0.109, +0.216] (5/5 seeds); r0_staged − R0 +0.176 [+0.125, +0.230] (5/5); r0_staged − r0_nojepa +0.012 [-0.028, +0.063] (3/5); log miss, positive = worse than the second arm (seeds holding 5/5)
+- Checked against Drive: not on Drive: v6's analysis has not written 05_analysis. The ledger ran the study's analysis notebook unchanged at 872394c on the flights on Drive (paper/ledger/provisional/v6); its 18 tables equal, cell for cell, those of the study's own run of the same notebook on 2026-12-05 (0 differ).
+- Source: paper/ledger/provisional/v6/partA_comparisons.csv, partA_decision.csv (ReEntryAI_JEPA_v6_analysis_local.ipynb@872394c cell 11)
+- Caveats: exploratory: v6 was added after v5's preregistration; 'the JEPA loss' means the stage-1 objective with its stage-1 training: stage 1 differs in more than the loss: r0_nojepa trained 36,000 steps at lr 0.0018 (×3), R0 24,000 steps at lr 0.0006 (partA_stage1, every seed); the study's paper wording: "the JEPA objective" becomes allowed for the precision claim, worded as the stage-1 objective with its stage-1 training, with the share of the edge it carries
+
+**v6 v5x.staged.AS1: AS1: r0_staged lands like r0_nojepa (high), so the stage-1 objective with its stage-1 training causes the brittleness (plan_v6 section 4, row 4, read by the gap closed on success@5km)**
+
+Verdict **supported** (status: provisional). Experiment: v6 part A (r0_staged).
+
+- Question: Under AS1's vehicle-aerodynamics mismatch, does r0_staged land like R0 (low) or like r0_nojepa (high)? Which difference causes R0's brittleness?
+- Design: AS1 (E3_robust's case split: case i flown by training seed i mod 5), 128 flights per arm, paired; gap closed on success@5km, E3_robust bootstrap (training seeds, then cases within a seed)
+- Data on Drive: 128 paired flights (ReEntryAI_jepa_v6/04_flights/results/AS1/r0_staged/4.5g)
+- Result: r0_staged lands like r0_nojepa (high): it closes less than half of the landing gap (gap closed -0.04 [-0.62, +0.40]); r0_nojepa − R0 +21.88 [+11.72, +32.03] pp (5/5); r0_staged − R0 +22.66 [+11.54, +34.92] pp (5/5); r0_staged − r0_nojepa +0.78 [-9.38, +10.00] pp (3/5); success@5km, positive = lands more (seeds holding 5/5)
+- Checked against Drive: not on Drive: v6's analysis has not written 05_analysis. The ledger ran the study's analysis notebook unchanged at 872394c on the flights on Drive (paper/ledger/provisional/v6); its 18 tables equal, cell for cell, those of the study's own run of the same notebook on 2026-12-05 (0 differ).
+- Source: paper/ledger/provisional/v6/partA_comparisons.csv, partA_decision.csv (ReEntryAI_JEPA_v6_analysis_local.ipynb@872394c cell 11)
+- Caveats: exploratory: v6 was added after v5's preregistration; 128 flights per arm; the same stage-1 caveat as v5x.staged.A256; the study's paper wording: "JEPA-trained latents are brittle under aero mismatch"
+
+**v6 v5x.staged.other: Part A's other views: DS1 (density shear) on log miss and landing, AS1 on log miss**
+
+Verdict **estimate** (status: provisional). Experiment: v6 part A (r0_staged).
+
+- Question: Part A's other views: DS1 (density shear) on log miss and landing, AS1 on log miss
+- Design: as v5x.staged.A256 and .AS1; no decision rule (descriptive)
+- Data on Drive: DS1 256 and AS1 128 paired flights per arm
+- Result: DS1 (log miss): edge r0_nojepa − R0 +0.091 [-0.099, +0.289] (3/5), r0_staged − R0 +0.194 [+0.043, +0.373] (5/5), gap closed -1.14 [-15.66, +15.59]; DS1 landing (success@5km, pp): edge r0_nojepa − R0 +0.39 [-1.56, +3.12] (1/5), r0_staged − R0 -0.39 [-1.59, +0.00] (1/5), gap closed +2.00 [-2.00, +3.00]; AS1 (log miss): edge r0_nojepa − R0 -0.303 [-0.580, -0.010] (5/5), r0_staged − R0 -0.316 [-0.608, -0.017] (5/5), gap closed -0.04 [-1.26, +0.73]
+- Checked against Drive: not on Drive: v6's analysis has not written 05_analysis. The ledger ran the study's analysis notebook unchanged at 872394c on the flights on Drive (paper/ledger/provisional/v6); its 18 tables equal, cell for cell, those of the study's own run of the same notebook on 2026-12-05 (0 differ).
+- Source: paper/ledger/provisional/v6/partA_comparisons.csv (ReEntryAI_JEPA_v6_analysis_local.ipynb@872394c cell 11)
+- Caveats: exploratory: v6 was added after v5's preregistration; on DS1 the edge itself is not established, so the gap closed is undefined in practice
+
+**v6.gsweep: the edge holds at every limit from 3.5 to 8 g and does not depend on it (plan_v6 section 4b, row 1: the interaction's CI covers 0, and the edge is above 0 at every limit)**
+
+Verdict **not supported** (status: provisional). Experiment: v6 part B (g-limit sweep).
+
+- Question: Does the JEPA edge (r0_nojepa − R0, log miss) depend on the g limit?
+- Design: A256 at 3.5 and 8 g on top of the 4.5 g flights; primary arms R0, r0_nojepa, mppi_filtered and FNPEG (amax_g); secondary gru_direct, mlp_direct, gru_pi, r0_staged. Primary contrast Δ(3.5 g) − Δ(8 g) for r0_nojepa, clustered bootstrap, 4 of 5 seeds
+- Data on Drive: 1,280 flights per arm and limit (FNPEG 256), every one on Drive
+- Result: the interaction is not decided, or the edge does not hold at every limit (the study's reading: inconclusive); interaction Δ(3.5 g) − Δ(8 g) +0.081 [-0.034, +0.193] (3/5 seeds); Δ(3.5 g) +0.143 [+0.057, +0.226] (5/5); Δ(4.5 g) +0.164 [+0.110, +0.215] (5/5); Δ(8 g) +0.062 [-0.069, +0.186] (4/5) (seeds holding 3/5)
+- Checked against Drive: not on Drive: v6's analysis has not written 05_analysis. The ledger ran the study's analysis notebook unchanged at 872394c on the flights on Drive (paper/ledger/provisional/v6); its 18 tables equal, cell for cell, those of the study's own run of the same notebook on 2026-12-05 (0 differ).
+- Source: paper/ledger/provisional/v6/partB_delta.csv, partB_interaction.csv, partB_decision.csv (ReEntryAI_JEPA_v6_analysis_local.ipynb@872394c cell 13)
+- Caveats: exploratory: v6 was added after v5's preregistration; the study's paper wording: report Δ per limit without a claim
+
+**v6.gsweep.constraints: Did the limit change how the planner flies (and is 3.5 g a floor for every controller)?**
+
+Verdict **estimate** (status: provisional). Experiment: v6 part B (g-limit sweep).
+
+- Question: Did the limit change how the planner flies (and is 3.5 g a floor for every controller)?
+- Design: per arm and limit: success@5km, mean and 95th-percentile peak g, share of flights over the limit + 0.1 g
+- Data on Drive: as v6.gsweep
+- Result: R0 3.5 g: success 93.3%, mean peak g 3.42, over limit + 0.1 g 13.7%; R0 4.5 g: success 96.7%, mean peak g 4.09, over limit + 0.1 g 0.1%; R0 8 g: success 97.3%, mean peak g 5.65, over limit + 0.1 g 0.0%; r0_nojepa 3.5 g: success 93.8%, mean peak g 3.46, over limit + 0.1 g 12.8%; r0_nojepa 4.5 g: success 96.9%, mean peak g 4.20, over limit + 0.1 g 1.1%; r0_nojepa 8 g: success 97.2%, mean peak g 5.71, over limit + 0.1 g 0.0%; mppi_filtered 3.5 g: success 93.3%, mean peak g 3.39, over limit + 0.1 g 11.3%; mppi_filtered 4.5 g: success 96.3%, mean peak g 4.02, over limit + 0.1 g 0.0%; mppi_filtered 8 g: success 96.9%, mean peak g 5.51, over limit + 0.1 g 0.0%; fnpeg 3.5 g: success 96.5%, mean peak g 3.65, over limit + 0.1 g 62.5%; fnpeg 4.5 g: success 96.9%, mean peak g 3.77, over limit + 0.1 g 0.8%; fnpeg 8 g: success 96.9%, mean peak g 3.79, over limit + 0.1 g 0.0%
+- Checked against Drive: not on Drive: v6's analysis has not written 05_analysis. The ledger ran the study's analysis notebook unchanged at 872394c on the flights on Drive (paper/ledger/provisional/v6); its 18 tables equal, cell for cell, those of the study's own run of the same notebook on 2026-12-05 (0 differ).
+- Source: paper/ledger/provisional/v6/partB_constraints.csv (ReEntryAI_JEPA_v6_analysis_local.ipynb@872394c cell 13)
+- Caveats: exploratory: v6 was added after v5's preregistration
+
+**v6.heat: Recomputed under each flight's true density, does peak heat rate or heat load change between the JEPA and no-JEPA arms (and r0_staged)?**
+
+Verdict **estimate** (status: provisional). Experiment: v6 part C1 (heating under the true air).
+
+- Question: Recomputed under each flight's true density, does peak heat rate or heat load change between the JEPA and no-JEPA arms (and r0_staged)?
+- Design: Sutton–Graves + Tauber–Sutton stagnation heating (the simulator's own functions, nose radius 6 m) from every flight's 1 Hz telemetry under its true density; paired ratio other / reference, median (v3's C5 statistic) and geometric mean, bootstrap over training seeds then cases (2,000 draws)
+- Data on Drive: 1280 pairs per A256 comparison, 128 AS1, 256 DS1
+- Result: median paired ratios 0.9998 to 1.0013 across 12 comparisons; 95% CIs excluding 1: A256 4.5g r0_staged/R0 heat_load_true 1.0003 [1.0001, 1.0005] (3/5 seeds); A256 4.5g r0_staged/r0_nojepa heat_load_true 0.9998 [0.9996, 1.0000] (4/5 seeds); AS1 4.5g r0_staged/R0 heat_load_true 1.0009 [1.0000, 1.0023] (3/5 seeds); A256 8g r0_nojepa/R0 heat_load_true 1.0001 [1.0000, 1.0003] (3/5 seeds); A256 3.5g r0_nojepa/R0 heat_load_true 1.0012 [1.0010, 1.0015] (5/5 seeds)
+- Checked against Drive: not on Drive: v6's analysis has not written 05_analysis. The ledger ran the study's analysis notebook unchanged at 872394c on the flights on Drive (paper/ledger/provisional/v6); its 18 tables equal, cell for cell, those of the study's own run of the same notebook on 2026-12-05 (0 differ).
+- Source: paper/ledger/provisional/v6/partC1_heating.csv (ReEntryAI_JEPA_v6_analysis_local.ipynb@872394c cell 15)
+- Caveats: exploratory: v6 was added after v5's preregistration; descriptive (no decision rule); heating is never in the planner's cost and never near the simulator's limit (plan_v6 section 4c)
+
+**v6.horizon: the edge is front-loaded: at the primary level (the shortest valid, non-floor L) κ(L) > 0 with its CI excluding 0 in 4 of 5 seeds (plan_v6 section 4d, after section 8.5's dilution correction)**
+
+Verdict **supported** (status: provisional). Experiment: v6 part D (horizon sweep).
+
+- Question: Does the JEPA edge change with how far ahead the world model must predict?
+- Design: A256 at 4.5 g; a hybrid rollout: the learned model for L steps, then mppi_filtered's physics tail (L = 0 is mppi_filtered, full is the stored flights); L = 6, 24, 48 (30 s, 2 min, 4 min). Δ(L) = r0_nojepa − R0 (log miss); ρ = Δ(L)/Δ(full); σ = ḡ(L)/ḡ(full) with ḡ the two arms' mean gain over mppi_filtered; κ = ρ − σ decides; a level counts only if its blind-planning share stays at L = 0's + 1 pp
+- Data on Drive: 1,280 paired flights per arm and level for R0 and r0_nojepa (phase 5, complete)
+- Result: kappa > 0 at L = 6, CI excludes 0, 4 of 5 seeds: +1.011 [+0.668, +1.629]; ρ(6) +1.036 [+0.694, +1.604], σ(6) +0.024 [-0.355, +0.280]; κ(24) +0.022 [-0.524, +0.680], κ(48) -0.144 [-0.537, +0.181]; Δ(6) +0.170 [+0.124, +0.215], Δ(full) +0.164 [+0.110, +0.216]; slope of κ against log L -0.578 [-0.959, -0.363] (seeds holding 5/5)
+- Checked against Drive: not on Drive: v6's analysis has not written 05_analysis. The ledger ran the study's analysis notebook unchanged at 872394c on the flights on Drive (paper/ledger/provisional/v6); its 18 tables equal, cell for cell, those of the study's own run of the same notebook on 2026-12-05 (0 differ).
+- Source: paper/ledger/provisional/v6/partD_kappa.csv, partD_delta.csv, partD_decision.csv (ReEntryAI_JEPA_v6_analysis_local.ipynb@872394c cell 17)
+- Caveats: exploratory: v6 was added after v5's preregistration; the study's reading: JEPA's edge is front-loaded: relative to the learned models' effect over physics (gain or loss), more of it is reached by L, a short-lookahead edge; the study's paper wording: "long-horizon" is earned: "the JEPA objective's edge shrinks as the prediction horizon grows"; the raw contrast Δ(6) − Δ(full) is descriptive (audit M10)
+
+**v6.horizon.noblind: no level plans blind: the share of blind decisions stays at L = 0's + 1 pp (gate 4)**
+
+Verdict **supported** (status: provisional). Experiment: v6 part D (horizon sweep).
+
+- Question: Did any hybrid level go blind (every sample missing the drogue crossing)?
+- Design: per arm and level: decisions whose every MPPI sample carries the no-cross penalty
+- Data on Drive: 11 arm-levels flown
+- Result: blind decisions 0 of 1,515,502; no-cross sample share 0.61% to 0.70%; mean planning time per decision 142 to 207 ms
+- Checked against Drive: not on Drive: v6's analysis has not written 05_analysis. The ledger ran the study's analysis notebook unchanged at 872394c on the flights on Drive (paper/ledger/provisional/v6); its 18 tables equal, cell for cell, those of the study's own run of the same notebook on 2026-12-05 (0 differ).
+- Source: paper/ledger/provisional/v6/partD_blind_planning.csv (ReEntryAI_JEPA_v6_analysis_local.ipynb@872394c cell 17)
+- Caveats: exploratory: v6 was added after v5's preregistration
+
+**v6.horizon.secondary: Each learned model's gain over physics alone at each level (secondary arms gru_direct and r0_staged included)**
+
+Verdict **open** (status: pending). Experiment: v6 part D (horizon sweep).
+
+- Question: Each learned model's gain over physics alone at each level (secondary arms gru_direct and r0_staged included)
+- Design: mean log miss of mppi_filtered − that of the hybrid at L, paired
+- Data on Drive: phase 5 (R0, r0_nojepa) complete; phase 7 (gru_direct, r0_staged) incomplete: r0_staged at L=48 not on Drive
+- Result: R0 at L=6 +0.088 [+0.043, +0.138]; R0 at L=24 +0.225 [+0.164, +0.291]; R0 at L=48 +0.211 [+0.147, +0.275]; R0 at L=full +0.203 [+0.139, +0.270]; r0_nojepa at L=6 -0.082 [-0.115, -0.042]; r0_nojepa at L=24 +0.042 [+0.000, +0.088]; r0_nojepa at L=48 +0.055 [+0.003, +0.128]; r0_nojepa at L=full +0.040 [-0.013, +0.110]; gru_direct at L=6 +0.268 [+0.202, +0.334]; gru_direct at L=24 +0.873 [+0.752, +0.984]; gru_direct at L=48 +0.283 [+0.106, +0.465]; gru_direct at L=full +0.304 [+0.114, +0.494]; r0_staged at L=6 -0.089 [-0.127, -0.045]; r0_staged at L=24 +0.040 [-0.004, +0.091]; r0_staged at L=full +0.027 [-0.021, +0.075]
+- Checked against Drive: not on Drive: v6's analysis has not written 05_analysis. The ledger ran the study's analysis notebook unchanged at 872394c on the flights on Drive (paper/ledger/provisional/v6); its 18 tables equal, cell for cell, those of the study's own run of the same notebook on 2026-12-05 (0 differ).
+- Source: paper/ledger/provisional/v6/partD_gain_over_filtered.csv (ReEntryAI_JEPA_v6_analysis_local.ipynb@872394c cell 17)
+- Caveats: exploratory: v6 was added after v5's preregistration
+
+**v6.horizon.mechanism: Does a model that predicts the state better at lookahead L also plan better at L?**
+
+Verdict **estimate** (status: provisional). Experiment: v6 part D mechanism.
+
+- Question: Does a model that predicts the state better at lookahead L also plan better at L?
+- Design: per model and seed: the median open-loop state error at L (a start every 10 steps of each test episode) against the hybrid's closed-loop mean log miss at L; Spearman's ρ across model-seeds (descriptive)
+- Data on Drive: 03_open_loop/lead_&lt;arm>_seed&lt;k>.csv for R0, r0_nojepa, gru_direct, r0_staged
+- Result: L = 6: ρ = -0.41 over 20 model-seeds; L = 24: ρ = -0.79 over 20 model-seeds; L = 48: ρ = -0.47 over 15 model-seeds (a negative ρ: larger open-loop error went with lower closed-loop miss)
+- Checked against Drive: not on Drive: v6's analysis has not written 05_analysis. The ledger ran the study's analysis notebook unchanged at 872394c on the flights on Drive (paper/ledger/provisional/v6); its 18 tables equal, cell for cell, those of the study's own run of the same notebook on 2026-12-05 (0 differ).
+- Source: paper/ledger/provisional/v6/partD_mechanism.csv, partD_mechanism_spearman.csv (ReEntryAI_JEPA_v6_analysis_local.ipynb@872394c cell 19)
+- Caveats: exploratory: v6 was added after v5's preregistration; 15 to 20 model-seeds, no test; r0_staged at L = 48 not flown
+
+**v6.openloop: How far off is each model's predicted drogue point, from entry and from the last ttg seconds?**
+
+Verdict **estimate** (status: provisional). Experiment: v6 open loop (phase 8) (part D).
+
+- Question: How far off is each model's predicted drogue point, from entry and from the last ttg seconds?
+- Design: open-loop footprint error by time to go (not paired with the hybrid's L)
+- Data on Drive: 03_open_loop/footprint_&lt;arm>_seed&lt;k>.csv
+- Result: R0: from entry 9.26 km, last 240 s 3.29 km, last 30 s 0.05 km; r0_nojepa: from entry 3.04 km, last 240 s 2.54 km, last 30 s 0.06 km; gru_direct: from entry 6.03 km, last 240 s 1.67 km, last 30 s 0.47 km; r0_staged: from entry 5.26 km, last 240 s 2.65 km, last 30 s 0.06 km
+- Checked against Drive: not on Drive: v6's analysis has not written 05_analysis. The ledger ran the study's analysis notebook unchanged at 872394c on the flights on Drive (paper/ledger/provisional/v6); its 18 tables equal, cell for cell, those of the study's own run of the same notebook on 2026-12-05 (0 differ).
+- Source: paper/ledger/provisional/v6/open_loop_footprint_ttg.csv (ReEntryAI_JEPA_v6_analysis_local.ipynb@872394c cell 19)
+- Caveats: exploratory: v6 was added after v5's preregistration
+
+**v6.gates: every phase 1 gate passes before any study flight**
+
+Verdict **supported** (status: official). Experiment: v6 phase 1 gates (checks).
+
+- Question: Do v6's flights reproduce the stored ones, and does the hybrid behave at its anchors?
+- Design: G1 re-flies stored R0 and r0_nojepa flights (E0 tolerance); G2 the L = 0 anchor against mppi_filtered, bit for bit within a batch, and the no-blind reference; G3 the L = full anchor; G4 the hand-off state; G5 a smoke of the staged prober
+- Data on Drive: 01_checks/G1-G5 (.json, .csv, .done) and their flights under 01_checks/G*_flights
+- Result: G1 pass (2026-12-01 12:19:21 UTC, 3e68df8515); G2 pass (2026-12-01 12:02:00 UTC, 3e68df8515); G3 pass (2026-12-01 12:34:44 UTC, 3e68df8515); G4 pass (2026-12-01 04:33:04 UTC, a287b47c29); G5 pass (2026-12-01 04:32:11 UTC, a287b47c29); the first session stopped on  (archived as 00_study/stopped_history/STOPPED_20261201_111448_gate_failed_G2_G1_G3.json), fixed in 3e68df8 before any study flight (plan_v6 section 9)
+- Checked against Drive: read from Drive as written
+- Source: ReEntryAI_jepa_v6/01_checks/G1.json … G5.json
+- Caveats: G1, G2, G3 written at 3e68df8515; G4, G5 written at a287b47c29 (the study config's pin is a287b47c29; the GPU sessions after the fix ran 3e68df8515)
+
+**v6.power: Before the flights: what can 5 seeds detect, and is part D's κ identifiable?**
+
+Verdict **estimate** (status: provisional). Experiment: v6 power check (checks).
+
+- Question: Before the flights: what can 5 seeds detect, and is part D's κ identifiable?
+- Design: from the stored A256 flights (plan_v6 section 4d, gate 5)
+- Data on Drive: the stored 4.5 g flights
+- Result: current edge Δ(full), log miss: 0.164; MDE of Δ at one level (80% power): 0.076; gbar(full): the learned arms' mean gain over mppi_filtered (stored, 4.5 g): 0.121; rough MDE of kappa(L) (80% power): 0.654; part A: likely 95% half-width of the gap closed (A256): 0.324
+- Checked against Drive: not on Drive: v6's analysis has not written 05_analysis. The ledger ran the study's analysis notebook unchanged at 872394c on the flights on Drive (paper/ledger/provisional/v6); its 18 tables equal, cell for cell, those of the study's own run of the same notebook on 2026-12-05 (0 differ).
+- Source: paper/ledger/provisional/v6/power_check.csv (ReEntryAI_JEPA_v6_analysis_local.ipynb@872394c cell 9)
+- Caveats: exploratory: v6 was added after v5's preregistration
+
+**v6.flights: every planned flight is on Drive**
+
+Verdict **open** (status: pending). Experiment: v6 flights on Drive (checks).
+
+- Question: Are all of v6's planned flights on Drive?
+- Design: the Drive listing against 00_study/status.json's job list
+- Data on Drive: 34,176 of 35,456 result files
+- Result: missing or partial: phase 7 A256 r0_staged@L48 4.5g: 0 of 1280
+- Checked against Drive: the Drive listing
+- Source: ReEntryAI_jepa_v6/04_flights/results; ReEntryAI_jepa_v6/00_study/status.json
+- Caveats: phase 7 (secondary horizon arms) did not finish; nothing in parts A-C or part D's primary decision needs its missing flights
 
 #### legacy RL
 
