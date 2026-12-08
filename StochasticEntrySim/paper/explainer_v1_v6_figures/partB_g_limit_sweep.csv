@@ -1,0 +1,21 @@
+panel,row,id,value,ci_lo,ci_hi,status,source_file
+Δ(g) per arm and g limit,r0_nojepa at 3.5g,v6.gsweep.delta.r0_nojepa.3.5g,0.1430984730611216,0.0574444365204282,0.2258519661349069,provisional,paper/ledger/provisional/v6/partB_delta.csv
+Δ(g) per arm and g limit,r0_nojepa at 4.5g,v6.gsweep.delta.r0_nojepa.4.5g,0.1637390582168505,0.1100122730445472,0.2146944930125794,provisional,paper/ledger/provisional/v6/partB_delta.csv
+Δ(g) per arm and g limit,r0_nojepa at 8g,v6.gsweep.delta.r0_nojepa.8g,0.0617531465875548,-0.0694037328523521,0.1860022183303814,provisional,paper/ledger/provisional/v6/partB_delta.csv
+Δ(g) per arm and g limit,r0_staged at 3.5g,v6.gsweep.delta.r0_staged.3.5g,0.1397323512856306,0.0723563884408245,0.2079652960054266,provisional,paper/ledger/provisional/v6/partB_delta.csv
+Δ(g) per arm and g limit,r0_staged at 4.5g,v6.gsweep.delta.r0_staged.4.5g,0.1761239140534012,0.1235352668909521,0.2299577433938786,provisional,paper/ledger/provisional/v6/partB_delta.csv
+Δ(g) per arm and g limit,r0_staged at 8g,v6.gsweep.delta.r0_staged.8g,0.1071310590099646,-0.0240870889972487,0.2219907286724152,provisional,paper/ledger/provisional/v6/partB_delta.csv
+Δ(g) per arm and g limit,gru_pi at 3.5g,v6.gsweep.delta.gru_pi.3.5g,0.1493213448203553,0.06342719713211,0.2289253844883699,provisional,paper/ledger/provisional/v6/partB_delta.csv
+Δ(g) per arm and g limit,gru_pi at 4.5g,v6.gsweep.delta.gru_pi.4.5g,0.1549024736154877,0.0985673487654905,0.2092453343494979,provisional,paper/ledger/provisional/v6/partB_delta.csv
+Δ(g) per arm and g limit,gru_pi at 8g,v6.gsweep.delta.gru_pi.8g,0.0677804063215986,-0.0606270879625565,0.1863746799375211,provisional,paper/ledger/provisional/v6/partB_delta.csv
+Δ(g) per arm and g limit,gru_direct at 3.5g,v6.gsweep.delta.gru_direct.3.5g,-0.094892287924354,-0.2639370785107575,0.0883033262886041,provisional,paper/ledger/provisional/v6/partB_delta.csv
+Δ(g) per arm and g limit,gru_direct at 4.5g,v6.gsweep.delta.gru_direct.4.5g,-0.1005610296146631,-0.3013966996325923,0.0992815071496009,provisional,paper/ledger/provisional/v6/partB_delta.csv
+Δ(g) per arm and g limit,gru_direct at 8g,v6.gsweep.delta.gru_direct.8g,-0.2560165689862279,-0.5520144131084307,0.0370948786206498,provisional,paper/ledger/provisional/v6/partB_delta.csv
+Δ(g) per arm and g limit,mlp_direct at 3.5g,v6.gsweep.delta.mlp_direct.3.5g,-0.4684790214335355,-0.6146322032536156,-0.3312893508960225,provisional,paper/ledger/provisional/v6/partB_delta.csv
+Δ(g) per arm and g limit,mlp_direct at 4.5g,v6.gsweep.delta.mlp_direct.4.5g,-0.4671254861314206,-0.5763686455864377,-0.3547313670706494,provisional,paper/ledger/provisional/v6/partB_delta.csv
+Δ(g) per arm and g limit,mlp_direct at 8g,v6.gsweep.delta.mlp_direct.8g,-0.2884136555925087,-0.4573180562821723,-0.0989672327672768,provisional,paper/ledger/provisional/v6/partB_delta.csv
+The interaction (primary: r0_nojepa),r0_nojepa,v6.gsweep.interaction.r0_nojepa,0.0813453264735668,-0.0337311470505203,0.1932034400408398,provisional,paper/ledger/provisional/v6/partB_interaction.csv
+The interaction (primary: r0_nojepa),r0_staged,v6.gsweep.interaction.r0_staged,0.0326012922756659,-0.087763750446006,0.1584252975086508,provisional,paper/ledger/provisional/v6/partB_interaction.csv
+The interaction (primary: r0_nojepa),gru_pi,v6.gsweep.interaction.gru_pi,0.0815409384987568,-0.0323464720745956,0.1929537453702765,provisional,paper/ledger/provisional/v6/partB_interaction.csv
+The interaction (primary: r0_nojepa),gru_direct,v6.gsweep.interaction.gru_direct,0.1611242810618738,-0.0416110923181996,0.3736254977482513,provisional,paper/ledger/provisional/v6/partB_interaction.csv
+The interaction (primary: r0_nojepa),mlp_direct,v6.gsweep.interaction.mlp_direct,-0.1800653658410269,-0.3703444304327483,0.0169184470959503,provisional,paper/ledger/provisional/v6/partB_interaction.csv

@@ -1,0 +1,24 @@
+panel,row,id,value,ci_lo,ci_hi,status,source_file
+The edge at each horizon level,L = 6,v6.horizon.delta.L6,0.1695760318544568,0.1243350465293319,0.2153498871784729,provisional,paper/ledger/provisional/v6/partD_delta.csv
+The edge at each horizon level,L = 24,v6.horizon.delta.L24,0.1830646152465381,0.1305099026270264,0.2423777805335824,provisional,paper/ledger/provisional/v6/partD_delta.csv
+The edge at each horizon level,L = 48,v6.horizon.delta.L48,0.1556593362285072,0.0843443853049569,0.2125471626937476,provisional,paper/ledger/provisional/v6/partD_delta.csv
+The edge at each horizon level,full horizon,v6.horizon.delta.full,0.1637390582168505,0.1103348400705409,0.215896692984961,provisional,paper/ledger/provisional/v6/partD_delta.csv
+Each model's gain over physics alone,"R0, L = 6",v6.horizon.gain.R0.L6,0.0877588690847348,0.042731006581373,0.1378560004931951,provisional,paper/ledger/provisional/v6/partD_gain_over_filtered.csv
+Each model's gain over physics alone,"R0, L = 24",v6.horizon.gain.R0.L24,0.2245921439655726,0.1643263573826502,0.2908160054973418,provisional,paper/ledger/provisional/v6/partD_gain_over_filtered.csv
+Each model's gain over physics alone,"R0, L = 48",v6.horizon.gain.R0.L48,0.2106894100949921,0.1470318690811535,0.2754028907037691,provisional,paper/ledger/provisional/v6/partD_gain_over_filtered.csv
+Each model's gain over physics alone,"R0, L = full",v6.horizon.gain.R0.full,0.2032595753324028,0.1394205839487921,0.2704803563530444,provisional,paper/ledger/provisional/v6/partD_gain_over_filtered.csv
+Each model's gain over physics alone,"r0_nojepa, L = 6",v6.horizon.gain.r0_nojepa.L6,-0.0818171627697219,-0.1154119000208874,-0.0424518102683276,provisional,paper/ledger/provisional/v6/partD_gain_over_filtered.csv
+Each model's gain over physics alone,"r0_nojepa, L = 24",v6.horizon.gain.r0_nojepa.L24,0.0415275287190345,-0.0004423074454397,0.0881437096242288,provisional,paper/ledger/provisional/v6/partD_gain_over_filtered.csv
+Each model's gain over physics alone,"r0_nojepa, L = 48",v6.horizon.gain.r0_nojepa.L48,0.0550300738664849,0.0030270575605821,0.1283562571392829,provisional,paper/ledger/provisional/v6/partD_gain_over_filtered.csv
+Each model's gain over physics alone,"r0_nojepa, L = full",v6.horizon.gain.r0_nojepa.full,0.0395205171155522,-0.0126066923364333,0.1101605408032291,provisional,paper/ledger/provisional/v6/partD_gain_over_filtered.csv
+Each model's gain over physics alone,"gru_direct, L = 6",v6.horizon.gain.gru_direct.L6,0.2677413901213399,0.2020529558649708,0.3341012512506587,provisional,paper/ledger/provisional/v6/partD_gain_over_filtered.csv
+Each model's gain over physics alone,"gru_direct, L = 24",v6.horizon.gain.gru_direct.L24,0.8731473584598055,0.7520993604599758,0.9841563650323812,provisional,paper/ledger/provisional/v6/partD_gain_over_filtered.csv
+Each model's gain over physics alone,"gru_direct, L = 48",v6.horizon.gain.gru_direct.L48,0.2827400427531822,0.1058675941972709,0.4652265724342959,provisional,paper/ledger/provisional/v6/partD_gain_over_filtered.csv
+Each model's gain over physics alone,"gru_direct, L = full",v6.horizon.gain.gru_direct.full,0.303820604947066,0.1136353643251843,0.4942033271539842,provisional,paper/ledger/provisional/v6/partD_gain_over_filtered.csv
+Each model's gain over physics alone,"r0_staged, L = 6",v6.horizon.gain.r0_staged.L6,-0.0885886072194481,-0.1272851007676884,-0.0452708575171818,provisional,paper/ledger/provisional/v6/partD_gain_over_filtered.csv
+Each model's gain over physics alone,"r0_staged, L = 24",v6.horizon.gain.r0_staged.L24,0.0404980639024126,-0.003820622444929,0.0908988793746938,provisional,paper/ledger/provisional/v6/partD_gain_over_filtered.csv
+Each model's gain over physics alone,"r0_staged, L = 48",v6.horizon.gain.r0_staged.L48,,,,pending,paper/ledger/provisional/v6/partD_gain_over_filtered.csv
+Each model's gain over physics alone,"r0_staged, L = full",v6.horizon.gain.r0_staged.full,0.0271356612790015,-0.0209505056433854,0.075219138095341,provisional,paper/ledger/provisional/v6/partD_gain_over_filtered.csv
+κ(L): above 0 = front-loaded (decides),κ(6),v6.horizon.kappa.L6,1.0111744083499916,0.6681480588506308,1.6286712467753834,provisional,paper/ledger/provisional/v6/partD_kappa.csv
+κ(L): above 0 = front-loaded (decides),κ(24),v6.horizon.kappa.L24,0.0218919012134997,-0.523592457278021,0.6804335720943754,provisional,paper/ledger/provisional/v6/partD_kappa.csv
+κ(L): above 0 = front-loaded (decides),κ(48),v6.horizon.kappa.L48,-0.1438314062347895,-0.537131770110791,0.1813248060514398,provisional,paper/ledger/provisional/v6/partD_kappa.csv

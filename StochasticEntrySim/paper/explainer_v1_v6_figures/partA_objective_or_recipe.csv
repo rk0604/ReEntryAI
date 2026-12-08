@@ -1,0 +1,9 @@
+panel,row,id,value,ci_lo,ci_hi,status,source_file
+A256 precision (log miss),r0_nojepa − R0 (the edge),v5x.staged.A256.log_miss.edge,0.1637390582168505,0.1092711268580706,0.2157469008467433,provisional,paper/ledger/provisional/v6/partA_comparisons.csv
+A256 precision (log miss),r0_staged − R0,v5x.staged.A256.log_miss.staged_vs_R0,0.1761239140534012,0.1248505460328049,0.2299159046149874,provisional,paper/ledger/provisional/v6/partA_comparisons.csv
+A256 precision (log miss),r0_staged − r0_nojepa,v5x.staged.A256.log_miss.staged_vs_nojepa,0.0123848558365506,-0.0279890352338655,0.0632316336370489,provisional,paper/ledger/provisional/v6/partA_comparisons.csv
+AS1 landing rate (success@5km),r0_nojepa − R0 (the edge),v5x.staged.AS1.success5.edge,21.875,11.71875,32.03125,provisional,paper/ledger/provisional/v6/partA_comparisons.csv
+AS1 landing rate (success@5km),r0_staged − R0,v5x.staged.AS1.success5.staged_vs_R0,22.65625,11.538461538461537,34.92063492063492,provisional,paper/ledger/provisional/v6/partA_comparisons.csv
+AS1 landing rate (success@5km),r0_staged − r0_nojepa,v5x.staged.AS1.success5.staged_vs_nojepa,0.78125,-9.375,9.999999999999998,provisional,paper/ledger/provisional/v6/partA_comparisons.csv
+"Gap closed (0 = like r0_nojepa, 1 = like R0)","A256, log miss",v5x.staged.A256.log_miss.gap_closed,-0.0756377615177717,-0.4842583640593375,0.1544537120059648,provisional,paper/ledger/provisional/v6/partA_comparisons.csv
+"Gap closed (0 = like r0_nojepa, 1 = like R0)","AS1, success@5km",v5x.staged.AS1.success5.gap_closed,-0.0357142857142857,-0.625,0.4000000000000001,provisional,paper/ledger/provisional/v6/partA_comparisons.csv
