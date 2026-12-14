@@ -578,6 +578,153 @@ def table_headline(R: Results) -> str:
 
 
 # ============================================================================
+# Social (X) versions: one panel each, 16:9, type legible on a phone
+# ============================================================================
+# 8 x 4.5 in at 200 dpi = 1600 x 900 px, X's 16:9 card. A phone shows it about 400 px wide, so 17 pt labels land
+# near 11 px on screen. Sans-serif, a headline that states the finding, a subtitle that says what was measured.
+X_SIZE, X_DPI = (8.0, 4.5), 200
+
+
+def x_style() -> None:
+    style(17)
+    plt.rcParams.update({
+        "font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+        "mathtext.fontset": "dejavusans", "axes.titlesize": 21, "axes.linewidth": 1.0,
+        "xtick.major.width": 1.0, "ytick.major.width": 1.0, "xtick.major.size": 4, "ytick.major.size": 4,
+        "lines.linewidth": 2.4, "savefig.dpi": X_DPI, "savefig.bbox": "standard",
+    })
+
+
+def _x_frame(fig, ax, title: str, subtitle: str, source: str = "ReEntryJEPA v6 · capsule reentry · 95% CIs, 5 seeds"):
+    fig.subplots_adjust(left=0.13, right=0.97, top=0.76, bottom=0.21)
+    fig.text(0.02, 0.965, title, ha="left", va="top", fontsize=21, fontweight="bold", color=INK)
+    fig.text(0.02, 0.875, subtitle, ha="left", va="top", fontsize=14, color=MUTED)
+    fig.text(0.98, 0.012, source, ha="right", va="bottom", fontsize=11, color=MUTED)
+
+
+def _x_dot(ax, x, d, lo, hi, color, marker="o", ms=11):
+    ax.errorbar(x, d, yerr=[[d - lo], [hi - d]], fmt=marker, color=color, ms=ms, elinewidth=3.2, mew=0,
+                zorder=3)
+
+
+def x_horizon(R: Results) -> plt.Figure:
+    fig, ax = plt.subplots(figsize=X_SIZE)
+    xs = list(range(len(L_LEVELS)))
+    full = R.row("partD", "Δ(L=full): r0_nojepa - R0")
+    if full is not None:
+        ax.axhspan(float(full["ci_lo"]), float(full["ci_hi"]), color=ARMS["R0"]["color"], alpha=0.10, lw=0)
+    for x, L in zip(xs, L_LEVELS):
+        r = R.row("partD", f"Δ(L={L}): r0_nojepa - R0")
+        if r is None:
+            continue
+        d, lo, hi = _ci(r)
+        _x_dot(ax, x, d, lo, hi, ARMS["R0"]["color"])
+        ax.text(x + 0.12, d, f"{d:+.2f}", va="center", ha="left", fontsize=15, color=INK)
+    zero_line(ax)
+    ygrid(ax)
+    ax.set_xticks(xs, ["30 s", "2 min", "4 min", "whole flight"])
+    ax.set_xlim(-0.5, len(xs) - 0.35)
+    ax.set_ylim(-0.02, 0.29)
+    ax.set_xlabel("learned prediction before exact physics takes over", fontsize=14)
+    ax.set_ylabel("JEPA's edge\n(log miss)")
+    _x_frame(fig, ax, "JEPA's whole edge is there after 30 s",
+             "Same network with vs without the JEPA loss. Predicting further ahead adds nothing.")
+    return fig
+
+
+def x_openloop(R: Results) -> plt.Figure:
+    m = R["mech"]
+    leads = sorted(m["lead_steps"].unique())
+    xs = np.arange(len(leads))
+    fig, ax = plt.subplots(figsize=X_SIZE)
+    for arm, lw, alpha in [("gru_direct", 1.6, 0.55), ("r0_staged", 1.6, 0.55), ("r0_nojepa", 3.0, 1.0),
+                           ("R0", 3.0, 1.0)]:
+        mean = m[m["arm"] == arm].groupby("lead_steps")["median_state_km"].mean().reindex(leads)
+        ok = mean.notna().to_numpy()
+        if not ok.any():
+            continue
+        grey = arm in ("gru_direct", "r0_staged")
+        color = "#b5b4ac" if grey else ARMS[arm]["color"]
+        ax.plot(xs[ok], mean.values[ok], color=color, lw=lw, marker="o", ms=7 if grey else 10, alpha=alpha,
+                zorder=2 if grey else 3)
+        last = mean.values[ok][-1]
+        if not grey:
+            name = "JEPA (R0)" if arm == "R0" else "no JEPA"
+            ax.text(xs[ok][-1] + 0.08, last, f"{name}: {last:.1f} km", va="center", ha="left", fontsize=15,
+                    color=color, fontweight="bold")
+    ax.text(xs[-1] + 0.08, 2.25, "other models", va="center", ha="left", fontsize=13, color="#9a998f")
+    ygrid(ax)
+    ax.set_xticks(xs, [L_LABEL.get(int(L), f"{int(L) * STEP_S:g} s") for L in leads])
+    ax.set_xlim(-0.25, len(xs) + 0.25)
+    ax.set_ylim(0, None)
+    ax.set_xlabel("how far ahead the world model predicts on its own", fontsize=14)
+    ax.set_ylabel("prediction error\n(km, median)")
+    edge = R.row("partA", "A256: r0_nojepa - R0 (the edge)")
+    pct = f"{(math.exp(float(edge['diff'])) - 1) * 100:.0f}%" if edge is not None else "larger"
+    _x_frame(fig, ax, "JEPA's own long-range predictions drift the furthest",
+             f"Yet planning with it, the no-JEPA model's landing misses are ~{pct} larger.")
+    return fig
+
+
+def x_objective(R: Results) -> plt.Figure:
+    rows = [("A256: r0_nojepa - R0 (the edge)", "no JEPA", ARMS["r0_nojepa"]["color"]),
+            ("A256: r0_staged - R0", "no JEPA + JEPA's\ntraining recipe", ARMS["r0_staged"]["color"])]
+    fig, ax = plt.subplots(figsize=X_SIZE)
+    for i, (cmp, _, color) in enumerate(rows):
+        r = R.row("partA", cmp)
+        if r is None:
+            continue
+        d, lo, hi = _ci(r)
+        ax.errorbar(d, i, xerr=[[d - lo], [hi - d]], fmt="o", color=color, ms=13, elinewidth=3.6, mew=0, zorder=3)
+        ax.text(hi + 0.008, i, f"{d:+.2f}", va="center", ha="left", fontsize=15, color=INK)
+    zero_line(ax, "x")
+    xgrid(ax)
+    ax.set_yticks(range(len(rows)), [r[1] for r in rows])
+    ax.set_ylim(len(rows) - 0.4, -0.6)
+    ax.set_xlim(-0.03, 0.29)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("how much worse it lands than the JEPA model (log miss)", fontsize=14)
+    g = R.row("partA", "A256: gap closed by r0_staged = (r0_nojepa - r0_staged) / (r0_nojepa - R0)")
+    sub = "The no-JEPA model trained with JEPA's two-stage recipe closes none of the gap"
+    if g is not None:
+        sub += f"\n(share of the gap closed: {fmt_ci(*_ci(g))})"
+    _x_frame(fig, ax, "It's the JEPA objective, not the training recipe", sub)
+    fig.subplots_adjust(left=0.26, top=0.72, bottom=0.21)
+    return fig
+
+
+X_FIGURES: Dict[str, Callable[[Results], plt.Figure]] = {
+    "x_v6_1_horizon": x_horizon,
+    "x_v6_2_openloop": x_openloop,
+    "x_v6_3_objective": x_objective,
+}
+
+
+def make_x(results: Path, out: Path, show: Optional[Callable[[plt.Figure], None]] = None,
+           log: Callable = print) -> pd.DataFrame:
+    """The X (Twitter) versions, 1600 x 900 PNG, into out/x/."""
+    x_style()
+    R = Results(results)
+    rows = []
+    for name, fn in X_FIGURES.items():
+        try:
+            fig = fn(R)
+        except MissingResults as e:
+            log(f"skip {name}: {e}")
+            rows.append({"figure": name, "status": "skipped", "files": str(e)})
+            continue
+        Path(out, "x").mkdir(parents=True, exist_ok=True)
+        p = Path(out) / "x" / f"{name}.png"
+        fig.savefig(p, bbox_inches=None)          # exact 1600 x 900, no tight crop
+        if show is not None:
+            show(fig)
+        plt.close(fig)
+        rows.append({"figure": name, "status": "saved", "files": p.name})
+    style()
+    return pd.DataFrame(rows)
+
+
+# ============================================================================
 # Run everything
 # ============================================================================
 FIGURES: Dict[str, Callable[..., plt.Figure]] = {
@@ -639,6 +786,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--results", default="paper/v6_analysis/full")
     ap.add_argument("--out", default="paper/v6_figures")
-    ap.add_argument("--venue", default="icwm", choices=sorted(VENUES))
+    ap.add_argument("--venue", default="icwm", choices=sorted(VENUES) + ["x"])
     a = ap.parse_args()
-    print(make_all(Path(a.results), Path(a.out), a.venue).to_string(index=False))
+    if a.venue == "x":
+        print(make_x(Path(a.results), Path(a.out)).to_string(index=False))
+    else:
+        print(make_all(Path(a.results), Path(a.out), a.venue).to_string(index=False))

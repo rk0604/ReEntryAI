@@ -224,7 +224,12 @@ CELLS = [
     ("md", "## 9. Every venue's size\n\nThe same figures at NeurIPS (5.5 in), ICML (6.75 in full width) and ICWM (6.5 in) "
            "widths, each in its own folder, so a switch of venue needs no redrawing by hand."),
     ("code", ALL),
-    ("md", "## 10. Headline table and font check\n\nA booktabs LaTeX table of the four decisions, with the numbers read "
+    ("md", "## 10. X versions\n\nThree single-panel figures for social posts, 1600 x 900 px (16:9), with type large "
+           "enough to read on a phone: the horizon test, open-loop drift, and objective or recipe. Written to "
+           "`FIG_DIR/x/`."),
+    ("code", "display(FV.make_x(RESULTS_DIR, FIG_DIR))\nfor p in sorted((FIG_DIR / 'x').glob('*.png')):\n"
+             "    display(Image(filename=str(p), width=640))"),
+    ("md", "## 11. Headline table and font check\n\nA booktabs LaTeX table of the four decisions, with the numbers read "
            "from the CSVs (the readings are the 2026-12-05 verdicts), and a check that no PDF embeds Type 3 fonts."),
     ("code", TABLE),
     ("md", DONE_MD_LOCAL),
